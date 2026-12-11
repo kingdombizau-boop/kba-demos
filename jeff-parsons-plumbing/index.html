@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Jeff Parsons Plumbing demo (redesign)</title>
+<meta name="claude:search" content="A private demo homepage for a sole-trader plumber in Chermside on Brisbane's north side, in a workwear style: navy and hi-vis yellow, heavy condensed capitals, a full-bleed photo hero, a tap-to-choose problem helper, a service-area map and a sticky call button.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* TRACK: trade. STYLE: Workwear (Barlow Condensed ExtraBold + Inter, navy + hi-vis yellow, square buttons).
+   CUSTOM DETAIL: hi-vis reflective tape (yellow / silver / yellow) used as dividers, and a docket-style problem panel (hairline rules, small-caps labels). Signage type (Barlow) only for hero, brand, numbers, labels; section headings in Inter sentence case.
+   FUNCTIONALITY: identical to the approved v2 (ticker, problem helper, 3 steps, suburb list + map, checklist, reviews placeholder, call band, sticky mobile bar). */
+:root{
+--navy:#0e1a2b;--navy2:#16263d;--deep:#09111d;--hv:#ffd200;--hv-d:#c9a500;--steel:#c9d1dc;
+--paper:#f3f1ec;--card:#fff;--ink:#0e1a2b;--mute:#4a5568;--line:#d9d5cc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:800;text-transform:uppercase;line-height:.95;letter-spacing:.005em}
+h2,h3{font-family:Inter,sans-serif;font-weight:700;letter-spacing:-.028em;line-height:1.08}
+h1{font-size:clamp(50px,6.2vw,86px)}
+h2{font-size:clamp(34px,4vw,54px)}
+h3{font-size:22px;letter-spacing:-.018em;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,7vw,112px) max(5vw,18px)}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font:700 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
+.eyebrow::before{content:"";width:34px;height:6px;background:var(--hv)}
+.tape{height:18px;background:linear-gradient(180deg,var(--hv) 0 6px,#dfe5ec 6px 12px,var(--hv) 12px 18px)}
+
+/* demo strip + header */
+.demo{background:var(--deep);color:#aeb8c8;font-size:13px;text-align:center;padding:7px 16px}
+.demo b{color:#fff}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:0 max(5vw,18px);border-bottom:4px solid var(--hv)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
+.mark{text-decoration:none;line-height:1}
+.mark b{display:block;font:800 28px/1 "Barlow Condensed",sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.mark small{display:block;font:700 13px/1 "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--hv);margin-top:4px}
+.nav{display:flex;gap:28px;font-weight:600;font-size:15px}
+.nav a{text-decoration:none;color:#d5dbe5;padding:10px 0;border-bottom:2px solid transparent}
+.nav a:hover{color:#fff;border-color:var(--hv)}
+.call{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;background:var(--hv);color:var(--navy);font:800 20px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap;border:0;transition:background .15s,transform .15s}
+.call:hover{background:#ffe04d;transform:translateY(-1px)}
+.call svg{flex:none}
+.call:focus-visible,button:focus-visible,.nav a:focus-visible,.subs li:focus-visible,.ghost:focus-visible{outline:3px solid var(--hv);outline-offset:3px}
+
+/* hero */
+.hero{position:relative;color:#fff;background:var(--deep);min-height:min(80vh,720px);display:flex;align-items:center;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 12%;z-index:0}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(9,17,29,.94) 0%,rgba(9,17,29,.86) 34%,rgba(9,17,29,.35) 62%,rgba(9,17,29,.05) 100%),linear-gradient(0deg,rgba(9,17,29,.6),transparent 40%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding:clamp(44px,5.5vw,80px) max(5vw,18px)}
+.hero .in{max-width:640px}
+.hero .eyebrow{color:#e6ebf2}
+.hero h1 span{color:var(--hv)}
+.lead{font-size:clamp(18px,1.5vw,20px);color:#dfe5ee;max-width:31em;margin:20px 0 28px}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.hero .call{min-height:60px;font-size:24px;padding:0 28px}
+.ghost{display:inline-flex;align-items:center;min-height:60px;padding:0 24px;border:2px solid rgba(255,255,255,.7);color:#fff;font:700 20px/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;transition:background .15s,color .15s}
+.ghost:hover{background:#fff;color:var(--navy)}
+.facts{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:30px;font-weight:600;font-size:15px;color:#e6ebf2}
+.facts span{display:inline-flex;align-items:center;gap:10px}
+.facts span::before{content:"";width:14px;height:8px;border:solid var(--hv);border-width:0 0 3px 3px;transform:rotate(-45deg) translateY(-3px)}
+.ph{position:absolute;z-index:2;right:max(5vw,18px);bottom:20px;font-size:12px;color:#cfd6e0;background:rgba(9,17,29,.7);padding:6px 10px;border-left:3px solid var(--hv)}
+
+/* ticker */
+.tick{background:var(--hv);color:var(--navy);overflow:hidden;white-space:nowrap;font:800 22px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:16px 0}
+.tick div{display:inline-flex;gap:44px;padding-right:44px;animation:tick 34s linear infinite}
+.tick span::after{content:"";display:inline-block;width:10px;height:10px;background:var(--navy);margin-left:44px;vertical-align:3px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* problem helper */
+.intro{color:var(--mute);margin-top:16px;max-width:36em;font-size:18px}
+.helper{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);margin-top:44px}
+.chips{display:flex;flex-direction:column;align-content:start;border-top:1px solid var(--line)}
+.chips button{font:600 18px/1.25 Inter,sans-serif;letter-spacing:-.01em;text-align:left;min-height:68px;padding:14px 18px 14px 20px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:16px;position:relative;transition:background .2s,padding .2s}
+.chips button small{display:block;font-size:14px;font-weight:500;color:var(--mute);letter-spacing:0;margin-top:2px}
+.chips button::before{content:"";position:absolute;left:0;top:-1px;bottom:-1px;width:4px;background:var(--hv);transform:scaleY(0);transition:transform .2s}
+.chips button .go{color:var(--mute);font-weight:500;transition:transform .2s,color .2s}
+.chips button:hover{background:#fff}.chips button:hover .go{transform:translateX(3px);color:var(--ink)}
+.chips button[aria-pressed=true]{background:#fff}.chips button[aria-pressed=true]::before{transform:scaleY(1)}.chips button[aria-pressed=true] .go{color:var(--ink)}
+.chips svg{color:#7a8597}.chips button[aria-pressed=true] svg{color:var(--navy)}
+.chips svg{width:26px;height:26px}
+.panel{background:var(--card);position:relative;animation:in .3s ease-out;box-shadow:0 1px 2px rgba(14,26,43,.06),0 12px 40px -12px rgba(14,26,43,.18);border-top:4px solid var(--navy)}
+.panel .tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:14px}.panel .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--hv-d)}
+.panel .bd{padding:clamp(26px,3.4vw,42px)}
+.panel h3{font-size:clamp(26px,2.6vw,34px);margin-bottom:12px}
+.panel p{color:var(--mute)}
+.panel dl{margin:26px 0 0;display:grid;grid-template-columns:128px minmax(0,1fr);border-top:1px solid var(--line)}
+.panel dt,.panel dd{margin:0;padding:16px 0;border-bottom:1px solid var(--line)}
+.panel dt{font:700 15px/1.5 "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);padding-top:18px}
+.panel dd{color:var(--ink)}
+.panel dd.quote{font-size:19px;font-weight:500;letter-spacing:-.01em}
+.panel .act{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}.panel .act span{font-size:14px;color:var(--mute)}
+@keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* how a job works */
+.how{background:var(--navy);color:#fff}
+.how .eyebrow{color:#b8c2d1}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:52px;border-top:2px solid rgba(255,255,255,.18)}
+.step{position:relative;padding:34px 32px 8px 0}
+.step+.step{padding-left:32px;border-left:2px solid rgba(255,255,255,.18)}
+.step::before{content:"";position:absolute;top:-2px;left:0;width:64px;height:6px;background:var(--hv)}
+.step+.step::before{left:32px}
+.joint{font:800 76px/1 "Barlow Condensed",sans-serif;color:var(--hv);margin-bottom:12px}
+.step h3{color:#fff}
+.step p{color:#c4cdd9;max-width:22em;margin-top:10px}
+
+/* service area */
+.area{background:var(--deep);color:#eef1f6}
+.area .eyebrow{color:#b8c2d1}
+.area .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.area p{color:#c4cdd9;margin-top:18px;max-width:30em}
+.subs{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding:0;list-style:none}
+.subs li{border:1px solid rgba(255,255,255,.22);padding:9px 14px;font:500 15px/1 Inter,sans-serif;cursor:default;transition:background .15s,color .15s,border-color .15s}
+.subs li.on{background:var(--hv);border-color:var(--hv);color:var(--navy)}
+.map{aspect-ratio:1/0.82;width:100%;color:#eef1f6;background:var(--navy);border:2px solid rgba(255,255,255,.12);padding:12px;
+ background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:26px 26px}
+.map svg{width:100%;height:100%;display:block;overflow:visible}
+.map text{font:700 15px "Barlow Condensed",sans-serif;letter-spacing:.04em;fill:#e6ebf2;text-transform:uppercase}
+.map .dot{fill:#e6ebf2;transition:fill .15s}
+.map .dot.on{fill:var(--hv)}
+.note{font-size:13px;color:#8e9aac;margin-top:10px}
+
+/* before you call */
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin-top:44px}
+.box{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--navy);padding:clamp(24px,3vw,36px)}
+.box ol{margin:18px 0 0;padding:0;list-style:none;counter-reset:n;color:var(--mute)}
+.box li{counter-increment:n;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.box li::before{content:counter(n,decimal-leading-zero);font:700 24px/1.1 "Barlow Condensed",sans-serif;color:var(--navy);padding-top:1px;border-bottom:3px solid var(--hv);align-self:start;justify-self:start}
+.box li b{color:var(--ink)}
+.rev{border:1px dashed #b9b3a6;display:flex;flex-direction:column;justify-content:center;background:transparent}
+.stars{color:var(--hv-d);font-size:28px;letter-spacing:4px;margin:14px 0}
+.rev p{color:var(--mute)}
+
+/* call band + footer */
+.cta{background:var(--hv);color:var(--navy);text-align:center}
+.cta .eyebrow{color:var(--navy)}.cta .eyebrow::before{background:var(--navy)}
+.cta .num{display:block;font:800 clamp(64px,12vw,168px)/1 "Barlow Condensed",sans-serif;margin:14px 0 30px;text-decoration:none;white-space:nowrap;letter-spacing:.01em}
+.cta .call{background:var(--navy);color:#fff;min-height:60px;font-size:24px;padding:0 32px}
+.cta .call:hover{background:#1d3150}
+.cta .sign{margin-top:22px;font-size:17px;font-weight:500}
+footer{background:var(--deep);color:#9aa6b8;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between}
+footer b{color:#fff;font:800 22px/1.2 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.03em}
+footer small{display:block;margin-top:24px;font-size:12px;color:#6f7c90;width:100%}
+.bar{display:none}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.seen{opacity:1;transform:none}
+
+@media(max-width:960px){.nav{display:none}.helper,.area .wrap,.two{grid-template-columns:1fr}}
+@media(max-width:640px){
+ .top .call{display:none}
+ .mark b{font-size:24px}
+ .hero{min-height:auto;display:block}
+ .hero img{position:relative;display:block;height:auto;aspect-ratio:4/3;object-position:50% 50%}
+ .hero::before{bottom:auto;height:calc(100vw * .75);background:linear-gradient(0deg,rgba(9,17,29,.85) 0%,rgba(9,17,29,0) 35%)}
+ .hero .wrap{padding-top:8px;padding-bottom:36px;margin-top:-28px}
+ .hero .call,.ghost{width:100%;justify-content:center}
+ .ph{top:14px;bottom:auto;right:14px}
+ .chips button{font-size:17px;min-height:64px;padding:12px 12px 12px 16px;gap:12px}
+ .panel dl{grid-template-columns:1fr}.panel dt{border-bottom:0;padding-bottom:0}.panel dd{padding-top:4px}
+ .steps{grid-template-columns:1fr;border-top:0}
+ .step,.step+.step{padding:26px 0 10px;border-left:0;border-top:2px solid rgba(255,255,255,.18)}
+ .step+.step::before{left:0}
+ .joint{font-size:60px}
+ body{padding-bottom:84px}
+ .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--navy);border-top:4px solid var(--hv)}
+ .bar .call{width:100%;justify-content:center;font-size:22px;min-height:56px}
+}
+@media(prefers-reduced-motion:reduce){.tick div,.panel{animation:none}html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Private demo</b> prepared by Kingdom Business Australia for Jeff Parsons Plumbing. Not a live website.</div>
+
+<header class="top"><div class="wrap">
+  <a class="mark" href="#top" aria-label="Jeff Parsons Plumbing, home"><b>Jeff Parsons</b><small>Plumbing · Chermside</small></a>
+  <nav class="nav" aria-label="Sections"><a href="#help">Get help</a><a href="#how">How it works</a><a href="#area">Service area</a><a href="#prep">Before you call</a></nav>
+  <a class="call" href="tel:0411601626"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z"/></svg>0411 601 626</a>
+</div></header>
+
+<section class="hero" id="top">
+  <img src="hero.jpg" alt="A plumber smiling as he works on the pipes under a sink" fetchpriority="high">
+  <div class="wrap"><div class="in">
+    <span class="eyebrow">Chermside · Brisbane northside</span>
+    <h1>Your Chermside plumber. <span>Straight to Jeff.</span></h1>
+    <p class="lead">Leaks, blocked drains and hot water across the northside. You call Jeff, Jeff turns up, Jeff fixes it, with the price agreed before any work starts.</p>
+    <div class="ctas"><a class="call" href="tel:0411601626"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z"/></svg>Call Jeff 0411 601 626</a><a class="ghost" href="#help">What’s the problem?</a></div>
+    <div class="facts"><span>Owner on every job</span><span>Price agreed before work</span><span>Northside based</span></div>
+  </div></div>
+  <span class="ph">Placeholder photo. Jeff’s own photo goes here.</span>
+</section>
+<div class="tape" aria-hidden="true"></div>
+
+<div class="tick" aria-hidden="true"><div id="tick"></div></div>
+
+<section class="band" id="help"><div class="wrap reveal">
+  <span class="eyebrow">Quick help</span>
+  <h2>What’s going on at your place?</h2>
+  <p class="intro">Tap the closest match. I’ll tell you what’s usually behind it, what to do right now, and what to say when you ring me.</p>
+  <div class="helper">
+    <div class="chips" role="group" aria-label="Choose a problem" id="chips"></div>
+    <div class="panel" aria-live="polite" id="panel"></div>
+  </div>
+</div></section>
+
+<section class="band how" id="how"><div class="wrap reveal">
+  <span class="eyebrow">No runaround</span>
+  <h2>How a job works with me</h2>
+  <div class="steps">
+    <div class="step"><div class="joint">01</div><div><h3>You call me</h3><p>You talk to me, not a call centre. Photos help me bring the right parts.</p></div></div>
+    <div class="step"><div class="joint">02</div><div><h3>Price before work</h3><p>I’ll look, explain the fix and agree the price with you before I start.</p></div></div>
+    <div class="step"><div class="joint">03</div><div><h3>Fixed and tidy</h3><p>I do the job properly and leave your place clean. Ask me anything along the way.</p></div></div>
+  </div>
+</div></section>
+<div class="tape" aria-hidden="true"></div>
+
+<section class="band area" id="area"><div class="wrap reveal">
+  <div>
+    <span class="eyebrow">Service area</span>
+    <h2>Close by on the northside</h2>
+    <p>I’m based in Chermside, so most northside jobs are a short drive for me. If your suburb isn’t listed, just give me a call and ask.</p>
+    <ul class="subs" id="subs"></ul>
+  </div>
+  <div>
+    <div class="map"><svg viewBox="0 0 520 430" id="map" role="img" aria-label="Schematic map of northside suburbs around Chermside"></svg></div>
+    <p class="note">Schematic, not to scale. Demo note: service area to be confirmed with Jeff.</p>
+  </div>
+</div></section>
+
+<section class="band" id="prep"><div class="wrap reveal">
+  <span class="eyebrow">Save time and money</span>
+  <h2>Before you call me</h2>
+  <div class="two">
+    <div class="box">
+      <h3>Five things that help me fix it faster</h3>
+      <ol>
+        <li><span><b>Find your water meter or stop valve.</b> It’s usually near the front boundary, and handy to know in an emergency.</span></li>
+        <li><span><b>Take two photos</b> of the problem, one close up and one of the whole area, so I can see it before I arrive.</span></li>
+        <li><span><b>Note when it started</b> and whether it’s getting worse.</span></li>
+        <li><span><b>For hot water,</b> photograph the label on the unit so I bring the right part on the first trip.</span></li>
+        <li><span><b>Clear the way</b> to the problem and any access panels, and I’ll get straight into it.</span></li>
+      </ol>
+    </div>
+    <div class="box rev">
+      <h3>What locals say</h3>
+      <div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p>My real Google reviews will go here once the site is live.</p><p class="note" style="color:var(--mute);opacity:.8">Demo note: Kingdom Business Australia never writes reviews for you.</p>
+    </div>
+  </div>
+</div></section>
+
+<div class="tape" aria-hidden="true"></div>
+<section class="band cta" id="contact"><div class="wrap">
+  <span class="eyebrow">Leak, blockage or cold shower? Give me a call</span>
+  <a class="num" href="tel:0411601626">0411 601 626</a>
+  <a class="call" href="tel:0411601626">Call Jeff now</a>
+  <p class="sign">You’ll get me on the other end, not a call centre. Talk soon, Jeff.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b>Jeff Parsons Plumbing</b><br>Chermside, Brisbane QLD<br>0411 601 626</div>
+  <div>QBCC licence: to be added<br>ABN: to be added</div>
+  <div>Website demo by Kingdom Business Australia</div>
+  <small>Placeholder hero photo from Unsplash (Unsplash License), to be replaced with Jeff’s own photo.</small>
+</div></footer>
+
+<div class="bar"><a class="call" href="tel:0411601626"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z"/></svg>Call Jeff 0411 601 626</a></div>
+
+<script>
+{
+const esc=s=>String(s).replace(/'/g,'\u2019').replace(/^"(.*)"$/,'\u201C$1\u201D').replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tk=["Leaking taps","Blocked drains","Hot water","Burst pipes","Running toilets","Bathroom renos","General maintenance"];
+document.getElementById('tick').innerHTML=[...tk,...tk].map(t=>`<span>${esc(t)}</span>`).join('');
+
+const ic={
+ tap:'<path d="M4 10h12a4 4 0 014 4v2" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M9 6h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M20 19c0 0-1.6 2-1.6 3a1.6 1.6 0 003.2 0c0-1-1.6-3-1.6-3z" fill="currentColor"/>',
+ drain:'<circle cx="14" cy="14" r="10" stroke="currentColor" stroke-width="2.4" fill="none"/><path d="M8 14h12M14 8v12" stroke="currentColor" stroke-width="2.2"/>',
+ hot:'<rect x="8" y="3" width="12" height="22" rx="5" stroke="currentColor" stroke-width="2.4" fill="none"/><path d="M14 9v8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="14" cy="19" r="2.4" fill="currentColor"/>',
+ burst:'<path d="M3 14h7M18 14h7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M14 6l-2 6 4 2-2 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round"/>',
+ loo:'<path d="M6 4h10v8H6zM4 12h18a8 8 0 01-8 8H10a6 6 0 01-6-6z" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round"/><path d="M10 20v4h8v-4" stroke="currentColor" stroke-width="2.2" fill="none"/>',
+ reno:'<path d="M5 23V9l9-5 9 5v14" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linejoin="round"/><path d="M11 23v-7h6v7" stroke="currentColor" stroke-width="2.4" fill="none"/>'
+};
+const probs=[
+ {k:"tap",t:"Dripping tap",tag:"Common and quick",h:"A tap that won't stop dripping",d:"Usually it's a worn washer, cartridge or seat inside the tap. Left alone it wastes water and only gets worse.",n:"Turn the tap off firmly, but don't force it. If it's spraying, turn off the isolation valve under the sink.",s:"\"I've got a dripping tap in the kitchen.\""},
+ {k:"drain",t:"Blocked drain",tag:"Don't wait on this one",h:"Water draining slowly or backing up",d:"Usually it's fat, wipes, roots or build-up in the pipe. If more than one sink or shower is slow, the blockage is further down the line, and that's one for me.",n:"Stop using that sink, shower or toilet. Skip the chemical cleaners, as they can damage pipes.",s:"\"My drain's blocked and water's backing up.\""},
+ {k:"hot",t:"No hot water",tag:"Cold showers fixed",h:"No hot water, or it runs out fast",d:"It could be the element, the thermostat, a tripped switch or a unit at the end of its life. I'll tell you straight which one it is.",n:"Check the hot water switch on your switchboard. For gas, check the pilot light. Photograph the unit's label.",s:"\"My hot water's gone. Here's the brand on the label.\""},
+ {k:"burst",t:"Burst pipe",tag:"Act now",h:"Water where it shouldn't be",d:"A burst or leaking pipe can damage walls, floors and ceilings quickly, so don't sit on this one. Ring me.",n:"Turn off the water at the meter or main stop valve right away. If water is near power points, switch the power off at the board.",s:"\"I've got a burst pipe and I've turned the water off.\""},
+ {k:"loo",t:"Running toilet",tag:"Saves on water bills",h:"Toilet that keeps running or won't flush",d:"Usually it's the inlet valve or the flush seal inside the cistern. Small part, simple fix.",n:"Turn off the little tap behind the toilet until it's fixed.",s:"\"My toilet keeps running after I flush.\""},
+ {k:"reno",t:"Bathroom or kitchen reno",tag:"Planned work",h:"Renovating or adding a new fixture",d:"New tapware, vanities, sinks or a full bathroom. Get me in early and you'll save on rework later.",n:"Have photos of the space ready, plus any plans or product links you've chosen.",s:"\"I'm planning a bathroom reno and want a quote.\""}
+];
+const chips=document.getElementById('chips'),panel=document.getElementById('panel');
+chips.innerHTML=probs.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}"><svg viewBox="0 0 28 28" aria-hidden="true">${ic[p.k]}</svg><span>${esc(p.t)}<small>${esc(p.tag)}</small></span><span class="go" aria-hidden="true">&rarr;</span></button>`).join('');
+const show=i=>{const p=probs[i];
+ panel.style.animation='none';void panel.offsetWidth;panel.style.animation='';
+ panel.innerHTML=`<div class="bd"><div class="tag">${esc(p.tag)}</div><h3>${esc(p.h)}</h3><p>${esc(p.d)}</p><dl><dt>Right now</dt><dd>${esc(p.n)}</dd><dt>When you ring me</dt><dd class="quote">${esc(p.s)}</dd></dl><div class="act"><a class="call" href="tel:0411601626">Call me about this</a><span>You’ll get me on the phone, not a call centre.</span></div></div>`;
+ chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));};
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+show(0);
+
+const subs=[["Chermside",260,215,1],["Chermside West",165,165],["Aspley",250,70],["Geebung",385,120],["Wavell Heights",400,240],["Nundah",385,345],["Kedron",250,330],["Gordon Park",205,395],["Stafford",120,330],["Stafford Heights",110,230],["Everton Park",30,290]];
+const map=document.getElementById('map');
+map.innerHTML=`<circle cx="260" cy="215" r="190" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-dasharray="4 8"/><circle cx="260" cy="215" r="110" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="4 8"/>`+
+ subs.slice(1).map(s=>`<line x1="260" y1="215" x2="${s[1]}" y2="${s[2]}" stroke="currentColor" stroke-opacity=".18"/>`).join('')+
+ subs.map((s,i)=>{const big=s[3];const side=!big&&s[1]>=360;const anchor=side?'start':(s[1]<90?'start':'middle');const tx=side?s[1]+14:s[1];const ty=big?s[2]+46:(side?s[2]+5:s[2]+(s[2]>215?28:-14));
+  return `<rect class="dot${big?' on':''}" x="${s[1]-(big?12:6)}" y="${s[2]-(big?12:6)}" width="${big?24:12}" height="${big?24:12}"/>${big?`<rect x="${s[1]-21}" y="${s[2]-21}" width="42" height="42" fill="none" stroke="#ffd200" stroke-width="2"/>`:''}<text x="${tx}" y="${ty}" text-anchor="${anchor}">${esc(s[0])}${big?' (base)':''}</text>`}).join('');
+const ul=document.getElementById('subs');
+ul.innerHTML=subs.map((s,i)=>`<li data-i="${i}" tabindex="0">${esc(s[0])}</li>`).join('');
+const dots=[...map.querySelectorAll('.dot')];
+const hi=i=>{dots.forEach((d,j)=>{const on=j===i||j===0;const sz=on?(j===0?24:20):12;d.classList.toggle('on',on);d.setAttribute('width',sz);d.setAttribute('height',sz);d.setAttribute('x',subs[j][1]-sz/2);d.setAttribute('y',subs[j][2]-sz/2)});ul.querySelectorAll('li').forEach((l,j)=>l.classList.toggle('on',j===i&&i!==0))};
+ul.addEventListener('mouseover',e=>{const l=e.target.closest('li');if(l)hi(+l.dataset.i)});
+ul.addEventListener('focusin',e=>{const l=e.target.closest('li');if(l)hi(+l.dataset.i)});
+ul.addEventListener('mouseleave',()=>hi(0));
+ul.addEventListener('focusout',()=>hi(0));
+
+const rv=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.08});rv.forEach(el=>io.observe(el))}else rv.forEach(el=>el.classList.add('seen'));
+}
+</script>
+</body>
+</html>
