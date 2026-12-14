@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Anthony Adams Electrical and Data Services · private demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* TRACK: trade. STYLE: Blueprint (Archivo ExtraBold + IBM Plex Mono, deep blueprint blue + safety yellow, fine grid, title block).
+   CUSTOM DETAIL: the page reads like an electrician's drawing set: a drawing label line and a title block of facts in the hero,
+   a "circuit schedule" problem picker (C1–C6), circuit-node steps, and the service area drawn as a site plan with a title block.
+   Signage type (Archivo 800 / Plex Mono) only for hero, brand, numbers, labels; section headings Archivo 700 sentence case.
+   FUNCTIONALITY: identical to the approved Jeff v3 (ticker, problem helper, 3 steps, suburb list + map, checklist, reviews slot, call band, sticky mobile bar). */
+:root{
+--bp:#0c2647;--bp2:#123462;--deep:#071a33;--y:#ffcf1a;--y-d:#b98f00;--grid:rgba(255,255,255,.06);
+--paper:#f2f4f7;--card:#fff;--ink:#0c2647;--mute:#4b586b;--line:#d6dce5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{font-weight:800;letter-spacing:-.035em;line-height:.98;font-size:clamp(46px,5.8vw,80px)}
+h2{font-weight:700;letter-spacing:-.03em;line-height:1.06;font-size:clamp(34px,4vw,52px)}
+h3{font-weight:700;font-size:22px;letter-spacing:-.018em;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,7vw,112px) max(5vw,18px)}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font:600 13px/1 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
+.eyebrow::before{content:"";width:9px;height:9px;border:2px solid var(--y-d);border-radius:50%}
+.gridbg{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+
+/* demo strip + header */
+.demo{background:#04101f;color:#a9b6c8;font-size:13px;text-align:center;padding:7px 16px}
+.demo b{color:#fff}
+.top{position:sticky;top:0;z-index:20;background:var(--bp);color:#fff;padding:0 max(5vw,18px);border-bottom:1px solid rgba(255,255,255,.14)}
+.top::after{content:"";position:absolute;left:0;bottom:-1px;height:3px;width:120px;background:var(--y)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none;line-height:1}
+.mark svg{flex:none}
+.mark b{display:block;font:800 21px/1 Archivo,sans-serif;letter-spacing:-.02em}
+.mark small{display:block;font:600 11px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--y);margin-top:6px}
+.nav{display:flex;gap:28px;font-weight:500;font-size:15px}
+.nav a{text-decoration:none;color:#cfd8e6;padding:10px 0;border-bottom:2px solid transparent}
+.nav a:hover{color:#fff;border-color:var(--y)}
+.call{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;background:var(--y);color:var(--bp);font:800 18px/1 Archivo,sans-serif;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;border:0;border-radius:3px;transition:background .15s,transform .15s,box-shadow .15s}
+.call:hover{background:#ffdb4d;transform:translateY(-1px);box-shadow:0 6px 16px -6px rgba(0,0,0,.4)}
+.call:active{transform:translateY(1px);box-shadow:none}
+.call svg{flex:none}
+.call:focus-visible,button:focus-visible,.nav a:focus-visible,.subs li:focus-visible,.ghost:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+
+/* hero */
+.hero{position:relative;color:#fff;background:var(--deep);min-height:min(82vh,740px);display:flex;align-items:center;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:78% 30%;z-index:0}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(7,26,51,.95) 0%,rgba(7,26,51,.88) 36%,rgba(7,26,51,.4) 62%,rgba(7,26,51,.06) 100%),linear-gradient(0deg,rgba(7,26,51,.55),transparent 40%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:28px 28px;-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 30%,transparent 58%);mask-image:linear-gradient(90deg,#000 0%,#000 30%,transparent 58%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding:clamp(44px,5.5vw,80px) max(5vw,18px)}
+.hero .in{max-width:640px}
+.dwg{display:flex;flex-wrap:wrap;gap:6px 18px;font:600 12px/1 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#c7d3e4;margin-bottom:22px}
+.dwg span:first-child{color:var(--bp);background:var(--y);padding:5px 7px;margin:-5px 0}
+.hero h1 span{color:var(--y)}
+.lead{font-size:clamp(18px,1.5vw,20px);color:#dbe3ef;max-width:31em;margin:22px 0 30px}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.hero .call{min-height:60px;font-size:21px;padding:0 26px}
+.ghost{display:inline-flex;align-items:center;min-height:60px;padding:0 22px;border:1px solid rgba(255,255,255,.6);border-radius:3px;color:#fff;font:600 18px/1 Archivo,sans-serif;text-decoration:none;transition:background .15s,color .15s}
+.ghost:hover{background:#fff;color:var(--bp)}
+.tblock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:34px;border:1px solid rgba(255,255,255,.3);max-width:600px;background:rgba(7,26,51,.45)}
+.tblock div{padding:12px 14px}
+.tblock div+div{border-left:1px solid rgba(255,255,255,.3)}
+.tblock small{display:block;font:600 10.5px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--y);margin-bottom:7px}
+.tblock b{font-weight:600;font-size:15px;line-height:1.3;color:#eef3fa}
+.ph{position:absolute;z-index:2;right:max(5vw,18px);bottom:20px;font:500 11.5px/1.4 "IBM Plex Mono",monospace;color:#cfd8e6;background:rgba(7,26,51,.75);padding:6px 10px;border:1px solid rgba(255,255,255,.2)}
+
+/* ticker */
+.tick{background:var(--y);color:var(--bp);overflow:hidden;white-space:nowrap;font:700 15px/1 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;padding:15px 0;border-top:1px solid var(--y-d);border-bottom:1px solid var(--y-d)}
+.tick div{display:inline-flex;gap:40px;padding-right:40px;animation:tick 36s linear infinite}
+.tick span::after{content:"";display:inline-block;width:8px;height:8px;border:2px solid var(--bp);border-radius:50%;margin-left:40px;vertical-align:1px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* problem helper: circuit schedule */
+.intro{color:var(--mute);margin-top:16px;max-width:36em;font-size:18px}
+.helper{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(24px,4vw,56px);margin-top:44px;align-items:start}
+.sched-h{display:flex;justify-content:space-between;font:600 11.5px/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:0 4px 10px 20px}
+.chips{display:flex;flex-direction:column;border-top:1px solid var(--ink)}
+.chips button{font:600 18px/1.25 Archivo,sans-serif;letter-spacing:-.01em;text-align:left;min-height:70px;padding:14px 18px 14px 20px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:grid;grid-template-columns:34px 24px minmax(0,1fr) auto;align-items:center;gap:14px;position:relative;transition:background .2s}
+.chips button small{display:block;font-size:14px;font-weight:400;color:var(--mute);letter-spacing:0;margin-top:2px}
+.chips button .cn{font:600 13px/1 "IBM Plex Mono",monospace;color:var(--mute);letter-spacing:.04em}
+.chips button::before{content:"";position:absolute;left:0;top:-1px;bottom:-1px;width:4px;background:var(--y);transform:scaleY(0);transition:transform .2s}
+.chips button .go{color:var(--mute);font-weight:400;transition:transform .2s,color .2s}
+.chips button:hover{background:#fff}.chips button:hover .go{transform:translateX(3px);color:var(--ink)}
+.chips button[aria-pressed=true]{background:#fff}.chips button[aria-pressed=true]::before{transform:scaleY(1)}
+.chips button[aria-pressed=true] .go,.chips button[aria-pressed=true] .cn{color:var(--ink)}
+.chips svg{width:24px;height:24px;color:#7c8899}.chips button[aria-pressed=true] svg{color:var(--bp)}
+.panel{background:var(--card);position:relative;animation:in .3s ease-out;box-shadow:0 1px 2px rgba(12,38,71,.06),0 14px 40px -14px rgba(12,38,71,.22);border-top:3px solid var(--bp)}
+.panel .tag{display:flex;justify-content:space-between;gap:12px;font:600 11.5px/1 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:16px}
+.panel .tag i{font-style:normal;display:inline-flex;align-items:center;gap:8px}
+.panel .tag i::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--y-d)}
+.panel .tag i.hot::before{background:#d43b2a}
+.panel .bd{padding:clamp(26px,3.4vw,42px)}
+.panel h3{font-size:clamp(26px,2.6vw,33px);margin-bottom:12px;letter-spacing:-.03em}
+.panel p{color:var(--mute)}
+.panel dl{margin:26px 0 0;display:grid;grid-template-columns:132px minmax(0,1fr);border-top:1px solid var(--line)}
+.panel dt,.panel dd{margin:0;padding:16px 0;border-bottom:1px solid var(--line)}
+.panel dt{font:600 11.5px/1.6 "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--bp);padding-top:19px}
+.panel dd{color:var(--ink)}
+.panel dd.quote{font-size:19px;font-weight:500;letter-spacing:-.01em}
+.panel .act{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}.panel .act span{font-size:14px;color:var(--mute)}
+@keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* how a job works: circuit nodes */
+.how{background:var(--bp);color:#fff}
+.how .eyebrow{color:#b5c3d8}.how .eyebrow::before{border-color:var(--y)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:56px;position:relative}
+.steps::before{content:"";position:absolute;left:11px;right:0;top:11px;height:2px;background:linear-gradient(90deg,var(--y) 0 18%,rgba(255,255,255,.22) 18%)}
+.step{position:relative;padding:44px 32px 8px 0}
+.step::before{content:"";position:absolute;top:0;left:0;width:24px;height:24px;border-radius:50%;background:var(--bp);border:2px solid var(--y);box-shadow:inset 0 0 0 5px var(--bp),inset 0 0 0 12px var(--y)}
+.node{font:800 64px/1 Archivo,sans-serif;letter-spacing:-.04em;color:var(--y);margin-bottom:10px}
+.step h3{color:#fff}
+.step p{color:#c3cfdf;max-width:22em;margin-top:10px}
+
+/* service area: site plan */
+.area{background:var(--deep);color:#eef2f7}
+.area .eyebrow{color:#b5c3d8}.area .eyebrow::before{border-color:var(--y)}
+.area .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.area p{color:#c3cfdf;margin-top:18px;max-width:30em}
+.subs{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;padding:0;list-style:none}
+.subs li{border:1px solid rgba(255,255,255,.22);border-radius:3px;padding:9px 14px;font:500 15px/1 Archivo,sans-serif;cursor:default;transition:background .15s,color .15s,border-color .15s}
+.subs li.on{background:var(--y);border-color:var(--y);color:var(--bp)}
+.plan{border:1px solid rgba(255,255,255,.25);background:var(--bp)}
+.map{aspect-ratio:1/0.8;width:100%;color:#eef2f7;padding:12px;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:26px 26px}
+.map svg{width:100%;height:100%;display:block;overflow:visible}
+.map text{font:600 12.5px "IBM Plex Mono",monospace;letter-spacing:.04em;fill:#e3eaf4;text-transform:uppercase}
+.map .dot{fill:#e3eaf4;transition:fill .15s}
+.map .dot.on{fill:var(--y)}
+.ptb{display:grid;grid-template-columns:1.4fr 1fr 1fr;border-top:1px solid rgba(255,255,255,.25);font:500 11.5px/1.35 "IBM Plex Mono",monospace;color:#c3cfdf}
+.ptb div{padding:9px 12px}.ptb div+div{border-left:1px solid rgba(255,255,255,.25)}
+.ptb b{display:block;color:var(--y);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:10.5px;margin-bottom:3px}
+.note{font-size:13px;color:#8c9bb0;margin-top:10px}
+
+/* before you call */
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin-top:44px}
+.box{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--bp);padding:clamp(24px,3vw,36px)}
+.box ol{margin:18px 0 0;padding:0;list-style:none;counter-reset:n;color:var(--mute)}
+.box li{counter-increment:n;display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid var(--line)}
+.box li::before{content:counter(n,decimal-leading-zero);font:800 24px/1.1 Archivo,sans-serif;letter-spacing:-.03em;color:var(--bp);border-bottom:3px solid var(--y);align-self:start;justify-self:start}
+.box li b{color:var(--ink)}
+.rev{border:1px dashed #b4bccb;display:flex;flex-direction:column;justify-content:center;background:transparent}
+.stars{color:var(--y-d);font-size:28px;letter-spacing:4px;margin:14px 0}
+.rev p{color:var(--mute)}
+
+/* call band + footer */
+.cta{background:var(--y);color:var(--bp);text-align:center}
+.cta .eyebrow{color:var(--bp)}.cta .eyebrow::before{border-color:var(--bp)}
+.cta .num{display:block;font:800 clamp(58px,11vw,156px)/1 Archivo,sans-serif;letter-spacing:-.045em;margin:14px 0 30px;text-decoration:none;white-space:nowrap}
+.cta .call{background:var(--bp);color:#fff;min-height:60px;font-size:21px;padding:0 30px}
+.cta .call:hover{background:var(--bp2)}
+.cta .sign{margin-top:22px;font-size:17px;font-weight:500}
+footer{background:var(--deep);color:#97a5b9;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between}
+footer b{color:#fff;font:800 19px/1.25 Archivo,sans-serif;letter-spacing:-.02em}
+footer small{display:block;margin-top:24px;font-size:12px;color:#6c7b91;width:100%}
+.bar{display:none}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.seen{opacity:1;transform:none}
+
+@media(max-width:960px){.nav{display:none}.helper,.area .wrap,.two{grid-template-columns:1fr}}
+@media(max-width:640px){
+ .top .call{display:none}
+ .mark b{font-size:18px}
+ .hero{min-height:auto;display:block}
+ .hero img{position:relative;display:block;height:auto;aspect-ratio:4/3;object-position:72% 40%}
+ .hero::before{bottom:auto;height:calc(100vw * .75);background:linear-gradient(0deg,rgba(7,26,51,.9) 0%,rgba(7,26,51,0) 38%)}
+ .hero::after{display:none}
+ .hero .wrap{padding-top:10px;padding-bottom:36px;margin-top:-26px}
+ .hero .call,.ghost{width:100%;justify-content:center}
+ .tblock{grid-template-columns:1fr}
+ .tblock div+div{border-left:0;border-top:1px solid rgba(255,255,255,.3)}
+ .tblock div{display:grid;grid-template-columns:78px 1fr;align-items:baseline}
+ .tblock small{margin:0}
+ .ph{top:14px;bottom:auto;right:14px;left:auto}
+ .chips button{font-size:17px;min-height:64px;padding:12px 10px 12px 14px;gap:10px;grid-template-columns:28px 22px minmax(0,1fr) auto}
+ .sched-h{padding-left:14px}
+ .panel dl{grid-template-columns:1fr}.panel dt{border-bottom:0;padding-bottom:0}.panel dd{padding-top:4px}
+ .steps{grid-template-columns:1fr}
+ .steps::before{left:11px;right:auto;top:0;bottom:0;width:2px;height:auto;background:rgba(255,255,255,.22)}
+ .step{padding:0 0 34px 48px}
+ .node{font-size:52px}
+ .ptb{grid-template-columns:1fr}.ptb div+div{border-left:0;border-top:1px solid rgba(255,255,255,.25)}
+ body{padding-bottom:84px}
+ .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bp);border-top:3px solid var(--y)}
+ .bar .call{width:100%;justify-content:center;font-size:20px;min-height:56px}
+}
+@media(prefers-reduced-motion:reduce){.tick div,.panel{animation:none}html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Private demo</b> prepared by Kingdom Business Australia for Anthony Adams Electrical and Data Services. Not a live website.</div>
+
+<header class="top"><div class="wrap">
+  <a class="mark" href="#top" aria-label="Anthony Adams Electrical and Data Services, home">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="none" stroke="#ffcf1a" stroke-width="2"/><path d="M19 5 10 19h7l-2 10 9-14h-7z" fill="#ffcf1a"/></svg>
+    <span><b>Anthony Adams</b><small>Electrical + data · Aspley</small></span>
+  </a>
+  <nav class="nav" aria-label="Sections"><a href="#help">Get help</a><a href="#how">How it works</a><a href="#area">Service area</a><a href="#prep">Before you call</a></nav>
+  <a class="call" href="tel:0424343674"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z"/></svg>0424 343 674</a>
+</div></header>
+
+<section class="hero" id="top">
+  <img src="hero.jpg" alt="An electrician in a work vest drilling a fitting on the outside wall of a house" fetchpriority="high">
+  <div class="wrap"><div class="in">
+    <div class="dwg"><span>DWG 01</span><span>Aspley QLD 4034</span><span>Electrical + data</span></div>
+    <h1>Your Aspley electrician, <span>wired right the first time.</span></h1>
+    <p class="lead">Power, lighting, safety switches and data cabling across Brisbane’s north. You deal with Anthony from the first call to the final test, with the price agreed before any work starts.</p>
+    <div class="ctas"><a class="call" href="tel:0424343674"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z"/></svg>Call Anthony 0424 343 674</a><a class="ghost" href="#help">What’s the problem?</a></div>
+    <div class="tblock" aria-label="At a glance">
+      <div><small>Who</small><b>Anthony on every job</b></div>
+      <div><small>Price</small><b>Agreed before work</b></div>
+      <div><small>Base</small><b>Aspley, northside</b></div>
+    </div>
+  </div></div>
+  <span class="ph">Placeholder photo. Anthony’s own photo goes here.</span>
+</section>
+
+<div class="tick" aria-hidden="true"><div id="tick"></div></div>
+
+<section class="band" id="help"><div class="wrap reveal">
+  <span class="eyebrow">Quick help</span>
+  <h2>What’s going on at your place?</h2>
+  <p class="intro">Tap the closest match. I’ll tell you what’s usually behind it, what’s safe to do right now, and what to say when you ring me.</p>
+  <div class="helper">
+    <div>
+      <div class="sched-h" aria-hidden="true"><span>Circuit schedule</span><span>Select</span></div>
+      <div class="chips" role="group" aria-label="Choose a problem" id="chips"></div>
+    </div>
+    <div class="panel" aria-live="polite" id="panel"></div>
+  </div>
+</div></section>
+
+<section class="band how gridbg" id="how"><div class="wrap reveal">
+  <span class="eyebrow">No runaround</span>
+  <h2>How a job works with me</h2>
+  <div class="steps">
+    <div class="step"><div class="node">01</div><h3>You call me</h3><p>You talk to me, not a call centre. A photo of the problem or your switchboard helps me bring the right gear.</p></div>
+    <div class="step"><div class="node">02</div><h3>Price before work</h3><p>I’ll find the fault, explain it in plain English and agree the price with you before I start.</p></div>
+    <div class="step"><div class="node">03</div><h3>Tested and tidy</h3><p>I test everything before I leave, clean up after myself and show you what I’ve done.</p></div>
+  </div>
+</div></section>
+
+<section class="band area" id="area"><div class="wrap reveal">
+  <div>
+    <span class="eyebrow">Service area</span>
+    <h2>Close by on the northside</h2>
+    <p>I’m based in Aspley, so most jobs around Brisbane’s north are a short drive for me. If your suburb isn’t listed, give me a call and ask.</p>
+    <ul class="subs" id="subs"></ul>
+  </div>
+  <div>
+    <div class="plan">
+      <div class="map"><svg viewBox="0 0 520 420" id="map" role="img" aria-label="Schematic map of northside suburbs around Aspley"></svg></div>
+      <div class="ptb"><div><b>Drawing</b>Service area, Aspley base</div><div><b>Scale</b>Schematic, not to scale</div><div><b>Sheet</b>02 of 02</div></div>
+    </div>
+    <p class="note">Demo note: service area to be confirmed with Anthony.</p>
+  </div>
+</div></section>
+
+<section class="band" id="prep"><div class="wrap reveal">
+  <span class="eyebrow">Save time and money</span>
+  <h2>Before you call me</h2>
+  <div class="two">
+    <div class="box">
+      <h3>Five things that help me fix it faster</h3>
+      <ol>
+        <li><span><b>Find your switchboard.</b> It’s often in the garage, laundry or on an outside wall. Knowing where it is helps in an emergency.</span></li>
+        <li><span><b>Take a photo of the switchboard</b> with the cover open, so I can see what’s there before I arrive.</span></li>
+        <li><span><b>Note what tripped and when.</b> Was it after rain, or when a certain appliance went on?</span></li>
+        <li><span><b>For new lights or power points,</b> jot down where you want them and snap a photo of each spot.</span></li>
+        <li><span><b>For data or TV points,</b> tell me where your modem sits now and which rooms drop out.</span></li>
+      </ol>
+    </div>
+    <div class="box rev">
+      <h3>What locals say</h3>
+      <div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p>My real Google reviews will go here once the site is live.</p><p class="note" style="color:var(--mute);opacity:.85">Demo note: Kingdom Business Australia never writes reviews for you.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band cta" id="contact"><div class="wrap">
+  <span class="eyebrow">Power out, tripping or new work? Give me a call</span>
+  <a class="num" href="tel:0424343674">0424 343 674</a>
+  <a class="call" href="tel:0424343674">Call Anthony now</a>
+  <p class="sign">You’ll get me on the other end, not a call centre. Talk soon, Anthony.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b>Anthony Adams Electrical and Data Services</b><br>Aspley, Brisbane QLD<br>0424 343 674</div>
+  <div>Electrical contractor licence: to be added<br>ABN: to be added</div>
+  <div>Website demo by Kingdom Business Australia</div>
+  <small>Placeholder hero photo from Unsplash (Unsplash License), to be replaced with Anthony’s own photo. Services and service area to be confirmed.</small>
+</div></footer>
+
+<div class="bar"><a class="call" href="tel:0424343674"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z"/></svg>Call Anthony 0424 343 674</a></div>
+
+<script>
+{
+const esc=s=>String(s).replace(/'/g,'’').replace(/^"(.*)"$/,'“$1”').replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tk=["Safety switches","Power points","Lighting and downlights","Ceiling fans","Smoke alarms","Data cabling","TV points","Fault finding"];
+document.getElementById('tick').innerHTML=[...tk,...tk].map(t=>`<span>${esc(t)}</span>`).join('');
+
+const ic={
+ trip:'<rect x="5" y="3" width="14" height="18" rx="1.5" stroke="currentColor" stroke-width="2" fill="none"/><rect x="9" y="7" width="6" height="5" fill="currentColor"/><path d="M9 16h6" stroke="currentColor" stroke-width="2"/>',
+ out:'<path d="M9 18h6M10 21h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 3a6 6 0 00-3.5 10.9V16h7v-2.1A6 6 0 0012 3z" stroke="currentColor" stroke-width="2" fill="none"/><path d="M4 4l16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ hot:'<path d="M12 3s5 5 5 10a5 5 0 01-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>',
+ smoke:'<circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="17" cy="8" r="1.2" fill="currentColor"/>',
+ points:'<rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M8 10v3M11 10v3M15 10v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ data:'<rect x="4" y="5" width="16" height="12" rx="1.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M9 9h6v4H9zM12 17v3M8 20h8" stroke="currentColor" stroke-width="2" fill="none"/>'
+};
+const probs=[
+ {k:"trip",t:"Safety switch keeps tripping",tag:"Common",h:"Power keeps cutting out",d:"Usually it’s a faulty appliance, water getting into an outdoor power point or light, or wiring that’s worn. Finding which one is the job, and it’s quicker with a little detective work from you.",n:"Unplug everything on that circuit and reset the switch once. If it stays on, plug things back in one at a time and note which one trips it. If it won’t reset, leave it off.",s:"\"My safety switch keeps tripping, and I think it’s when the kettle goes on.\""},
+ {k:"out",t:"Power out in part of the house",tag:"Fault finding",h:"Some rooms dead, the rest fine",d:"Often a tripped breaker or safety switch, sometimes a loose connection or a failed power point. Check the street first: if the neighbours are out too, it’s Energex, not your wiring.",n:"Look at your switchboard for anything switched down. Reset it once. If it trips straight away, leave it off and call me.",s:"\"The power’s out in two bedrooms, and the board shows one switch down.\""},
+ {k:"hot",t:"Burning smell or a hot power point",tag:"Act now",hot:1,h:"Smell, heat, buzzing or scorch marks",d:"Don’t wait on this one. A hot or discoloured power point or switch can mean a loose or overloaded connection, and it needs looking at today.",n:"Stop using it and unplug what you safely can. If it’s safe to reach, switch that circuit off at the board. If there’s smoke or flame, get out and call 000.",s:"\"A power point in my lounge is hot and smells like burning. I’ve switched it off.\""},
+ {k:"smoke",t:"Smoke alarms",tag:"Queensland rules",h:"Upgrading or replacing smoke alarms",d:"Queensland homes are moving to interconnected photoelectric alarms in every bedroom, in hallways and on each level. I can check what you’ve got and tell you what’s needed.",n:"Press the test button on each alarm and note the date on the back. Count your bedrooms and levels.",s:"\"I want to check my smoke alarms meet the Queensland rules.\""},
+ {k:"points",t:"More power points or lights",tag:"Planned work",h:"New power points, lights or fans",d:"Extra power points, LED downlights, outdoor lights and ceiling fans. Get me in early on a reno and I can run everything before the walls are closed up.",n:"Walk through the house and mark where you want things. A photo of each spot helps me quote properly.",s:"\"I’d like a quote for four more power points and two ceiling fans.\""},
+ {k:"data",t:"Data, TV or Wi-Fi dropouts",tag:"Data cabling",h:"Weak Wi-Fi or no data point where you need it",d:"A wired data point or a better-placed access point usually fixes dead spots, especially for a home office or the TV. I can also add or move TV antenna points.",n:"Note which rooms drop out and where your modem sits now. A photo of the modem area helps.",s:"\"My home office has terrible Wi-Fi and I’d like a data point run in.\""}
+];
+const chips=document.getElementById('chips'),panel=document.getElementById('panel');
+chips.innerHTML=probs.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}"><span class="cn">C${i+1}</span><svg viewBox="0 0 24 24" aria-hidden="true">${ic[p.k]}</svg><span>${esc(p.t)}<small>${esc(p.tag)}</small></span><span class="go" aria-hidden="true">&rarr;</span></button>`).join('');
+const show=i=>{const p=probs[i];
+ panel.style.animation='none';void panel.offsetWidth;panel.style.animation='';
+ panel.innerHTML=`<div class="bd"><div class="tag"><i class="${p.hot?'hot':''}">${esc(p.tag)}</i><span>C${i+1}</span></div><h3>${esc(p.h)}</h3><p>${esc(p.d)}</p><dl><dt>Right now</dt><dd>${esc(p.n)}</dd><dt>When you ring me</dt><dd class="quote">${esc(p.s)}</dd></dl><div class="act"><a class="call" href="tel:0424343674">Call me about this</a><span>You’ll get me on the phone, not a call centre.</span></div></div>`;
+ chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));};
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+show(0);
+
+/* [name, x, y, labelX, labelY, anchor] positions roughly follow real geography */
+const subs=[["Aspley",260,210,260,258,"middle",1],["Carseldine",260,105,272,92,"start"],["Bald Hills",205,38,193,30,"end"],["Bracken Ridge",320,40,332,36,"start"],["Taigum",400,110,412,114,"start"],["Bridgeman Downs",95,160,95,140,"middle"],["Zillmere",380,210,392,214,"start"],["Geebung",420,290,432,294,"start"],["Chermside",320,350,320,378,"middle"],["Chermside West",200,350,200,378,"middle"],["McDowall",95,300,95,328,"middle"]];
+const map=document.getElementById('map');
+map.innerHTML=`<circle cx="260" cy="210" r="185" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-dasharray="3 7"/><circle cx="260" cy="210" r="105" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-dasharray="3 7"/><g font-family="IBM Plex Mono" font-size="10" fill="#8c9bb0"><text x="8" y="16">N ↑</text></g>`+
+ subs.slice(1).map(s=>`<path d="M260 210 H${s[1]} V${s[2]}" fill="none" stroke="currentColor" stroke-opacity=".16"/>`).join('')+
+ subs.map((s,i)=>{const big=s[6];
+  return `<circle class="dot${big?' on':''}" cx="${s[1]}" cy="${s[2]}" r="${big?11:5.5}"/>${big?`<circle cx="${s[1]}" cy="${s[2]}" r="20" fill="none" stroke="#ffcf1a" stroke-width="2"/>`:''}<text x="${s[3]}" y="${s[4]}" text-anchor="${s[5]}">${esc(s[0])}${big?' (base)':''}</text>`}).join('');
+const ul=document.getElementById('subs');
+ul.innerHTML=subs.map((s,i)=>`<li data-i="${i}" tabindex="0">${esc(s[0])}</li>`).join('');
+const dots=[...map.querySelectorAll('.dot')];
+const hi=i=>{dots.forEach((d,j)=>{const on=j===i||j===0;d.classList.toggle('on',on);d.setAttribute('r',j===0?11:(on?9:5.5))});ul.querySelectorAll('li').forEach((l,j)=>l.classList.toggle('on',j===i&&i!==0))};
+ul.addEventListener('mouseover',e=>{const l=e.target.closest('li');if(l)hi(+l.dataset.i)});
+ul.addEventListener('focusin',e=>{const l=e.target.closest('li');if(l)hi(+l.dataset.i)});
+ul.addEventListener('mouseleave',()=>hi(0));
+ul.addEventListener('focusout',()=>hi(0));
+
+const rv=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.08});rv.forEach(el=>io.observe(el))}else rv.forEach(el=>el.classList.add('seen'));
+}
+</script>
+</body>
+</html>
