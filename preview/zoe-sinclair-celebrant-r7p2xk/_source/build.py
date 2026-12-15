@@ -100,7 +100,7 @@ teaser = "".join(f'''<div class="pk rv"><span class="dot"></span><h3>{n}</h3><di
 home = head(p, "Zoe Sinclair · Marriage Celebrant, Brisbane (private demo)", "Warm, joyful wedding ceremonies in Brisbane with marriage celebrant Zoe Sinclair. Three simple packages and an easy enquiry form.") + header(p, "home") + f'''
 <main>
 <section class="hero" style="padding:0">
-<img class="photo" src="assets/ceremony.jpg" alt="Zoe Sinclair, in a yellow dress, marrying a couple under a floral arbour on a hilltop" width="1536" height="1024" fetchpriority="high">
+<img class="photo" src="assets/ceremony.jpg" alt="A couple kissing under a floral arbour on a hilltop overlooking the valley" width="1836" height="1024" fetchpriority="high">
 <img class="heart" src="assets/heart.png" alt="" aria-hidden="true">
 <div class="wrap">
 <span class="label">Brisbane marriage celebrant</span>
