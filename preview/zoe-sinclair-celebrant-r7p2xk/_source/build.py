@@ -12,6 +12,7 @@ def head(p, title, desc):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>{title}</title>
+<meta name="claude:search" content="Private demo website for a Brisbane marriage celebrant, prepared by Kingdom Business Australia. Retro 70s pink pattern, arch-shaped package card, step-by-step process and an enquiry form.">
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#fbf4ee">
 {FONTS}
