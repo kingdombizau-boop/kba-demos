@@ -45,8 +45,6 @@ def footer(p):
 <div><img class="logo" src="{p}assets/zoe-logo.png" alt="Zoe Sinclair, Marriage Celebrant" width="600" height="198"><p>Warm, joyful ceremonies.<br>Brisbane based, happy to travel.</p></div>
 <div><h4>Say hello</h4><ul>
 <li><a href="{p}enquire/index.html">Send an enquiry</a></li>
-<li><a href="mailto:zoemarrysyou@gmail.com">zoemarrysyou@gmail.com</a></li>
-<li><a href="tel:0408181528">0408 181 528</a></li>
 <li><a href="https://www.instagram.com/zoemarrysyou_/" target="_blank" rel="noopener">Instagram @zoemarrysyou_</a></li>
 </ul></div>
 <div><h4>Find me</h4><div class="shop"><img src="{p}assets/mimish.jpg" alt="Drawing of The Mimish Collective shopfront with its pink door"><p style="margin:0">The Mimish Collective<br>2/36 Cole Street<br>Alderley QLD</p></div></div>
@@ -100,7 +98,7 @@ teaser = "".join(f'''<div class="pk rv"><span class="dot"></span><h3>{n}</h3><di
 home = head(p, "Zoe Sinclair · Marriage Celebrant, Brisbane (private demo)", "Warm, joyful wedding ceremonies in Brisbane with marriage celebrant Zoe Sinclair. Three simple packages and an easy enquiry form.") + header(p, "home") + f'''
 <main>
 <section class="hero" style="padding:0">
-<img class="photo" src="assets/ceremony.jpg" alt="A couple kissing under a floral arbour on a hilltop overlooking the valley" width="1836" height="1024" fetchpriority="high">
+<img class="photo" src="assets/hero-v3.jpg" alt="A couple kissing under a floral arbour on a hilltop overlooking the valley" width="1836" height="1024" fetchpriority="high">
 <img class="heart" src="assets/heart.png" alt="" aria-hidden="true">
 <div class="wrap">
 <span class="label">Brisbane marriage celebrant</span>
@@ -204,8 +202,8 @@ enq = head(p, "Enquire · Zoe Sinclair, Marriage Celebrant (private demo)", "Che
 <div class="form-side rv">
 <div class="arch"><img src="../assets/zoe.jpg" alt="Zoe Sinclair smiling" width="652" height="978"></div>
 <h2>Tell me about your day</h2>
-<p>Pop in your date and any questions. I read every enquiry, and if I’m already booked I’ll let you know quickly.</p>
-<div class="contact"><a href="mailto:zoemarrysyou@gmail.com">zoemarrysyou@gmail.com</a><a href="tel:0408181528">0408 181 528</a><a href="https://www.instagram.com/zoemarrysyou_/" target="_blank" rel="noopener">@zoemarrysyou_</a></div>
+<p>Pop in your date and any questions. Every enquiry comes straight to me, and if I’m already booked I’ll let you know quickly.</p>
+<div class="contact"><a href="https://www.instagram.com/zoemarrysyou_/" target="_blank" rel="noopener">See my weddings on Instagram</a></div>
 </div>
 <form id="enq" class="rv" novalidate>
 <div class="fields">
