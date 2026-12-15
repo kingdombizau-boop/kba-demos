@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>RL Painting &amp; Roof Restoration · House painter and roof restoration in Lawnton (private demo)</title>
+<meta name="claude:search" content="Private demo website for RL Painting &amp; Roof Restoration, house painter and roof restoration in Lawnton, prepared by Kingdom Business Australia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* T08 COLOUR CARD. Trade track. Manrope ExtraBold + Manrope. Bright white page, ink black, the accent as paint.
+   Custom detail: a paint colour card. Tints of the accent sit as swatch chips under the headline, and the steps are paint swatch cards.
+   Full-height photo of the painter at work. Accent = --accent / --on-accent; swatch tints are mixed from it. */
+:root{--accent:#e4572e;--on-accent:#fff;--ink:#141517;--mute:#5d6066;--line:#e8e6e3;--paper:#f7f6f4;
+--t1:color-mix(in srgb,var(--accent) 18%,#fff);--t2:color-mix(in srgb,var(--accent) 40%,#fff);--t3:color-mix(in srgb,var(--accent) 70%,#fff);--t5:color-mix(in srgb,var(--accent) 70%,#000)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.04em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(44px,4.7vw,72px)}h2{font-size:clamp(32px,3.8vw,52px)}h3{font-size:21px;letter-spacing:-.02em;line-height:1.25}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(60px,7.5vw,112px) max(5vw,18px)}
+.demo{background:var(--ink);color:#a4a7ac;font-size:13px;text-align:center;padding:7px 16px}.demo b{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;background:var(--ink);color:#fff;font:800 17px/1 Manrope,sans-serif;letter-spacing:-.01em;text-decoration:none;border:0;border-radius:2px;white-space:nowrap;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.acc{background:var(--accent);color:var(--on-accent)}
+.btn.out{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+a:focus-visible,button:focus-visible,li:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);padding:0 max(5vw,18px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:74px}
+.mark{text-decoration:none;display:flex;align-items:center;gap:12px;font-weight:800;font-size:21px;letter-spacing:-.04em}
+.mark i{display:flex;gap:3px}.mark i b{width:9px;height:26px;border-radius:2px;background:var(--t2)}.mark i b:nth-child(2){background:var(--accent)}.mark i b:nth-child(3){background:var(--t5)}
+.nav{display:flex;gap:28px;font-weight:600;font-size:15px}.nav a{text-decoration:none;color:var(--mute)}.nav a:hover{color:var(--ink)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);min-height:min(calc(100vh - 110px),690px)}
+.hero .txt{display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,5vw,72px) clamp(28px,4vw,72px) clamp(40px,5vw,64px) max(5vw,18px);max-width:calc(640px + max(5vw,18px) + 72px);justify-self:end;width:100%}
+.lab{font-weight:700;font-size:15px;color:var(--mute);margin-bottom:20px}
+.lab b{color:var(--t5)}
+.lead{font-size:clamp(18px,1.5vw,20px);color:var(--mute);margin:20px 0 26px;max-width:30em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.chips5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:28px;max-width:480px}
+.chips5 div{border:1px solid var(--line);padding:6px 6px 8px;background:#fff;font-size:11.5px;font-weight:700;line-height:1.25;color:var(--mute)}
+.chips5 div::before{content:"";display:block;height:34px;margin-bottom:7px;background:var(--c)}
+.pic{position:relative;overflow:hidden;background:var(--paper)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.pic .ph{position:absolute;left:16px;top:16px;font-size:12px;color:#fff;background:rgba(0,0,0,.5);padding:6px 10px}
+.pic .card{position:absolute;right:20px;bottom:20px;background:#fff;padding:10px 12px 12px;width:150px;box-shadow:0 18px 40px -16px rgba(0,0,0,.45);font-size:13px;font-weight:700;line-height:1.3}
+.pic .card::before{content:"";display:block;height:70px;background:var(--accent);margin-bottom:8px}
+.pic .card small{display:block;font-weight:500;color:var(--mute)}
+
+.facts{background:var(--ink);color:#fff;padding:0 max(5vw,18px)}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.facts div{padding:22px 24px 22px 0;display:flex;gap:14px;align-items:center;font-weight:700}
+.facts div+div{padding-left:24px;border-left:1px solid #2e3034}
+.facts i{width:14px;height:14px;background:var(--accent);flex:none}
+
+.intro{color:var(--mute);margin-top:16px;max-width:34em;font-size:18px}
+.helper{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);margin-top:44px}
+.chips{border-top:1px solid var(--line)}
+.chips button{width:100%;font:700 18px/1.25 Manrope,sans-serif;letter-spacing:-.015em;text-align:left;min-height:68px;padding:14px 14px 14px 18px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:16px;position:relative;transition:background .2s}
+.chips button small{display:block;font-size:14px;font-weight:500;color:var(--mute);letter-spacing:0;margin-top:2px}
+.chips svg{width:26px;height:26px;color:#8b8e93}
+.chips .go{color:var(--mute)}
+.chips button:hover{background:var(--paper)}
+.chips button[aria-pressed=true]{background:var(--t1)}
+.chips button[aria-pressed=true]::before{content:"";position:absolute;left:0;top:-1px;bottom:-1px;width:5px;background:var(--accent)}
+.chips button[aria-pressed=true] svg{color:var(--t5)}
+.panel{background:#fff;border:1px solid var(--line);display:grid;grid-template-columns:14px minmax(0,1fr)}
+.panel::before{content:"";background:linear-gradient(var(--t1) 0 25%,var(--t2) 25% 50%,var(--t3) 50% 75%,var(--accent) 75%)}
+.panel.anim{animation:in .3s ease-out}
+.panel .bd{padding:clamp(26px,3.4vw,42px)}
+.panel .tag{font-size:14px;font-weight:700;color:var(--t5);margin-bottom:12px}
+.panel h3{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.035em;margin-bottom:12px}
+.panel p{color:var(--mute)}
+.panel dl{margin:24px 0 0;display:grid;grid-template-columns:150px minmax(0,1fr);border-top:1px solid var(--line)}
+.panel dt,.panel dd{margin:0;padding:15px 0;border-bottom:1px solid var(--line)}
+.panel dt{font-weight:800;font-size:15px}
+.panel dd.quote{font-size:19px;font-weight:700}
+.panel .act{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}.panel .act span{font-size:14px;color:var(--mute)}
+.panel .btn{background:var(--accent);color:var(--on-accent)}
+@keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.how{background:var(--paper)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:52px}
+.step{background:#fff;padding:12px 12px 26px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 14px 30px -18px rgba(0,0,0,.25);transition:transform .2s}
+.step:hover{transform:translateY(-4px) rotate(-.5deg)}
+.step .sw{height:120px;background:var(--c);display:flex;align-items:flex-end;padding:12px 14px;font-weight:800;font-size:15px;color:var(--fc,var(--ink))}
+.step h3,.step p{padding:0 10px}
+.step h3{margin-top:20px}
+.step p{color:var(--mute);margin-top:8px}
+
+.area .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.area p{color:var(--mute);margin-top:18px;max-width:30em}
+.subs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none}
+.subs li{border:1px solid var(--line);padding:9px 14px 9px 12px;font-size:15px;font-weight:600;cursor:default;display:flex;align-items:center;gap:8px;transition:background .15s}
+.subs li::before{content:"";width:10px;height:10px;background:var(--t2)}
+.subs li:first-child::before,.subs li.on::before{background:var(--accent)}
+.subs li.on{background:var(--t1)}
+.map{aspect-ratio:1/.83;background:var(--paper);padding:16px}
+.map svg{width:100%;height:100%;display:block;overflow:visible}
+.map .ring{fill:none;stroke:var(--t2);stroke-width:2}
+.map .spoke{stroke:var(--ink);stroke-opacity:.12}
+.map .dot{fill:var(--ink)}.map .base .dot,.map .on .dot{fill:var(--accent)}
+.map .halo{fill:var(--t1);stroke:none}
+.map .base .dot{position:relative}
+.map text{font:700 15px Manrope,sans-serif;fill:var(--ink)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin-top:44px}
+.box{background:var(--paper);padding:clamp(24px,3vw,38px)}
+.box ul{list-style:none;margin:18px 0 0;padding:0}
+.box li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid var(--line);color:var(--mute)}
+.box li::before{content:"";width:18px;height:18px;background:var(--accent);margin-top:4px}
+.box li:nth-child(2)::before{background:var(--t3)}.box li:nth-child(3)::before{background:var(--t2)}.box li:nth-child(4)::before{background:var(--t1)}
+.box li b{color:var(--ink)}
+.rev{background:transparent;border:2px dashed var(--line);display:flex;flex-direction:column;justify-content:center}
+.stars{color:var(--accent);font-size:28px;letter-spacing:4px;margin:12px 0}
+.rev p{color:var(--mute)}
+
+.cta{background:var(--accent);color:var(--on-accent);text-align:center;position:relative}
+.cta::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:linear-gradient(90deg,var(--t1) 0 25%,var(--t2) 25% 50%,var(--t3) 50% 75%,var(--t5) 75%)}
+.cta .num{display:block;font-weight:800;font-size:clamp(60px,11vw,164px);letter-spacing:-.06em;line-height:.95;text-decoration:none;white-space:nowrap;margin:18px 0 30px}
+.cta .btn{background:var(--on-accent);color:var(--accent)}
+.cta .sign{margin-top:22px;font-weight:700}
+footer{padding:44px max(5vw,18px) 56px;color:var(--mute);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between}
+footer b{color:var(--ink);font-size:19px;letter-spacing:-.03em}
+footer small{display:block;width:100%;font-size:12px;margin-top:10px}
+.bar{display:none}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.reveal.seen{opacity:1;transform:none}
+
+@media(max-width:960px){.nav{display:none}.helper,.area .wrap,.two{grid-template-columns:1fr}
+ .hero{grid-template-columns:1fr}.pic{order:-1;aspect-ratio:4/3.4}.hero .txt{justify-self:stretch;max-width:none;padding-top:28px}}
+@media(max-width:640px){
+ .top .btn{display:none}
+ .ctas .btn{width:100%}
+ .chips5 div{font-size:10.5px}.chips5 div::before{height:34px}
+ .pic .card{width:118px;right:12px;bottom:12px}.pic .card::before{height:48px}
+ .facts .wrap{grid-template-columns:1fr}.facts div,.facts div+div{padding:14px 0;border-left:0;border-top:1px solid #2e3034}.facts div:first-child{border-top:0}
+ .steps{grid-template-columns:1fr}
+ .panel dl{grid-template-columns:1fr}.panel dt{border-bottom:0;padding-bottom:0}.panel dd{padding-top:4px}
+ body{padding-bottom:86px}
+ .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+ .bar .btn{width:100%;min-height:56px;font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.panel.anim{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+.pic img{object-position:50% 0}
+@media(max-width:960px){.pic .card{display:none}}
+
+</style>
+</head>
+<body>
+<div class="demo"><b>Private demo</b> prepared by Kingdom Business Australia for RL Painting &amp; Roof Restoration. Not a live website.</div>
+<header class="top"><div class="wrap">
+ <a class="mark" href="#top"><i aria-hidden="true"><b></b><b></b><b></b></i>RL Painting &amp; Roof Restoration</a>
+ <nav class="nav" aria-label="Sections"><a href="#help">Jobs</a><a href="#how">How I work</a><a href="#area">Area</a><a href="#prep">Before you call</a></nav>
+ <a class="btn acc" href="tel:0430084495">Call 0430 084 495</a>
+</div></header>
+
+<section class="hero" id="top">
+ <div class="txt">
+  <span class="lab">Painting and roof restoration · <b>Lawnton</b> and surrounds</span>
+  <h1>Lawnton painting and roof restoration, done once.</h1>
+  <p class="lead">Interiors, exteriors and tired roofs across Moreton Bay. Proper prep, a clean site and a clear quote before a single tin is opened.</p>
+  <div class="ctas"><a class="btn acc" href="tel:0430084495">Call 0430 084 495</a><a class="btn out" href="#help">What needs doing?</a></div>
+  <div class="chips5" aria-hidden="true"><div style="--c:var(--t1)">Prep</div><div style="--c:var(--t2)">Patch</div><div style="--c:var(--t3)">Prime</div><div style="--c:var(--accent)">Paint</div><div style="--c:var(--t5)">Tidy up</div></div>
+ </div>
+ <div class="pic"><img src="hero.jpg" alt="A painter on a ladder painting the outside of a house blue" fetchpriority="high"><span class="ph">Stock photo: your own photo goes here</span><span class="card">RL Painting &amp; Roof Restoration<small>Lawnton, Moreton Bay</small></span></div>
+</section>
+<div class="facts"><div class="wrap"><div><i></i>You deal with me</div><div><i></i>Clear quote first</div><div><i></i>Clean, covered and tidy</div></div></div>
+
+<section class="band" id="help"><div class="wrap reveal">
+ <h2>What needs doing?</h2>
+ <p class="intro">Tap the closest match. I’ll tell you how I usually tackle it, what you can do now, and what to say when you ring.</p>
+ <div class="helper"><div class="chips" id="chips" role="group" aria-label="Choose a painting or roof job"></div><div class="panel" id="panel" aria-live="polite"></div></div>
+</div></section>
+
+<section class="band how" id="how"><div class="wrap reveal">
+ <h2>How I work</h2>
+ <div class="steps">
+  <div class="step"><div class="sw" style="--c:var(--t1)">Step 1</div><h3>We walk through it</h3><p>You talk to me, not a salesperson. I look at every wall, eave and roof line with you.</p></div>
+  <div class="step"><div class="sw" style="--c:var(--t3)">Step 2</div><h3>A clear quote</h3><p>Prep, paint, colours and timing written down, so there are no surprises later.</p></div>
+  <div class="step"><div class="sw" style="--c:var(--accent);--fc:var(--on-accent)">Step 3</div><h3>Finished and spotless</h3><p>Floors and gardens covered, edges sharp, and everything put back the way I found it.</p></div>
+ </div>
+</div></section>
+
+<section class="band area" id="area"><div class="wrap reveal">
+ <div><h2>Lawnton and nearby</h2><p>I’m based in Lawnton, so these Moreton Bay suburbs are close by. Further out? Call me and ask.</p><ul class="subs" id="subs"></ul></div>
+ <div><div class="map"><svg id="map" role="img" aria-label="Schematic map of suburbs around Lawnton"></svg></div><p class="note">Schematic, not to scale. Demo note: service area to be confirmed with the owner.</p></div>
+</div></section>
+
+<section class="band" id="prep" style="padding-top:0"><div class="wrap reveal">
+ <h2>Before you call me</h2>
+ <div class="two">
+  <div class="box"><h3>Four things that help me quote</h3><ul>
+   <li><span><b>Which rooms or walls?</b> A rough list, or “the whole outside”, is a good start.</span></li>
+   <li><span><b>Photos</b> of the walls, eaves or roof, including any flaking, cracks or rust.</span></li>
+   <li><span><b>Colours you like.</b> Paint chips, a brand name or a photo of a house you like.</span></li>
+   <li><span><b>Your timing,</b> and anything coming up like a sale, a rental change or an event.</span></li>
+  </ul></div>
+  <div class="box rev"><h3>What locals say</h3><div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>My real Google reviews go here once the site is live.</p><p class="note">Demo note: Kingdom Business Australia never writes reviews.</p></div>
+ </div>
+</div></section>
+
+<section class="band cta" id="contact"><div class="wrap">
+ <h2>Ready for a fresh coat, inside or up top?</h2>
+ <a class="num" href="tel:0430084495">0430 084 495</a>
+ <a class="btn" href="tel:0430084495">Call me now</a>
+ <p class="sign">You’ll talk to me, not a call centre. Talk soon.</p>
+</div></section>
+
+<footer><div class="wrap">
+ <div><b>RL Painting &amp; Roof Restoration</b><br>Lawnton QLD · 0430 084 495</div>
+ <div>QBCC licence: to be added<br>ABN: to be added</div>
+ <div>Website by Kingdom Business Australia</div>
+ <small>Photo: Patrick / Unsplash. Stock photo for this demo, to be swapped for the business’s own photos.</small>
+</div></footer>
+<div class="bar"><a class="btn acc" href="tel:0430084495">Call 0430 084 495</a></div>
+<script>
+window.SITE={tel:"0430084495",accent:"#1f4fb8",
+ suburbs:["Lawnton","Strathpine","Bray Park","Petrie","Kallangur","Brendale","Joyner","Warner","Cashmere","Griffin","Murrumba Downs"],
+ labels:{now:"You can do now",say:"When you ring me"},
+ problems:[
+  {k:"brush",t:"Interior repaint",tag:"Most asked for",h:"Rooms that need a fresh coat",d:"Walls, ceilings, doors and trims. Most of the work is in the prep: filling, sanding and cutting in clean lines.",n:"Pick the rooms and have a think about colours. Take down anything you don’t want moved.",s:"“I’d like a quote for three bedrooms and the hallway.”"},
+  {k:"home",t:"Exterior repaint",tag:"Big difference",h:"Weatherboards, render or eaves looking tired",d:"Peeling, chalky or faded paint needs the right prep and primer, or the new coat won’t last in the Queensland sun.",n:"Take photos of the worst sides of the house, close up and from the street.",s:"“The outside of my house is peeling on the western side.”"},
+  {k:"roof",t:"Roof restoration",tag:"Restore, not replace",h:"A faded, mossy or tired roof",d:"Cleaning, repairs and a fresh coating can bring a roof back and protect it for years, often for far less than replacing it.",n:"Photograph the roof from the ground. Note any leaks or stains on the ceilings inside.",s:"“My tile roof is faded and has moss on it.”"},
+  {k:"alert",t:"Rust or leaks up top",tag:"Fix it early",h:"Rust spots, cracked tiles or a leak",d:"Small problems on a roof get bigger fast. Catching rust, broken tiles or failed pointing early saves money.",n:"Put a bucket under any drip and take a photo of the ceiling stain.",s:"“There’s a water stain on my ceiling after the storm.”"},
+  {k:"ruler",t:"Fences, decks and trims",tag:"Smaller jobs",h:"Fences, decks, doors and window frames",d:"The smaller bits that make a place look cared for. Good prep means the finish lasts.",n:"Measure roughly how many metres of fence or the size of the deck.",s:"“I need my front fence and deck painted.”"}
+ ]};
+</script>
+<script>
+/* KBA tradie template kit: shared behaviour for every T-series design.
+   Reads window.SITE and fills #tick, #chips/#panel, #map/#subs, .reveal, and handles the colourway.
+   Colourway: ?accent=yellow|orange|red|<hex without #>, or a postMessage {kbaAccent:'#hex'} from the review page. */
+{
+const PRESET={yellow:'#ffd200',orange:'#ff6a13',red:'#e0241b'};
+const root=document.documentElement;
+const setAccent=v=>{
+  if(!v)return;v=String(v).trim().toLowerCase();
+  let hex=PRESET[v]||(/^#?[0-9a-f]{6}$/.test(v)?(v[0]==='#'?v:'#'+v):null);
+  if(!hex)return;
+  const n=parseInt(hex.slice(1),16),c=[n>>16,(n>>8)&255,n&255].map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});
+  const L=.2126*c[0]+.7152*c[1]+.0722*c[2];
+  root.style.setProperty('--accent',hex);
+  root.style.setProperty('--on-accent',L>.4?'#111418':'#ffffff');
+  root.dataset.accentTone=L>.4?'light':'dark';
+};
+const q=new URLSearchParams(location.search).get('accent');
+setAccent(q||(window.SITE&&SITE.accent));
+addEventListener('message',e=>{if(e.data&&e.data.kbaAccent)setAccent(e.data.kbaAccent)});
+window.kbaSetAccent=setAccent;
+
+const S=window.SITE||{};
+const esc=s=>String(s).replace(/'/g,'’').replace(/^"(.*)"$/,'“$1”').replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=id=>document.getElementById(id);
+
+const IC={
+ drop:'<path d="M14 3s-7 8-7 13a7 7 0 0014 0c0-5-7-13-7-13z" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+ bolt:'<path d="M15 2L6 16h7l-2 10 9-14h-7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>',
+ key:'<circle cx="9" cy="14" r="5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h11M21 14v4M25 14v3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+ home:'<path d="M4 24V12l10-8 10 8v12z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 24v-7h6v7" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+ bug:'<ellipse cx="14" cy="16" rx="6" ry="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 8v16M8 13H3M8 19H3M20 13h5M20 19h5M11 7L8 3M17 7l3-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ roof:'<path d="M2 15L14 5l12 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 13v11h16V13" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+ fan:'<circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 14c0-5 3-7 5-6s0 5-5 6zm0 0c-5 0-7-3-6-5s5 0 6 5zm0 0c0 5-3 7-5 6s0-5 5-6zm0 0c5 0 7 3 6 5s-5 0-6-5z" fill="currentColor"/>',
+ snow:'<path d="M14 3v22M4.5 8.5l19 11M4.5 19.5l19-11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+ car:'<path d="M4 19v-5l3-6h14l3 6v5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="9" cy="20" r="2.5" fill="currentColor"/><circle cx="19" cy="20" r="2.5" fill="currentColor"/>',
+ brush:'<path d="M6 4h16v8H6z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 12v4M12 16h4v8h-4z" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+ ruler:'<path d="M3 19L19 3l6 6L9 25z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 14l2 2M11 11l3 3M14 8l2 2M17 5l3 3" stroke="currentColor" stroke-width="2"/>',
+ tool:'<path d="M18 3a6 6 0 00-5 8L4 20l4 4 9-9a6 6 0 008-5l-4 1-3-3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>',
+ alert:'<path d="M14 3L2 24h24z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 11v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="14" cy="20.5" r="1.4" fill="currentColor"/>',
+ clock:'<circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 8v6l4 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+ door:'<path d="M7 25V3h14v22M4 25h20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="17" cy="14" r="1.6" fill="currentColor"/>',
+ battery:'<rect x="3" y="8" width="20" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M25 12v4M8 14h4M10 12v4M16 14h3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'
+};
+window.kbaIcon=k=>`<svg viewBox="0 0 28 28" aria-hidden="true">${IC[k]||IC.tool}</svg>`;
+
+/* ticker */
+if($('tick')&&S.services){const t=S.services;$('tick').innerHTML=[...t,...t].map(x=>`<span>${esc(x)}</span>`).join('')}
+
+/* problem helper */
+const chips=$('chips'),panel=$('panel'),P=S.problems||[],L=Object.assign({now:'Right now',say:'When you ring me',btn:'Call me about this',aside:'You’ll get me on the phone, not a call centre.'},S.labels||{});
+if(chips&&panel&&P.length){
+ chips.innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${kbaIcon(p.k)}<span>${esc(p.t)}<small>${esc(p.tag)}</small></span><span class="go" aria-hidden="true">&rarr;</span></button>`).join('');
+ const show=i=>{const p=P[i];
+  panel.classList.remove('anim');void panel.offsetWidth;panel.classList.add('anim');
+  panel.innerHTML=`<div class="bd"><div class="tag">${esc(p.tag)}</div><h3>${esc(p.h)}</h3><p>${esc(p.d)}</p><dl><dt>${esc(L.now)}</dt><dd>${esc(p.n)}</dd><dt>${esc(L.say)}</dt><dd class="quote">${esc(p.s)}</dd></dl><div class="act"><a class="btn" href="tel:${S.tel}">${esc(L.btn)}</a><span>${esc(L.aside)}</span></div></div>`;
+  chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));};
+ chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+ show(0);
+}
+
+/* schematic service-area map: base in the centre, other suburbs on two rings */
+const map=$('map'),ul=$('subs'),SB=S.suburbs||[];
+if(map&&SB.length){
+ const W=600,H=440,cx=300,cy=220,o=SB.slice(1),pos=[[cx,cy]];
+ const nIn=Math.min(4,Math.ceil(o.length*.4)),nOut=o.length-nIn;
+ o.forEach((s,i)=>{const inner=i<nIn,k=inner?i:i-nIn,n=inner?nIn:nOut,a=-Math.PI/2+(k+(inner?.5:0))*2*Math.PI/n+(inner?0:.12),r=inner?92:172;pos.push([cx+Math.cos(a)*r*.98,cy+Math.sin(a)*r*1.02])});
+ let h=`<circle class="ring" cx="${cx}" cy="${cy}" r="205"/><circle class="ring" cx="${cx}" cy="${cy}" r="128"/>`;
+ h+=pos.slice(1).map(p=>`<line class="spoke" x1="${cx}" y1="${cy}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}"/>`).join('');
+ h+=SB.map((s,i)=>{const [x,y]=pos[i];const base=i===0;const dx=x-cx;const inner=i>0&&i<=nIn;const anc=(base||inner)?'middle':(Math.abs(dx)<30?'middle':dx>0?'start':'end');
+  const tx=base?x:(anc==='middle'?x:x+(dx>0?14:-14));const ty=base?y+44:(anc==='middle'?(y<cy?y-14:y+26):y+5);
+  return `<g class="pin${base?' base':''}" data-i="${i}"><circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${base?12:7}"/>${base?`<circle class="halo" cx="${x}" cy="${y}" r="22"/>`:''}<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anc}">${esc(s)}${base?' (base)':''}</text></g>`}).join('');
+ map.setAttribute('viewBox',`0 0 ${W} ${H}`);map.innerHTML=h;
+ if(ul){ul.innerHTML=SB.map((s,i)=>`<li data-i="${i}" tabindex="0">${esc(s)}</li>`).join('');
+  const pins=[...map.querySelectorAll('.pin')];
+  const hi=i=>{pins.forEach((p,j)=>p.classList.toggle('on',j===i&&i>0));ul.querySelectorAll('li').forEach((l,j)=>l.classList.toggle('on',j===i&&i>0))};
+  ['mouseover','focusin'].forEach(ev=>ul.addEventListener(ev,e=>{const l=e.target.closest('li');if(l)hi(+l.dataset.i)}));
+  ['mouseleave','focusout'].forEach(ev=>ul.addEventListener(ev,()=>hi(-1)));}
+}
+
+/* reveal on scroll */
+const rv=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.06});rv.forEach(el=>io.observe(el))}else rv.forEach(el=>el.classList.add('seen'));
+}
+</script>
+</body>
+</html>

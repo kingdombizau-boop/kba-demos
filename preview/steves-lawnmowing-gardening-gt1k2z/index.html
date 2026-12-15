@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Steves Lawnmowing and Gardening · Lawn mowing and gardening in Kallangur (private demo)</title>
+<meta name="claude:search" content="Private demo website for Steves Lawnmowing and Gardening, lawn mowing and gardening in Kallangur, prepared by Kingdom Business Australia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* T09 ROAD SIGN. Trade track. Overpass ExtraBold (a highway-sign typeface) + Inter. Road-sign green panel, asphalt grey, white, with the accent for buttons and markings.
+   Custom detail: the hero headline is set on an Australian-style guide sign with a white border and direction rows; steps sit along a road with a dashed centre line.
+   Suits mobile trades that come to you. Accent = --accent / --on-accent. */
+:root{--accent:#ff6a13;--on-accent:#fff;--sign:#0e6b3b;--asph:#23262a;--asph2:#2d3136;--ink:#1a1c1f;--mute:#5c6168;--line:#e2e4e6;--paper:#f3f4f5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{font:800 clamp(42px,4.6vw,68px)/1.02 Overpass,sans-serif;letter-spacing:-.02em}
+h2{font:800 clamp(32px,3.8vw,50px)/1.06 Overpass,sans-serif;letter-spacing:-.025em}
+h3{font:700 21px/1.25 Inter,sans-serif;letter-spacing:-.015em}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(60px,7.5vw,112px) max(5vw,18px)}
+.demo{background:#111315;color:#9ca1a8;font-size:13px;text-align:center;padding:7px 16px}.demo b{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;background:var(--accent);color:var(--on-accent);font:800 18px/1 Overpass,sans-serif;text-decoration:none;border:0;border-radius:8px;white-space:nowrap;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.wh{background:#fff;color:var(--sign)}
+a:focus-visible,button:focus-visible,li:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.top{position:sticky;top:0;z-index:20;background:var(--asph);color:#fff;padding:0 max(5vw,18px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:74px}
+.mark{text-decoration:none;display:flex;align-items:center;gap:12px}
+.mark i{display:grid;place-items:center;width:44px;height:44px;border-radius:8px;background:var(--sign);box-shadow:inset 0 0 0 2px #fff;font:800 17px/1 Overpass,sans-serif;font-style:normal}
+.mark b{font:800 21px/1.05 Overpass,sans-serif;display:block}
+.mark small{font-size:13px;color:#a8adb4}
+.nav{display:flex;gap:28px;font-weight:500;font-size:15px}.nav a{text-decoration:none;color:#c8ccd1}.nav a:hover{color:#fff}
+
+.hero{position:relative;min-height:min(78vh,700px);display:flex;align-items:center;overflow:hidden;background:var(--asph)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 45%}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(17,19,21,.85) 0%,rgba(17,19,21,.55) 40%,rgba(17,19,21,.05) 70%)}
+.hero .wrap{position:relative;z-index:2;width:100%;max-width:calc(1240px + 2*max(5vw,18px));padding:clamp(36px,5vw,64px) max(5vw,18px)}
+.sign{max-width:600px;background:var(--sign);color:#fff;border-radius:16px;padding:8px;box-shadow:0 30px 60px -24px rgba(0,0,0,.7)}
+.sign .in{border:3px solid #fff;border-radius:11px;padding:clamp(22px,2.6vw,34px) clamp(22px,2.6vw,34px) 26px}
+.route{display:inline-flex;align-items:center;gap:10px;margin-bottom:16px;font:800 15px/1 Overpass,sans-serif;letter-spacing:.02em}
+.route b{background:#ffd200;color:#111;border:2px solid #111;border-radius:6px;padding:5px 8px 3px}
+.lead{font-size:clamp(17px,1.4vw,19px);color:#e3efe8;margin:16px 0 0;max-width:30em}
+.dirs{list-style:none;margin:20px 0 0;padding:0;border-top:2px solid rgba(255,255,255,.85)}
+.dirs li{display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.25);font:800 19px/1.2 Overpass,sans-serif}
+.dirs li:last-child{border-bottom:0}
+.dirs svg{width:22px;height:22px;flex:none}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.ph{position:absolute;z-index:2;right:max(5vw,18px);top:18px;font-size:12px;color:#dfe2e6;background:rgba(0,0,0,.55);padding:6px 10px;border-radius:4px}
+.road{height:20px;background:var(--asph);background-image:linear-gradient(90deg,#fff 0 60px,transparent 60px 110px);background-size:110px 4px;background-repeat:repeat-x;background-position:0 50%}
+
+.intro{color:var(--mute);margin-top:16px;max-width:34em;font-size:18px}
+.helper{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);margin-top:44px}
+.chips{border-top:1px solid var(--line)}
+.chips button{width:100%;font:600 18px/1.25 Inter,sans-serif;text-align:left;min-height:68px;padding:14px 14px 14px 18px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:16px;position:relative;transition:background .2s}
+.chips button small{display:block;font-size:14px;font-weight:500;color:var(--mute);margin-top:2px}
+.chips svg{width:26px;height:26px;color:#8b9096}
+.chips .go{color:var(--mute)}
+.chips button:hover{background:var(--paper)}
+.chips button[aria-pressed=true]{background:var(--paper)}
+.chips button[aria-pressed=true]::before{content:"";position:absolute;left:0;top:-1px;bottom:-1px;width:5px;background:var(--accent)}
+.chips button[aria-pressed=true] svg{color:var(--sign)}
+.panel{background:var(--sign);color:#fff;border-radius:16px;padding:7px}
+.panel.anim{animation:in .3s ease-out}
+.panel .bd{border:3px solid #fff;border-radius:11px;padding:clamp(24px,3vw,38px)}
+.panel .tag{font:800 15px/1 Overpass,sans-serif;color:#cfe7d9;margin-bottom:12px}
+.panel h3{font:800 clamp(26px,2.6vw,34px)/1.08 Overpass,sans-serif;letter-spacing:-.02em;margin-bottom:12px}
+.panel p{color:#d7eadf}
+.panel dl{margin:24px 0 0;display:grid;grid-template-columns:150px minmax(0,1fr);border-top:2px solid rgba(255,255,255,.8)}
+.panel dt,.panel dd{margin:0;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.25)}
+.panel dt{font:800 16px/1.4 Overpass,sans-serif}
+.panel dd.quote{font-size:19px;font-weight:600}
+.panel .act{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}.panel .act span{font-size:14px;color:#cfe7d9}
+@keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.how{background:var(--asph);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:56px;position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:27px;height:4px;background-image:linear-gradient(90deg,#fff 0 46px,transparent 46px 84px);background-size:84px 4px;opacity:.9}
+.step{position:relative;padding-right:28px}
+.step b{position:relative;display:grid;place-items:center;width:58px;height:58px;border-radius:10px;background:var(--accent);color:var(--on-accent);font:800 26px/1 Overpass,sans-serif;margin-bottom:24px;box-shadow:0 0 0 8px var(--asph)}
+.step p{color:#b9bec5;margin-top:10px;max-width:22em}
+
+.area .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.area p{color:var(--mute);margin-top:18px;max-width:30em}
+.subs{list-style:none;margin:26px 0 0;padding:7px;background:var(--sign);border-radius:14px;color:#fff;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;box-shadow:inset 0 0 0 7px var(--sign),inset 0 0 0 10px #fff;padding:20px 24px}
+.subs li{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.25);font:800 17px/1.2 Overpass,sans-serif;cursor:default;display:flex;justify-content:space-between;gap:8px;transition:color .15s}
+.subs li::after{content:"→";opacity:.7}
+.subs li:first-child{color:#ffd200}
+.subs li.on{color:var(--accent)}
+.map{aspect-ratio:1/.83;background:var(--paper);border-radius:14px;padding:16px}
+.map svg{width:100%;height:100%;display:block;overflow:visible}
+.map .ring{fill:none;stroke:var(--asph);stroke-opacity:.2;stroke-width:6}
+.map .spoke{stroke:var(--asph);stroke-opacity:.18;stroke-width:4}
+.map .dot{fill:var(--sign);stroke:#fff;stroke-width:2}.map .base .dot,.map .on .dot{fill:var(--accent)}
+.map .halo{fill:none;stroke:var(--accent);stroke-width:2}
+.map text{font:800 15px Overpass,sans-serif;fill:var(--ink)}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin-top:44px}
+.box{background:var(--paper);border-radius:14px;padding:clamp(24px,3vw,38px)}
+.box ol{list-style:none;margin:18px 0 0;padding:0;counter-reset:n}
+.box li{counter-increment:n;display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid var(--line);color:var(--mute)}
+.box li::before{content:counter(n);display:grid;place-items:center;width:30px;height:30px;border-radius:6px;background:var(--sign);color:#fff;font:800 16px/1 Overpass,sans-serif;box-shadow:inset 0 0 0 2px #fff,0 0 0 1px var(--sign)}
+.box li b{color:var(--ink)}
+.rev{background:transparent;border:2px dashed #cfd3d7;display:flex;flex-direction:column;justify-content:center}
+.stars{color:var(--accent);font-size:28px;letter-spacing:4px;margin:12px 0}
+.rev p{color:var(--mute)}
+
+.cta{background:var(--sign);color:#fff;text-align:center}
+.cta .wrap{border:3px solid #fff;border-radius:18px;padding:clamp(34px,5vw,64px) 20px}
+.cta .num{display:block;font:800 clamp(54px,10vw,150px)/1 Overpass,sans-serif;letter-spacing:-.03em;text-decoration:none;white-space:nowrap;margin:16px 0 28px}
+.cta .sign2{margin-top:22px;font-weight:600;color:#d7eadf}
+footer{background:#111315;color:#9ca1a8;font-size:15px;padding:44px max(5vw,18px) 56px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between}
+footer b{color:#fff;font:800 20px/1.2 Overpass,sans-serif}
+footer small{display:block;width:100%;font-size:12px;margin-top:10px;color:#6c7178}
+.bar{display:none}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.reveal.seen{opacity:1;transform:none}
+
+@media(max-width:960px){.nav{display:none}.helper,.area .wrap,.two{grid-template-columns:1fr}}
+@media(max-width:640px){
+ .top .btn,.mark small{display:none}
+ .hero{min-height:auto;display:block}
+ .hero img{position:relative;height:auto;aspect-ratio:4/3;object-position:72% 45%}
+ .hero::before{display:none}
+ .hero .wrap{margin-top:-34px;padding-top:0;padding-bottom:34px}
+ .ph{top:12px;bottom:auto;right:12px}
+ .dirs li{font-size:17px}
+ .ctas .btn{width:100%}
+ .steps{grid-template-columns:1fr;gap:26px}.steps::before{left:27px;right:auto;top:0;bottom:0;width:4px;height:auto;background-image:linear-gradient(180deg,#fff 0 30px,transparent 30px 56px);background-size:4px 56px}
+ .step{display:grid;grid-template-columns:58px minmax(0,1fr);gap:0 18px}.step b{margin:0;grid-row:span 2}
+ .subs{grid-template-columns:1fr}
+ .panel dl{grid-template-columns:1fr}.panel dt{border-bottom:0;padding-bottom:0}.panel dd{padding-top:4px}
+ body{padding-bottom:86px}
+ .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--asph)}
+ .bar .btn{width:100%;min-height:56px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.panel.anim{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Private demo</b> prepared by Kingdom Business Australia for Steves Lawnmowing and Gardening. Not a live website.</div>
+<header class="top"><div class="wrap">
+ <a class="mark" href="#top"><i>S</i><span><b>Steves Lawnmowing and Gardening</b><small>Kallangur and Moreton Bay</small></span></a>
+ <nav class="nav" aria-label="Sections"><a href="#help">Your yard</a><a href="#how">How it works</a><a href="#area">Where I go</a><a href="#prep">Before you call</a></nav>
+ <a class="btn" href="tel:0412684010">Call Steve 0412 684 010</a>
+</div></header>
+
+<section class="hero" id="top">
+ <img src="hero.jpg" alt="A freshly mown lawn with neat stripes in afternoon sun" fetchpriority="high">
+ <div class="wrap"><div class="sign"><div class="in">
+  <span class="route"><b>M1</b><span>Lawns and gardens, Kallangur</span></span>
+  <h1>Kallangur lawn mowing and gardening. I come to you.</h1>
+  <p class="lead">Mowing, edging, hedges and garden tidy-ups across Moreton Bay. Steve turns up when he says, does a tidy job and agrees the price first.</p>
+  <ul class="dirs">
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="3"/></svg>One-off or regular visits</li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3"/></svg>Price agreed before work</li>
+  </ul>
+  <div class="ctas"><a class="btn" href="tel:0412684010">Call Steve 0412 684 010</a><a class="btn wh" href="#help">What does your yard need?</a></div>
+ </div></div></div>
+ <span class="ph">Stock photo. Steve’s own photo goes here.</span>
+</section>
+<div class="road" aria-hidden="true"></div>
+
+<section class="band" id="help"><div class="wrap reveal">
+ <h2>What does your yard need?</h2>
+ <p class="intro">Tap the closest match. I’ll tell you how I usually handle it, what you can do now, and what to say when you ring.</p>
+ <div class="helper"><div class="chips" id="chips" role="group" aria-label="Choose a yard job"></div><div class="panel" id="panel" aria-live="polite"></div></div>
+</div></section>
+
+<section class="band how" id="how"><div class="wrap reveal">
+ <h2>How it works</h2>
+ <div class="steps">
+  <div class="step"><b>1</b><h3>You call me</h3><p>You talk to me, not a booking line. Tell me roughly how big the yard is and what it needs.</p></div>
+  <div class="step"><b>2</b><h3>Price before I start</h3><p>For most yards I can give you a price on the phone. If I need to see it first, I’ll say so.</p></div>
+  <div class="step"><b>3</b><h3>Mown, edged and blown</h3><p>Cut, edged, paths blown clean and clippings dealt with before I drive off.</p></div>
+ </div>
+</div></section>
+
+<section class="band area" id="area"><div class="wrap reveal">
+ <div><h2>Where I go</h2><p>I’m based in Kallangur and work across these Moreton Bay suburbs. Somewhere else? Call me and ask.</p><ul class="subs" id="subs"></ul></div>
+ <div><div class="map"><svg id="map" role="img" aria-label="Schematic map of suburbs around Kallangur"></svg></div><p class="note">Schematic, not to scale. Demo note: service area to be confirmed with the owner.</p></div>
+</div></section>
+
+<section class="band" id="prep" style="padding-top:0"><div class="wrap reveal">
+ <h2>Before you call me</h2>
+ <div class="two">
+  <div class="box"><h3>Four things that help</h3><ol>
+   <li><span><b>Front, back or both?</b> And roughly how big: a small courtyard or a big block.</span></li>
+   <li><span><b>Pick up toys, hoses and dog bones</b> so I can get straight into it.</span></li>
+   <li><span><b>Gates and pets:</b> let me know about locked gates or dogs in the yard.</span></li>
+   <li><span><b>Regular or one-off?</b> Tell me if you’d like me back every fortnight or so.</span></li>
+  </ol></div>
+  <div class="box rev"><h3>What locals say</h3><div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>My real Google reviews go here once the site is live.</p><p class="note">Demo note: Kingdom Business Australia never writes reviews.</p></div>
+ </div>
+</div></section>
+
+<section class="band cta" id="contact"><div class="wrap">
+ <h2>Grass getting long? I’ll come to you.</h2>
+ <a class="num" href="tel:0412684010">0412 684 010</a>
+ <a class="btn" href="tel:0412684010">Call Steve now</a>
+ <p class="sign2">You’ll get me on the phone, not a booking line. Talk soon, Steve.</p>
+</div></section>
+
+<footer><div class="wrap">
+ <div><b>Steves Lawnmowing and Gardening</b><br>Kallangur QLD · 0412 684 010</div>
+ <div>Insurance details: to be added<br>ABN: to be added</div>
+ <div>Website by Kingdom Business Australia</div>
+ <small>Photo: MV Vacation / Unsplash. Stock photo for this demo, to be swapped for the business’s own photos.</small>
+</div></footer>
+<div class="bar"><a class="btn" href="tel:0412684010">Call Steve 0412 684 010</a></div>
+<script>
+window.SITE={tel:"0412684010",accent:"yellow",
+ suburbs:["Kallangur","Petrie","Murrumba Downs","Dakabin","North Lakes","Mango Hill","Lawnton","Griffin","Kurwongbah","Narangba","Strathpine"],
+ problems:[
+  {k:"clock",t:"Regular mowing",tag:"Most common call",h:"Lawns kept tidy all year",d:"Regular mows through summer and less often in winter. Mown, edged and blown clean each visit.",n:"Think about how often you’d like a visit: weekly in peak growth, fortnightly or monthly.",s:"“I’d like my front and back lawns done every fortnight.”"},
+  {k:"home",t:"Overgrown yard",tag:"One-off clean-up",h:"Grass and weeds that have taken over",d:"Long grass, weeds and overgrown edges. I’ll bring it back down in stages so the lawn recovers.",n:"Check for hidden hazards in the long grass: rocks, hoses, stakes or holes.",s:"“The yard hasn’t been mown in a couple of months.”"},
+  {k:"tool",t:"Hedges and shrubs",tag:"Neat lines",h:"Hedges and shrubs that need shaping",d:"Hedges trimmed square, shrubs shaped and the clippings cleaned up.",n:"Note how high you’d like the hedge kept, and anything that shouldn’t be cut.",s:"“My front hedge needs a good trim.”"},
+  {k:"ruler",t:"Garden beds and weeding",tag:"Tidy-up",h:"Weedy beds and messy edges",d:"Weeding, edging the beds and fresh mulch so the garden looks looked after.",n:"Point out the plants you want kept.",s:"“My garden beds are full of weeds.”"},
+  {k:"alert",t:"Moving out or selling",tag:"Before inspections",h:"A tidy yard for an inspection or sale",d:"First impressions count. A sharp mow, edges and a garden tidy-up before photos or the bond inspection.",n:"Let me know the date of the inspection or photos.",s:"“I need the yard looking good before an inspection on Friday.”"}
+ ]};
+</script>
+<script>
+/* KBA tradie template kit: shared behaviour for every T-series design.
+   Reads window.SITE and fills #tick, #chips/#panel, #map/#subs, .reveal, and handles the colourway.
+   Colourway: ?accent=yellow|orange|red|<hex without #>, or a postMessage {kbaAccent:'#hex'} from the review page. */
+{
+const PRESET={yellow:'#ffd200',orange:'#ff6a13',red:'#e0241b'};
+const root=document.documentElement;
+const setAccent=v=>{
+  if(!v)return;v=String(v).trim().toLowerCase();
+  let hex=PRESET[v]||(/^#?[0-9a-f]{6}$/.test(v)?(v[0]==='#'?v:'#'+v):null);
+  if(!hex)return;
+  const n=parseInt(hex.slice(1),16),c=[n>>16,(n>>8)&255,n&255].map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});
+  const L=.2126*c[0]+.7152*c[1]+.0722*c[2];
+  root.style.setProperty('--accent',hex);
+  root.style.setProperty('--on-accent',L>.4?'#111418':'#ffffff');
+  root.dataset.accentTone=L>.4?'light':'dark';
+};
+const q=new URLSearchParams(location.search).get('accent');
+setAccent(q||(window.SITE&&SITE.accent));
+addEventListener('message',e=>{if(e.data&&e.data.kbaAccent)setAccent(e.data.kbaAccent)});
+window.kbaSetAccent=setAccent;
+
+const S=window.SITE||{};
+const esc=s=>String(s).replace(/'/g,'’').replace(/^"(.*)"$/,'“$1”').replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=id=>document.getElementById(id);
+
+const IC={
+ drop:'<path d="M14 3s-7 8-7 13a7 7 0 0014 0c0-5-7-13-7-13z" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+ bolt:'<path d="M15 2L6 16h7l-2 10 9-14h-7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>',
+ key:'<circle cx="9" cy="14" r="5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h11M21 14v4M25 14v3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+ home:'<path d="M4 24V12l10-8 10 8v12z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 24v-7h6v7" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+ bug:'<ellipse cx="14" cy="16" rx="6" ry="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 8v16M8 13H3M8 19H3M20 13h5M20 19h5M11 7L8 3M17 7l3-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ roof:'<path d="M2 15L14 5l12 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 13v11h16V13" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+ fan:'<circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 14c0-5 3-7 5-6s0 5-5 6zm0 0c-5 0-7-3-6-5s5 0 6 5zm0 0c0 5-3 7-5 6s0-5 5-6zm0 0c5 0 7 3 6 5s-5 0-6-5z" fill="currentColor"/>',
+ snow:'<path d="M14 3v22M4.5 8.5l19 11M4.5 19.5l19-11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+ car:'<path d="M4 19v-5l3-6h14l3 6v5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="9" cy="20" r="2.5" fill="currentColor"/><circle cx="19" cy="20" r="2.5" fill="currentColor"/>',
+ brush:'<path d="M6 4h16v8H6z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 12v4M12 16h4v8h-4z" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+ ruler:'<path d="M3 19L19 3l6 6L9 25z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 14l2 2M11 11l3 3M14 8l2 2M17 5l3 3" stroke="currentColor" stroke-width="2"/>',
+ tool:'<path d="M18 3a6 6 0 00-5 8L4 20l4 4 9-9a6 6 0 008-5l-4 1-3-3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>',
+ alert:'<path d="M14 3L2 24h24z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 11v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="14" cy="20.5" r="1.4" fill="currentColor"/>',
+ clock:'<circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 8v6l4 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+ door:'<path d="M7 25V3h14v22M4 25h20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="17" cy="14" r="1.6" fill="currentColor"/>',
+ battery:'<rect x="3" y="8" width="20" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M25 12v4M8 14h4M10 12v4M16 14h3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'
+};
+window.kbaIcon=k=>`<svg viewBox="0 0 28 28" aria-hidden="true">${IC[k]||IC.tool}</svg>`;
+
+/* ticker */
+if($('tick')&&S.services){const t=S.services;$('tick').innerHTML=[...t,...t].map(x=>`<span>${esc(x)}</span>`).join('')}
+
+/* problem helper */
+const chips=$('chips'),panel=$('panel'),P=S.problems||[],L=Object.assign({now:'Right now',say:'When you ring me',btn:'Call me about this',aside:'You’ll get me on the phone, not a call centre.'},S.labels||{});
+if(chips&&panel&&P.length){
+ chips.innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${kbaIcon(p.k)}<span>${esc(p.t)}<small>${esc(p.tag)}</small></span><span class="go" aria-hidden="true">&rarr;</span></button>`).join('');
+ const show=i=>{const p=P[i];
+  panel.classList.remove('anim');void panel.offsetWidth;panel.classList.add('anim');
+  panel.innerHTML=`<div class="bd"><div class="tag">${esc(p.tag)}</div><h3>${esc(p.h)}</h3><p>${esc(p.d)}</p><dl><dt>${esc(L.now)}</dt><dd>${esc(p.n)}</dd><dt>${esc(L.say)}</dt><dd class="quote">${esc(p.s)}</dd></dl><div class="act"><a class="btn" href="tel:${S.tel}">${esc(L.btn)}</a><span>${esc(L.aside)}</span></div></div>`;
+  chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));};
+ chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+ show(0);
+}
+
+/* schematic service-area map: base in the centre, other suburbs on two rings */
+const map=$('map'),ul=$('subs'),SB=S.suburbs||[];
+if(map&&SB.length){
+ const W=600,H=440,cx=300,cy=220,o=SB.slice(1),pos=[[cx,cy]];
+ const nIn=Math.min(4,Math.ceil(o.length*.4)),nOut=o.length-nIn;
+ o.forEach((s,i)=>{const inner=i<nIn,k=inner?i:i-nIn,n=inner?nIn:nOut,a=-Math.PI/2+(k+(inner?.5:0))*2*Math.PI/n+(inner?0:.12),r=inner?92:172;pos.push([cx+Math.cos(a)*r*.98,cy+Math.sin(a)*r*1.02])});
+ let h=`<circle class="ring" cx="${cx}" cy="${cy}" r="205"/><circle class="ring" cx="${cx}" cy="${cy}" r="128"/>`;
+ h+=pos.slice(1).map(p=>`<line class="spoke" x1="${cx}" y1="${cy}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}"/>`).join('');
+ h+=SB.map((s,i)=>{const [x,y]=pos[i];const base=i===0;const dx=x-cx;const inner=i>0&&i<=nIn;const anc=(base||inner)?'middle':(Math.abs(dx)<30?'middle':dx>0?'start':'end');
+  const tx=base?x:(anc==='middle'?x:x+(dx>0?14:-14));const ty=base?y+44:(anc==='middle'?(y<cy?y-14:y+26):y+5);
+  return `<g class="pin${base?' base':''}" data-i="${i}"><circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${base?12:7}"/>${base?`<circle class="halo" cx="${x}" cy="${y}" r="22"/>`:''}<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anc}">${esc(s)}${base?' (base)':''}</text></g>`}).join('');
+ map.setAttribute('viewBox',`0 0 ${W} ${H}`);map.innerHTML=h;
+ if(ul){ul.innerHTML=SB.map((s,i)=>`<li data-i="${i}" tabindex="0">${esc(s)}</li>`).join('');
+  const pins=[...map.querySelectorAll('.pin')];
+  const hi=i=>{pins.forEach((p,j)=>p.classList.toggle('on',j===i&&i>0));ul.querySelectorAll('li').forEach((l,j)=>l.classList.toggle('on',j===i&&i>0))};
+  ['mouseover','focusin'].forEach(ev=>ul.addEventListener(ev,e=>{const l=e.target.closest('li');if(l)hi(+l.dataset.i)}));
+  ['mouseleave','focusout'].forEach(ev=>ul.addEventListener(ev,()=>hi(-1)));}
+}
+
+/* reveal on scroll */
+const rv=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.06});rv.forEach(el=>io.observe(el))}else rv.forEach(el=>el.classList.add('seen'));
+}
+</script>
+</body>
+</html>

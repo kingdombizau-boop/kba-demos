@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Rod West Plumbing · Plumber in Stafford Heights (private demo)</title>
+<meta name="claude:search" content="Private demo website for Rod West Plumbing, plumber in Stafford Heights, prepared by Kingdom Business Australia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* T04 BOLD AND MODERN. Trade track. Archivo Black (signage) + Inter. One saturated accent fills the first screen; black and white bands below.
+   Custom detail: louvre slats from an air-con vent as the texture on the colour field, and a big "22°" thermostat readout.
+   Crew photo framed inside the colour field with a hard black offset. Accent = --accent / --on-accent (text on the field flips automatically). */
+:root{--accent:#e0241b;--on-accent:#fff;--ink:#0f1012;--mute:#5d6168;--line:#e5e5e5;--blk:#0f1012;--paper:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{font:400 clamp(48px,5.9vw,94px)/.92 "Archivo Black",sans-serif;letter-spacing:-.035em}
+h2{font:800 clamp(34px,4vw,56px)/1.02 Inter,sans-serif;letter-spacing:-.045em}
+h3{font:700 22px/1.2 Inter,sans-serif;letter-spacing:-.02em}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(64px,8vw,124px) max(5vw,18px)}
+.demo{background:var(--blk);color:#9da1a8;font-size:13px;text-align:center;padding:7px 16px}.demo b{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;background:var(--blk);color:#fff;font:700 17px/1 Inter,sans-serif;text-decoration:none;border:0;border-radius:6px;white-space:nowrap;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.acc{background:var(--accent);color:var(--on-accent)}
+.btn.line{background:transparent;color:var(--on-accent);box-shadow:inset 0 0 0 2px currentColor}
+a:focus-visible,button:focus-visible,li:focus-visible{outline:3px solid var(--blk);outline-offset:3px}
+
+.field{background:var(--accent);color:var(--on-accent);position:relative;overflow:hidden}
+.field::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 22px,rgba(0,0,0,.07) 22px 24px,rgba(255,255,255,.06) 24px 26px);-webkit-mask:linear-gradient(90deg,transparent 40%,#000 100%);mask:linear-gradient(90deg,transparent 40%,#000 100%);pointer-events:none}
+.top{position:sticky;top:0;z-index:20;background:var(--accent);color:var(--on-accent);padding:0 max(5vw,18px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px;border-bottom:2px solid color-mix(in srgb,var(--on-accent) 25%,transparent)}
+.mark{text-decoration:none;font:400 24px/1 "Archivo Black",sans-serif;letter-spacing:-.03em}
+.mark small{font:600 13px/1 Inter,sans-serif;letter-spacing:0;opacity:.8;margin-left:10px}
+.nav{display:flex;gap:28px;font-weight:600;font-size:15px}.nav a{text-decoration:none;opacity:.85}.nav a:hover{opacity:1}
+
+.hero{padding:0 max(5vw,18px)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(32px,4vw,60px) 0 clamp(56px,7vw,90px)}
+.temp{display:inline-flex;align-items:baseline;gap:12px;font:600 15px/1 Inter,sans-serif;margin-bottom:18px;opacity:.95}
+.temp b{font:400 44px/1 "Archivo Black",sans-serif;letter-spacing:-.04em}
+.lead{font-size:clamp(18px,1.5vw,21px);margin:26px 0 32px;max-width:28em;opacity:.95}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:30px;font-weight:600;font-size:15px}
+.facts span::before{content:"";display:inline-block;width:8px;height:8px;background:currentColor;margin-right:10px;vertical-align:2px}
+.frame{position:relative;aspect-ratio:3/4;max-height:620px;justify-self:end;width:100%}
+.frame::before{content:"";position:absolute;inset:18px -18px -18px 18px;background:var(--blk);border-radius:10px}
+.frame img{position:relative;width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:10px;display:block}
+.frame .ph{position:absolute;left:12px;top:12px;font-size:12px;color:#fff;background:rgba(0,0,0,.55);padding:6px 10px;border-radius:4px}
+.frame .tagl{position:absolute;left:-22px;bottom:34px;background:var(--paper);color:var(--ink);font:700 15px/1.2 Inter,sans-serif;padding:14px 18px;border-radius:6px;box-shadow:0 16px 30px -12px rgba(0,0,0,.4)}
+.frame .tagl small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+
+.tick{background:var(--blk);color:#fff;overflow:hidden;white-space:nowrap;font:400 26px/1 "Archivo Black",sans-serif;letter-spacing:-.02em;padding:20px 0}
+.tick div{display:inline-flex;gap:40px;padding-right:40px;animation:tick 36s linear infinite}
+.tick span::after{content:"/";margin-left:40px;color:var(--accent)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+.intro{color:var(--mute);margin-top:16px;max-width:34em;font-size:18px}
+.helper{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);margin-top:44px}
+.chips{border-top:2px solid var(--blk)}
+.chips button{width:100%;font:700 18px/1.25 Inter,sans-serif;letter-spacing:-.015em;text-align:left;min-height:70px;padding:14px 12px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:16px;transition:background .2s,padding .2s}
+.chips button small{display:block;font-size:14px;font-weight:500;color:var(--mute);letter-spacing:0;margin-top:2px}
+.chips svg{width:26px;height:26px}
+.chips button:hover{padding-left:18px}
+.chips button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);padding-left:18px}
+.chips button[aria-pressed=true] small{color:inherit;opacity:.85}
+.panel{background:var(--blk);color:#fff;border-radius:10px}
+.panel.anim{animation:in .3s ease-out}
+.panel .bd{padding:clamp(26px,3.4vw,44px)}
+.panel .tag{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:13px;padding:6px 12px;border-radius:4px;margin-bottom:16px}
+.panel h3{font:400 clamp(26px,2.6vw,36px)/1.05 "Archivo Black",sans-serif;letter-spacing:-.03em;margin-bottom:14px}
+.panel p{color:#b9bcc2}
+.panel dl{margin:26px 0 0;display:grid;grid-template-columns:150px minmax(0,1fr);border-top:1px solid rgba(255,255,255,.15)}
+.panel dt,.panel dd{margin:0;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.panel dt{font-weight:700;font-size:15px}
+.panel dd.quote{font-size:19px;font-weight:600}
+.panel .act{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}.panel .act span{font-size:14px;color:#9da1a8}
+.panel .btn{background:var(--accent);color:var(--on-accent)}
+@keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.how{background:var(--blk);color:#fff}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:52px}
+.step{background:#1b1c1f;border-radius:10px;padding:30px 28px 34px;transition:background .2s}
+.step:hover{background:var(--accent);color:var(--on-accent)}
+.step:hover p{color:inherit}
+.step b{display:block;font:400 72px/1 "Archivo Black",sans-serif;letter-spacing:-.05em;margin-bottom:26px;color:var(--accent);transition:color .2s}
+.step:hover b{color:var(--on-accent)}
+.step p{color:#b9bcc2;margin-top:10px}
+
+.area .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.area p{color:var(--mute);margin-top:18px;max-width:30em}
+.subs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none}
+.subs li{background:#f2f2f2;border-radius:6px;padding:10px 14px;font-size:15px;font-weight:600;cursor:default;transition:background .15s,color .15s}
+.subs li.on,.subs li:first-child{background:var(--accent);color:var(--on-accent)}
+.map{aspect-ratio:1/.83;background:var(--accent);border-radius:10px;padding:16px;color:var(--on-accent)}
+.map svg{width:100%;height:100%;display:block;overflow:visible}
+.map .ring{fill:none;stroke:currentColor;stroke-opacity:.35;stroke-width:2}
+.map .spoke{stroke:currentColor;stroke-opacity:.25}
+.map .dot{fill:currentColor}.map .base .dot{fill:var(--blk)}.map .on .dot{fill:var(--blk)}
+.map .halo{fill:none;stroke:var(--blk);stroke-width:3}
+.map text{font:700 15px Inter,sans-serif;fill:currentColor;letter-spacing:-.01em}
+.map .base text{font:400 17px "Archivo Black",sans-serif}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin-top:44px}
+.box{background:#f4f4f4;border-radius:10px;padding:clamp(24px,3vw,40px)}
+.box ol{list-style:none;margin:18px 0 0;padding:0;counter-reset:n}
+.box li{counter-increment:n;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid #dedede;color:var(--mute)}
+.box li::before{content:counter(n);font:400 26px/1 "Archivo Black",sans-serif;color:var(--accent);-webkit-text-stroke:0}
+.box li b{color:var(--ink)}
+.rev{background:transparent;border:2px dashed #d0d0d0;display:flex;flex-direction:column;justify-content:center}
+.stars{color:var(--accent);font-size:28px;letter-spacing:4px;margin:12px 0}
+.rev p{color:var(--mute)}
+
+.cta{text-align:center}
+.cta .wrap{position:relative}
+.cta .num{display:block;font:400 clamp(56px,11vw,160px)/.95 "Archivo Black",sans-serif;letter-spacing:-.05em;text-decoration:none;white-space:nowrap;margin:18px 0 30px}
+.cta .sign{margin-top:22px;font-weight:600}
+footer{background:var(--blk);color:#9da1a8;font-size:15px;padding:44px max(5vw,18px) 56px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between}
+footer b{color:#fff;font:400 22px/1.2 "Archivo Black",sans-serif}
+footer small{display:block;width:100%;font-size:12px;margin-top:10px;color:#6c7078}
+.bar{display:none}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.reveal.seen{opacity:1;transform:none}
+
+@media(max-width:960px){.nav{display:none}.helper,.area .wrap,.two{grid-template-columns:1fr}
+ .hero .wrap{grid-template-columns:1fr}.frame{order:-1;margin-bottom:22px;aspect-ratio:4/3.3;max-height:none;justify-self:stretch;width:calc(100% - 18px)}.frame img{object-position:50% 25%}.frame .tagl{left:12px;bottom:12px}}
+@media(max-width:640px){
+ .top .btn{display:none}
+ .mark small{display:none}
+ .hero .wrap{padding-top:20px}
+ .temp{display:none}
+ .ctas .btn{width:100%}
+ .steps{grid-template-columns:1fr}
+ .panel dl{grid-template-columns:1fr}.panel dt{border-bottom:0;padding-bottom:0}.panel dd{padding-top:4px}
+ body{padding-bottom:86px}
+ .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--blk)}
+ .bar .btn{width:100%;min-height:56px;font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tick div,.panel.anim{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Private demo</b> prepared by Kingdom Business Australia for Rod West Plumbing. Not a live website.</div>
+<header class="top"><div class="wrap">
+ <a class="mark" href="#top">Rod West Plumbing<small>Stafford Heights · Brisbane north</small></a>
+ <nav class="nav" aria-label="Sections"><a href="#help">Problems</a><a href="#how">How it works</a><a href="#area">Area</a><a href="#prep">Before you call</a></nav>
+ <a class="btn" href="tel:0417739381">Call 0417 739 381</a>
+</div></header>
+
+<section class="field hero" id="top"><div class="wrap">
+ <div>
+  <span class="temp">Plumber, Stafford Heights</span>
+  <h1>Stafford Heights plumbing, fixed&nbsp;right the first time.</h1>
+  <p class="lead">Leaks, blocked drains, hot water and taps across Brisbane’s north. You call Rod, Rod turns up, and the price is agreed before he starts.</p>
+  <div class="ctas"><a class="btn" href="tel:0417739381">Call Rod 0417 739 381</a><a class="btn line" href="#help">What’s it doing?</a></div>
+  <div class="facts"><span>Rod on every job</span><span>Price before work</span><span>Northside local</span></div>
+ </div>
+ <div class="frame"><img src="hero.jpg" alt="A plumber’s hands tightening a fitting on a hot water system with a wrench"><span class="ph">Stock photo: Rod’s own photo goes here</span><span class="tagl">Rod West Plumbing<small>Stafford Heights</small></span></div>
+</div></section>
+
+<div class="tick" aria-hidden="true"><div id="tick"></div></div>
+
+<section class="band" id="help"><div class="wrap reveal">
+ <h2>What’s the plumbing doing?</h2>
+ <p class="intro">Tap the closest match. I’ll tell you what’s usually behind it, what to do right now, and what to say when you ring.</p>
+ <div class="helper"><div class="chips" id="chips" role="group" aria-label="Choose a plumbing problem"></div><div class="panel" id="panel" aria-live="polite"></div></div>
+</div></section>
+
+<section class="band how" id="how"><div class="wrap reveal">
+ <h2>How a job works with me</h2>
+ <div class="steps">
+  <div class="step"><b>01</b><h3>You call me</h3><p>You talk to me, not a call centre. A photo of the leak or the hot water label helps me bring the right parts.</p></div>
+  <div class="step"><b>02</b><h3>Price before work</h3><p>I take a look, explain the fix and agree the price with you before I start.</p></div>
+  <div class="step"><b>03</b><h3>Fixed and tidy</h3><p>Done properly, tested, and the mess cleaned up before I leave.</p></div>
+ </div>
+</div></section>
+
+<section class="band area" id="area"><div class="wrap reveal">
+ <div><h2>Brisbane’s north, close by</h2><p>I’m based in Stafford Heights, so these suburbs are a short drive. Not listed? Give me a call and ask.</p><ul class="subs" id="subs"></ul></div>
+ <div><div class="map"><svg id="map" role="img" aria-label="Schematic map of suburbs around Stafford Heights"></svg></div><p class="note">Schematic, not to scale. Demo note: service area to be confirmed with the owner.</p></div>
+</div></section>
+
+<section class="band" id="prep" style="padding-top:0"><div class="wrap reveal">
+ <h2>Before you call me</h2>
+ <div class="two">
+  <div class="box"><h3>Four things that save time</h3><ol>
+   <li><span><b>Know where your water main is.</b> If water’s going everywhere, turn it off there first.</span></li>
+   <li><span><b>Take a photo</b> of the leak, the drain or the label on the hot water system.</span></li>
+   <li><span><b>Note when it happens:</b> all the time, only when a tap runs, or only after rain.</span></li>
+   <li><span><b>Clear the way</b> to the hot water system, under the sink or the outside drain.</span></li>
+  </ol></div>
+  <div class="box rev"><h3>What locals say</h3><div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>My real Google reviews go here once the site is live.</p><p class="note">Demo note: Kingdom Business Australia never writes reviews.</p></div>
+ </div>
+</div></section>
+
+<section class="band field cta" id="contact"><div class="wrap">
+ <h2>Leaking, blocked or no hot water?</h2>
+ <a class="num" href="tel:0417739381">0417 739 381</a>
+ <a class="btn" href="tel:0417739381">Call Rod now</a>
+ <p class="sign">You’ll talk to me, not a call centre. Talk soon, Rod.</p>
+</div></section>
+
+<footer><div class="wrap">
+ <div><b>Rod West Plumbing</b><br>Stafford Heights, Brisbane QLD · 0417 739 381</div>
+ <div>QBCC licence: to be added<br>ABN: to be added</div>
+ <div>Website by Kingdom Business Australia</div>
+ <small>Photo: Marian Florinel Condruz / Unsplash. Stock photo for this demo, to be swapped for the business’s own photos.</small>
+</div></footer>
+<div class="bar"><a class="btn acc" href="tel:0417739381">Call Rod 0417 739 381</a></div>
+<script>
+window.SITE={tel:"0417739381",accent:"#1f6fe5",
+ services:["Leaking taps","Blocked drains","Hot water","Toilets","Burst pipes","Taps and mixers","Bathroom plumbing"],
+ suburbs:["Stafford Heights","Stafford","Chermside West","Everton Park","Kedron","Chermside","Wavell Heights","Gordon Park","Lutwyche","McDowall","Aspley"],
+ problems:[
+  {k:"drop",t:"Leaking tap or pipe",tag:"Most common call",h:"A tap that drips or a pipe that leaks",d:"Usually a worn washer, cartridge or fitting. Small leaks waste a surprising amount of water and can damage cabinets and walls.",n:"Turn off the isolation valve under the sink, or the water main if it’s a pipe.",s:"“My kitchen mixer is dripping and won’t stop.”"},
+  {k:"alert",t:"Blocked drain or toilet",tag:"Don’t wait",h:"Water draining slowly or backing up",d:"Often fat, wipes or tree roots in the line. If more than one fixture is slow, the blockage is usually further down.",n:"Stop using that fixture. Don’t pour drain chemicals in if I’m coming to clear it.",s:"“The shower and toilet are both draining slowly.”"},
+  {k:"fan",t:"No hot water",tag:"Have the label ready",h:"Hot water is cold, weak or leaking",d:"Could be the element, thermostat, pilot or a valve. The brand and age tell me whether it’s a repair or a replacement.",n:"Check the switchboard or the pilot light. Photograph the label on the unit.",s:"“My electric hot water system has gone cold.”"},
+  {k:"home",t:"Running toilet",tag:"Usually quick",h:"A toilet that keeps running or won’t flush",d:"Normally a worn inlet valve or flush seal inside the cistern. An easy fix that stops the water bill climbing.",n:"Turn off the little tap behind the toilet if it won’t stop running.",s:"“My toilet keeps running after it flushes.”"},
+  {k:"tool",t:"New fixtures or a reno",tag:"Planned job",h:"New taps, toilets or bathroom work",d:"Swapping fixtures, laundry and kitchen plumbing, and the plumbing side of a bathroom renovation.",n:"Have the new fixture’s brand and model handy, or a link to it.",s:"“I’d like a quote to swap the vanity and toilet.”"}
+ ]};
+</script>
+<script>
+/* KBA tradie template kit: shared behaviour for every T-series design.
+   Reads window.SITE and fills #tick, #chips/#panel, #map/#subs, .reveal, and handles the colourway.
+   Colourway: ?accent=yellow|orange|red|<hex without #>, or a postMessage {kbaAccent:'#hex'} from the review page. */
+{
+const PRESET={yellow:'#ffd200',orange:'#ff6a13',red:'#e0241b'};
+const root=document.documentElement;
+const setAccent=v=>{
+  if(!v)return;v=String(v).trim().toLowerCase();
+  let hex=PRESET[v]||(/^#?[0-9a-f]{6}$/.test(v)?(v[0]==='#'?v:'#'+v):null);
+  if(!hex)return;
+  const n=parseInt(hex.slice(1),16),c=[n>>16,(n>>8)&255,n&255].map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});
+  const L=.2126*c[0]+.7152*c[1]+.0722*c[2];
+  root.style.setProperty('--accent',hex);
+  root.style.setProperty('--on-accent',L>.4?'#111418':'#ffffff');
+  root.dataset.accentTone=L>.4?'light':'dark';
+};
+const q=new URLSearchParams(location.search).get('accent');
+setAccent(q||(window.SITE&&SITE.accent));
+addEventListener('message',e=>{if(e.data&&e.data.kbaAccent)setAccent(e.data.kbaAccent)});
+window.kbaSetAccent=setAccent;
+
+const S=window.SITE||{};
+const esc=s=>String(s).replace(/'/g,'’').replace(/^"(.*)"$/,'“$1”').replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=id=>document.getElementById(id);
+
+const IC={
+ drop:'<path d="M14 3s-7 8-7 13a7 7 0 0014 0c0-5-7-13-7-13z" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+ bolt:'<path d="M15 2L6 16h7l-2 10 9-14h-7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>',
+ key:'<circle cx="9" cy="14" r="5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h11M21 14v4M25 14v3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+ home:'<path d="M4 24V12l10-8 10 8v12z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 24v-7h6v7" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+ bug:'<ellipse cx="14" cy="16" rx="6" ry="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 8v16M8 13H3M8 19H3M20 13h5M20 19h5M11 7L8 3M17 7l3-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ roof:'<path d="M2 15L14 5l12 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 13v11h16V13" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+ fan:'<circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 14c0-5 3-7 5-6s0 5-5 6zm0 0c-5 0-7-3-6-5s5 0 6 5zm0 0c0 5-3 7-5 6s0-5 5-6zm0 0c5 0 7 3 6 5s-5 0-6-5z" fill="currentColor"/>',
+ snow:'<path d="M14 3v22M4.5 8.5l19 11M4.5 19.5l19-11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+ car:'<path d="M4 19v-5l3-6h14l3 6v5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="9" cy="20" r="2.5" fill="currentColor"/><circle cx="19" cy="20" r="2.5" fill="currentColor"/>',
+ brush:'<path d="M6 4h16v8H6z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 12v4M12 16h4v8h-4z" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+ ruler:'<path d="M3 19L19 3l6 6L9 25z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 14l2 2M11 11l3 3M14 8l2 2M17 5l3 3" stroke="currentColor" stroke-width="2"/>',
+ tool:'<path d="M18 3a6 6 0 00-5 8L4 20l4 4 9-9a6 6 0 008-5l-4 1-3-3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>',
+ alert:'<path d="M14 3L2 24h24z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 11v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="14" cy="20.5" r="1.4" fill="currentColor"/>',
+ clock:'<circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 8v6l4 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+ door:'<path d="M7 25V3h14v22M4 25h20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="17" cy="14" r="1.6" fill="currentColor"/>',
+ battery:'<rect x="3" y="8" width="20" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M25 12v4M8 14h4M10 12v4M16 14h3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'
+};
+window.kbaIcon=k=>`<svg viewBox="0 0 28 28" aria-hidden="true">${IC[k]||IC.tool}</svg>`;
+
+/* ticker */
+if($('tick')&&S.services){const t=S.services;$('tick').innerHTML=[...t,...t].map(x=>`<span>${esc(x)}</span>`).join('')}
+
+/* problem helper */
+const chips=$('chips'),panel=$('panel'),P=S.problems||[],L=Object.assign({now:'Right now',say:'When you ring me',btn:'Call me about this',aside:'You’ll get me on the phone, not a call centre.'},S.labels||{});
+if(chips&&panel&&P.length){
+ chips.innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${kbaIcon(p.k)}<span>${esc(p.t)}<small>${esc(p.tag)}</small></span><span class="go" aria-hidden="true">&rarr;</span></button>`).join('');
+ const show=i=>{const p=P[i];
+  panel.classList.remove('anim');void panel.offsetWidth;panel.classList.add('anim');
+  panel.innerHTML=`<div class="bd"><div class="tag">${esc(p.tag)}</div><h3>${esc(p.h)}</h3><p>${esc(p.d)}</p><dl><dt>${esc(L.now)}</dt><dd>${esc(p.n)}</dd><dt>${esc(L.say)}</dt><dd class="quote">${esc(p.s)}</dd></dl><div class="act"><a class="btn" href="tel:${S.tel}">${esc(L.btn)}</a><span>${esc(L.aside)}</span></div></div>`;
+  chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));};
+ chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+ show(0);
+}
+
+/* schematic service-area map: base in the centre, other suburbs on two rings */
+const map=$('map'),ul=$('subs'),SB=S.suburbs||[];
+if(map&&SB.length){
+ const W=600,H=440,cx=300,cy=220,o=SB.slice(1),pos=[[cx,cy]];
+ const nIn=Math.min(4,Math.ceil(o.length*.4)),nOut=o.length-nIn;
+ o.forEach((s,i)=>{const inner=i<nIn,k=inner?i:i-nIn,n=inner?nIn:nOut,a=-Math.PI/2+(k+(inner?.5:0))*2*Math.PI/n+(inner?0:.12),r=inner?92:172;pos.push([cx+Math.cos(a)*r*.98,cy+Math.sin(a)*r*1.02])});
+ let h=`<circle class="ring" cx="${cx}" cy="${cy}" r="205"/><circle class="ring" cx="${cx}" cy="${cy}" r="128"/>`;
+ h+=pos.slice(1).map(p=>`<line class="spoke" x1="${cx}" y1="${cy}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}"/>`).join('');
+ h+=SB.map((s,i)=>{const [x,y]=pos[i];const base=i===0;const dx=x-cx;const inner=i>0&&i<=nIn;const anc=(base||inner)?'middle':(Math.abs(dx)<30?'middle':dx>0?'start':'end');
+  const tx=base?x:(anc==='middle'?x:x+(dx>0?14:-14));const ty=base?y+44:(anc==='middle'?(y<cy?y-14:y+26):y+5);
+  return `<g class="pin${base?' base':''}" data-i="${i}"><circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${base?12:7}"/>${base?`<circle class="halo" cx="${x}" cy="${y}" r="22"/>`:''}<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anc}">${esc(s)}${base?' (base)':''}</text></g>`}).join('');
+ map.setAttribute('viewBox',`0 0 ${W} ${H}`);map.innerHTML=h;
+ if(ul){ul.innerHTML=SB.map((s,i)=>`<li data-i="${i}" tabindex="0">${esc(s)}</li>`).join('');
+  const pins=[...map.querySelectorAll('.pin')];
+  const hi=i=>{pins.forEach((p,j)=>p.classList.toggle('on',j===i&&i>0));ul.querySelectorAll('li').forEach((l,j)=>l.classList.toggle('on',j===i&&i>0))};
+  ['mouseover','focusin'].forEach(ev=>ul.addEventListener(ev,e=>{const l=e.target.closest('li');if(l)hi(+l.dataset.i)}));
+  ['mouseleave','focusout'].forEach(ev=>ul.addEventListener(ev,()=>hi(-1)));}
+}
+
+/* reveal on scroll */
+const rv=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.06});rv.forEach(el=>io.observe(el))}else rv.forEach(el=>el.classList.add('seen'));
+}
+</script>
+</body>
+</html>

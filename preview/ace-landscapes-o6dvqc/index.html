@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ace Landscapes · Landscaper in Bridgeman Downs (private demo)</title>
+<meta name="claude:search" content="Private demo website for Ace Landscapes, landscaper in Bridgeman Downs, prepared by Kingdom Business Australia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* T07 TAPE MEASURE. Trade track. Schibsted Grotesk ExtraBold + Inter. Charcoal and white with the accent as the tape blade.
+   Custom detail: a tape-measure blade (accent, black ticks and numbers) runs under the hero and marks each step; the owner stands in a full-height photo.
+   Accent = --accent / --on-accent. */
+:root{--accent:#ffd200;--on-accent:#111418;--char:#1d1e1f;--char2:#28292b;--ink:#1d1e1f;--mute:#5c5f63;--line:#e3e1dc;--paper:#f6f5f2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{font:800 clamp(46px,5.4vw,82px)/.98 "Schibsted Grotesk",sans-serif;letter-spacing:-.045em}
+h2{font:800 clamp(32px,3.8vw,52px)/1.04 "Schibsted Grotesk",sans-serif;letter-spacing:-.04em}
+h3{font:700 21px/1.25 Inter,sans-serif;letter-spacing:-.015em}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(60px,7.5vw,112px) max(5vw,18px)}
+.tape{position:relative;height:46px;background:var(--accent);color:var(--on-accent);overflow:hidden;
+ background-image:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 100px),repeating-linear-gradient(90deg,currentColor 0 1.5px,transparent 1.5px 50px),repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 10px);
+ background-size:100% 22px,100% 15px,100% 9px;background-repeat:repeat-x;background-position:0 0,0 0,0 0}
+.tape span{position:absolute;bottom:5px;font:700 13px/1 "Schibsted Grotesk",sans-serif;transform:translateX(4px)}
+.demo{background:#0f0f10;color:#9d9fa3;font-size:13px;text-align:center;padding:7px 16px}.demo b{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;background:var(--accent);color:var(--on-accent);font:700 17px/1 Inter,sans-serif;text-decoration:none;border:0;border-radius:4px;white-space:nowrap;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.out{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}
+.btn.out:hover{box-shadow:inset 0 0 0 2px #fff}
+a:focus-visible,button:focus-visible,li:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.top{position:sticky;top:0;z-index:20;background:var(--char);color:#fff;padding:0 max(5vw,18px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:74px}
+.mark{text-decoration:none;font:800 24px/1 "Schibsted Grotesk",sans-serif;letter-spacing:-.035em;display:flex;align-items:baseline;gap:10px}
+.mark small{font:500 13px/1 Inter,sans-serif;letter-spacing:0;color:#a3a5a9}
+.nav{display:flex;gap:28px;font-weight:500;font-size:15px}.nav a{text-decoration:none;color:#c9cbce}.nav a:hover{color:#fff}
+
+.hero{background:var(--char);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);min-height:min(76vh,700px)}
+.hero .txt{display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,5vw,72px) clamp(28px,4vw,64px) clamp(40px,5vw,72px) max(5vw,18px);max-width:calc(620px + max(5vw,18px) + 64px);justify-self:end;width:100%}
+.lab{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;color:#c9cbce;margin-bottom:22px}
+.lab::before{content:"";width:22px;height:10px;background:var(--accent);border-radius:2px}
+.lead{font-size:clamp(18px,1.5vw,20px);color:#d3d5d8;margin:22px 0 30px;max-width:30em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:30px;font-weight:600;font-size:15px;color:#d3d5d8}
+.facts span::before{content:"";display:inline-block;width:3px;height:14px;background:var(--accent);margin-right:10px;vertical-align:-2px}
+.pic{position:relative;overflow:hidden}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--char),transparent 22%)}
+.pic .ph{position:absolute;z-index:2;right:16px;top:16px;font-size:12px;color:#fff;background:rgba(0,0,0,.55);padding:6px 10px;border-radius:3px}
+.pic .who{position:absolute;z-index:2;left:24px;bottom:24px;color:#fff;font-weight:700;font-size:16px;line-height:1.3}
+.pic .who small{display:block;font-weight:500;color:#d3d5d8;font-size:14px}
+
+.intro{color:var(--mute);margin-top:16px;max-width:34em;font-size:18px}
+.helper{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);margin-top:44px}
+.chips{border-top:1px solid var(--line)}
+.chips button{width:100%;font:600 18px/1.25 Inter,sans-serif;text-align:left;min-height:68px;padding:14px 14px 14px 18px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:16px;position:relative;transition:background .2s}
+.chips button small{display:block;font-size:14px;font-weight:500;color:var(--mute);margin-top:2px}
+.chips svg{width:26px;height:26px;color:#8b8e93}
+.chips .go{color:var(--mute)}
+.chips button:hover{background:var(--paper)}
+.chips button[aria-pressed=true]{background:var(--paper)}
+.chips button[aria-pressed=true]::before{content:"";position:absolute;left:0;top:-1px;bottom:-1px;width:5px;background:var(--accent)}
+.chips button[aria-pressed=true] svg{color:var(--ink)}
+.panel{background:var(--paper);border-radius:6px;overflow:hidden}
+.panel::before{content:"";display:block;height:12px;background:var(--accent);background-image:repeating-linear-gradient(90deg,var(--on-accent) 0 1px,transparent 1px 10px);background-size:100% 6px;background-repeat:repeat-x}
+.panel.anim{animation:in .3s ease-out}
+.panel .bd{padding:clamp(26px,3.4vw,42px)}
+.panel .tag{font-size:14px;font-weight:600;color:var(--mute);margin-bottom:12px}
+.panel h3{font:800 clamp(26px,2.6vw,34px)/1.08 "Schibsted Grotesk",sans-serif;letter-spacing:-.035em;margin-bottom:12px}
+.panel p{color:var(--mute)}
+.panel dl{margin:24px 0 0;display:grid;grid-template-columns:150px minmax(0,1fr);border-top:1px solid var(--line)}
+.panel dt,.panel dd{margin:0;padding:15px 0;border-bottom:1px solid var(--line)}
+.panel dt{font-weight:700;font-size:15px}
+.panel dd.quote{font-size:19px;font-weight:600}
+.panel .act{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}.panel .act span{font-size:14px;color:var(--mute)}
+@keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.how{background:var(--char);color:#fff}
+.how .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(28px,4vw,64px);align-items:stretch}
+.ruler{margin-top:44px;position:relative;padding-left:64px}
+.ruler::before{content:"";position:absolute;left:0;top:0;bottom:0;width:40px;background:var(--accent);background-image:repeating-linear-gradient(180deg,var(--on-accent) 0 1px,transparent 1px 12px),repeating-linear-gradient(180deg,var(--on-accent) 0 2px,transparent 2px 60px);background-size:12px 100%,22px 100%;background-repeat:repeat-y;border-radius:3px}
+.rs{position:relative;padding:4px 0 34px}
+.rs:last-child{padding-bottom:4px}
+.rs b{position:absolute;left:-64px;top:4px;width:40px;text-align:right;padding-right:16px;font:800 18px/1 "Schibsted Grotesk",sans-serif;color:var(--on-accent)}
+.rs h3{font-size:23px}
+.rs p{color:#bfc2c6;margin-top:8px;max-width:30em}
+.job{position:relative;border-radius:6px;overflow:hidden;min-height:340px}
+.job img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.job span{position:absolute;left:14px;bottom:14px;font-size:12px;color:#fff;background:rgba(0,0,0,.55);padding:6px 10px;border-radius:3px}
+
+.area .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.area p{color:var(--mute);margin-top:18px;max-width:30em}
+.subs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none}
+.subs li{border:1px solid var(--line);padding:9px 14px;font-size:15px;font-weight:500;border-radius:4px;cursor:default;transition:background .15s,color .15s}
+.subs li:first-child{background:var(--char);color:#fff;border-color:var(--char)}
+.subs li.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.map{aspect-ratio:1/.83;background:var(--paper);border-radius:6px;padding:16px;position:relative}
+.map svg{width:100%;height:100%;display:block;overflow:visible}
+.map .ring{fill:none;stroke:var(--ink);stroke-opacity:.18;stroke-dasharray:1 9;stroke-width:2;stroke-linecap:round}
+.map .spoke{stroke:var(--ink);stroke-opacity:.12}
+.map .dot{fill:var(--ink)}.map .base .dot,.map .on .dot{fill:var(--accent);stroke:var(--ink);stroke-width:2}
+.map .halo{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 4}
+.map text{font:700 15px "Schibsted Grotesk",sans-serif;fill:var(--ink);letter-spacing:-.01em}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin-top:44px}
+.box{background:var(--paper);border-radius:6px;padding:clamp(24px,3vw,38px)}
+.box ul{list-style:none;margin:18px 0 0;padding:0}
+.box li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:13px 0;border-top:1px solid var(--line);color:var(--mute)}
+.box li::before{content:"";width:22px;height:22px;border-radius:3px;background:var(--accent);background-image:linear-gradient(var(--on-accent),var(--on-accent));background-size:2px 9px;background-repeat:no-repeat;background-position:6px 0;margin-top:2px}
+.box li b{color:var(--ink)}
+.rev{background:transparent;border:2px dashed #d3d0ca;display:flex;flex-direction:column;justify-content:center}
+.stars{color:var(--ink);font-size:28px;letter-spacing:4px;margin:12px 0}
+.rev p{color:var(--mute)}
+
+.cta{background:var(--char);color:#fff;text-align:center}
+.cta .num{display:block;font:800 clamp(60px,11vw,164px)/.95 "Schibsted Grotesk",sans-serif;letter-spacing:-.05em;text-decoration:none;white-space:nowrap;margin:18px 0 30px}
+.cta .sign{margin-top:22px;color:#c9cbce;font-weight:500}
+footer{background:#0f0f10;color:#9d9fa3;font-size:15px;padding:44px max(5vw,18px) 56px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between}
+footer b{color:#fff;font:800 21px/1.2 "Schibsted Grotesk",sans-serif;letter-spacing:-.03em}
+footer small{display:block;width:100%;font-size:12px;margin-top:10px;color:#6b6e72}
+.bar{display:none}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.reveal.seen{opacity:1;transform:none}
+
+@media(max-width:960px){.nav{display:none}.helper,.area .wrap,.two,.how .wrap{grid-template-columns:1fr}
+ .hero{grid-template-columns:1fr}.pic{order:-1;aspect-ratio:4/3.6}.pic::after{background:linear-gradient(0deg,var(--char),transparent 30%)}.hero .txt{justify-self:stretch;max-width:none;padding-top:8px}}
+@media(max-width:640px){
+ .top .btn,.mark small{display:none}
+ .ctas .btn{width:100%}
+ .panel dl{grid-template-columns:1fr}.panel dt{border-bottom:0;padding-bottom:0}.panel dd{padding-top:4px}
+ .job{min-height:260px}
+ body{padding-bottom:86px}
+ .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--char)}
+ .bar .btn{width:100%;min-height:56px;font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.panel.anim{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+/* LUXURY TRACK OVERRIDES (built on the T07 skeleton). Display serif only for headline, name, big numbers; text font in sentence case. */
+h1{font:var(--dw) clamp(44px,5vw,76px)/1.02 var(--disp);letter-spacing:-.02em}
+h2{font:var(--dw) clamp(32px,3.6vw,50px)/1.08 var(--disp);letter-spacing:-.015em}
+h3{font-family:var(--txt)}
+body{font-family:var(--txt)}
+.btn{font-family:var(--txt);font-weight:500;letter-spacing:.02em;border-radius:2px}
+.mark{font:var(--dw) 24px/1 var(--disp);letter-spacing:-.01em}
+.mark small{font-family:var(--txt)}
+.panel h3{font:var(--dw) clamp(26px,2.6vw,34px)/1.12 var(--disp);letter-spacing:-.01em}
+.panel::before{height:3px;background:var(--accent);background-image:none}
+.chips button{font-family:var(--txt);font-weight:500}
+.box li::before{width:9px;height:9px;border-radius:50%;background:var(--accent);background-image:none;margin-top:10px}
+.cta .num{font:var(--dw) clamp(56px,10vw,150px)/.95 var(--disp);letter-spacing:-.02em}
+footer b{font:var(--dw) 21px/1.2 var(--disp)}
+.map text{font:500 15px var(--txt)}
+.lab::before{width:28px;height:1px}
+.facts span::before{width:6px;height:6px;border-radius:50%;vertical-align:2px}
+.ruler::before{width:1px;left:19px;background:var(--accent);background-image:none}
+.rs b{left:-64px;top:0;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid var(--accent);background:var(--char);color:var(--accent);display:grid;place-items:center;text-align:center;font:var(--dw) 18px/1 var(--disp)}
+.stars{color:var(--accent)}
+:root{--accent:#c8643b;--on-accent:#ffffff;--char:#22302a;--char2:#2b3b33;--ink:#1f2622;--mute:#5d655f;--line:#e4ded4;--paper:#f6f2ec;--disp:"Libre Baskerville",Georgia,serif;--txt:Jost,system-ui,sans-serif;--dw:400}
+h1{font-size:clamp(40px,4.4vw,66px);line-height:1.08}
+h1 em{font-style:italic;color:#e9b79e}
+body{font-size:18px}
+.pic img{object-position:50% 50%}
+.stones{height:38px;background-color:#3c5640;background-image:radial-gradient(ellipse 30px 10px at 50% 50%,#ddd0b6 96%,transparent 100%);background-size:96px 38px;background-position:24px 0;border-top:1px solid #2e4432;border-bottom:1px solid #2e4432}
+.rs b{border-radius:50% / 38%;width:46px;background:#ddd0b6;color:var(--char);border:0}
+.ruler::before{background:#ddd0b6;left:22px}
+
+.pic .who{display:none}
+@media(max-width:640px){h1{font-size:38px}}
+
+</style>
+</head>
+<body>
+<div class="demo"><b>Private demo</b> prepared by Kingdom Business Australia for Ace Landscapes. Not a live website.</div>
+<header class="top"><div class="wrap">
+ <a class="mark" href="#top">Ace Landscapes<small>Bridgeman Downs</small></a>
+ <nav class="nav" aria-label="Sections"><a href="#help">Your yard</a><a href="#how">How I work</a><a href="#area">Area</a><a href="#prep">Before you call</a></nav>
+ <a class="btn" href="tel:0411220907">Call 0411 220 907</a>
+</div></header>
+
+<section class="hero" id="top">
+ <div class="txt">
+  <span class="lab">Landscaper · Bridgeman Downs and Brisbane’s north</span>
+  <h1>Bridgeman Downs landscaping, built to be <em>lived in</em>.</h1>
+  <p class="lead">Garden makeovers, turf, paving and planting for northside homes. A clear quote, the work done properly, and an outdoor space you’ll actually use.</p>
+  <div class="ctas"><a class="btn" href="tel:0411220907">Call 0411 220 907</a><a class="btn out" href="#help">What are you after?</a></div>
+  <div class="facts"><span>You deal with me</span><span>Clear quote first</span><span>Northside local</span></div>
+ </div>
+ <div class="pic"><img src="hero.jpg" alt="A timber deck with outdoor lounges and potted plants, seen from above" fetchpriority="high"><span class="ph">Stock photo: your own job photos go here</span><span class="who">Ace Landscapes<small>Bridgeman Downs, Brisbane</small></span></div>
+</section>
+<div class="stones" aria-hidden="true"></div>
+
+<section class="band" id="help"><div class="wrap reveal">
+ <h2>What would you like done outside?</h2>
+ <p class="intro">Tap the closest match. I’ll tell you how I usually go about it, what you can do now, and what to say when you ring.</p>
+ <div class="helper"><div class="chips" id="chips" role="group" aria-label="Choose a landscaping job"></div><div class="panel" id="panel" aria-live="polite"></div></div>
+</div></section>
+
+<section class="band how" id="how"><div class="wrap reveal">
+ <div>
+  <h2>How I work</h2>
+  <div class="ruler">
+   <div class="rs"><b>1</b><h3>We walk the yard</h3><p>You talk to me, not a salesperson. I look at levels, drainage, sun and how you want to use the space.</p></div>
+   <div class="rs"><b>2</b><h3>A clear quote</h3><p>Materials, plants, labour and timing written down, so you know exactly what you’re getting.</p></div>
+   <div class="rs"><b>3</b><h3>Built and cleaned up</h3><p>I keep you posted as it goes, and leave the site swept and tidy at the end.</p></div>
+  </div>
+ </div>
+ <div class="job"><img src="job.jpg" alt="A modern backyard with a concrete planter, lawn and timber fence" loading="lazy"><span>Stock photo: the business’s own job photos go here</span></div>
+</div></section>
+
+<section class="band area" id="area"><div class="wrap reveal">
+ <div><h2>Bridgeman Downs and nearby</h2><p>I’m based in Bridgeman Downs, so these suburbs are close by. Further out? Call me and ask.</p><ul class="subs" id="subs"></ul></div>
+ <div><div class="map"><svg id="map" role="img" aria-label="Schematic map of suburbs around Bridgeman Downs"></svg></div><p class="note">Schematic, not to scale. Demo note: service area to be confirmed with the owner.</p></div>
+</div></section>
+
+<section class="band" id="prep" style="padding-top:0"><div class="wrap reveal">
+ <h2>Before you call me</h2>
+ <div class="two">
+  <div class="box"><h3>Four things that help me quote</h3><ul>
+   <li><span><b>Rough measurements</b> of the area, even paced out, help me give a ballpark on the phone.</span></li>
+   <li><span><b>Photos of the yard</b> from a few angles, including any slopes or soggy spots.</span></li>
+   <li><span><b>Pictures you like.</b> Screenshots of gardens, paving or decks you’ve seen help a lot.</span></li>
+   <li><span><b>Access:</b> is there a side path wide enough for a small machine, or is it all by wheelbarrow?</span></li>
+  </ul></div>
+  <div class="box rev"><h3>What locals say</h3><div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>My real Google reviews go here once the site is live.</p><p class="note">Demo note: Kingdom Business Australia never writes reviews.</p></div>
+ </div>
+</div></section>
+
+<div class="stones" aria-hidden="true"></div>
+<section class="band cta" id="contact"><div class="wrap">
+ <h2>Ready to enjoy your backyard again?</h2>
+ <a class="num" href="tel:0411220907">0411 220 907</a>
+ <a class="btn" href="tel:0411220907">Call me now</a>
+ <p class="sign">You’ll talk to me, not a salesperson. Talk soon.</p>
+</div></section>
+
+<footer><div class="wrap">
+ <div><b>Ace Landscapes</b><br>Bridgeman Downs, Brisbane QLD · 0411 220 907</div>
+ <div>QBCC licence: to be added<br>ABN: to be added</div>
+ <div>Website by Kingdom Business Australia</div>
+ <small>Photos: Cameron Smith and Annie Spratt / Unsplash. Stock photos for this demo, to be swapped for the business’s own photos.</small>
+</div></footer>
+<div class="bar"><a class="btn" href="tel:0411220907">Call 0411 220 907</a></div>
+<script>
+window.SITE={tel:"0411220907",accent:"#c8643b",
+ suburbs:["Bridgeman Downs","Carseldine","McDowall","Aspley","Albany Creek","Bald Hills","Chermside West","Eatons Hill","Fitzgibbon","Everton Hills","Bracken Ridge"],
+ labels:{now:"You can do now",say:"When you ring me"},
+ problems:[
+  {k:"home",t:"Backyard makeover",tag:"Most asked for",h:"A backyard you actually use",d:"Lawn, garden beds, paths and a spot to sit, planned together so it works as one space rather than bits and pieces.",n:"Take photos from the back door and from the far corner looking back at the house.",s:"“We’d like the backyard redone so the kids can use it.”"},
+  {k:"ruler",t:"New turf",tag:"Quick transformation",h:"Tired, patchy or weedy lawn",d:"Proper ground prep, levelling and quality turf laid tight, with advice on watering it in through Brisbane summer.",n:"Measure the area roughly and note any spots where water sits after rain.",s:"“I need about 80 square metres of new turf.”"},
+  {k:"tool",t:"Paving and paths",tag:"Built to last",h:"Paths, patios and paved areas",d:"Paths and patios set on a proper base so they stay level, with falls that move rainwater away from the house.",n:"Save a photo of the paver or stone look you like.",s:"“We want a paved area outside the back door.”"},
+  {k:"drop",t:"Drainage and soggy spots",tag:"Fix it first",h:"Water that pools or runs where it shouldn’t",d:"Soggy lawns and water at the back door usually need levels or drainage sorted before anything pretty goes in.",n:"Take a photo or video next time it rains heavily.",s:"“Water pools along our side path every storm.”"},
+  {k:"clock",t:"Garden beds and planting",tag:"Finishing touch",h:"New beds, edging, mulch and plants",d:"Plants that suit the spot and Brisbane’s climate, neat edging and a good layer of mulch to keep weeds down.",n:"Point out plants you want to keep and anything you’d like gone.",s:"“The garden beds need a complete refresh.”"}
+ ]};
+</script>
+<script>
+/* KBA tradie template kit: shared behaviour for every T-series design.
+   Reads window.SITE and fills #tick, #chips/#panel, #map/#subs, .reveal, and handles the colourway.
+   Colourway: ?accent=yellow|orange|red|<hex without #>, or a postMessage {kbaAccent:'#hex'} from the review page. */
+{
+const PRESET={yellow:'#ffd200',orange:'#ff6a13',red:'#e0241b'};
+const root=document.documentElement;
+const setAccent=v=>{
+  if(!v)return;v=String(v).trim().toLowerCase();
+  let hex=PRESET[v]||(/^#?[0-9a-f]{6}$/.test(v)?(v[0]==='#'?v:'#'+v):null);
+  if(!hex)return;
+  const n=parseInt(hex.slice(1),16),c=[n>>16,(n>>8)&255,n&255].map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});
+  const L=.2126*c[0]+.7152*c[1]+.0722*c[2];
+  root.style.setProperty('--accent',hex);
+  root.style.setProperty('--on-accent',L>.4?'#111418':'#ffffff');
+  root.dataset.accentTone=L>.4?'light':'dark';
+};
+const q=new URLSearchParams(location.search).get('accent');
+setAccent(q||(window.SITE&&SITE.accent));
+addEventListener('message',e=>{if(e.data&&e.data.kbaAccent)setAccent(e.data.kbaAccent)});
+window.kbaSetAccent=setAccent;
+
+const S=window.SITE||{};
+const esc=s=>String(s).replace(/'/g,'’').replace(/^"(.*)"$/,'“$1”').replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=id=>document.getElementById(id);
+
+const IC={
+ drop:'<path d="M14 3s-7 8-7 13a7 7 0 0014 0c0-5-7-13-7-13z" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+ bolt:'<path d="M15 2L6 16h7l-2 10 9-14h-7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>',
+ key:'<circle cx="9" cy="14" r="5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h11M21 14v4M25 14v3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+ home:'<path d="M4 24V12l10-8 10 8v12z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 24v-7h6v7" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+ bug:'<ellipse cx="14" cy="16" rx="6" ry="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 8v16M8 13H3M8 19H3M20 13h5M20 19h5M11 7L8 3M17 7l3-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ roof:'<path d="M2 15L14 5l12 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 13v11h16V13" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+ fan:'<circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 14c0-5 3-7 5-6s0 5-5 6zm0 0c-5 0-7-3-6-5s5 0 6 5zm0 0c0 5-3 7-5 6s0-5 5-6zm0 0c5 0 7 3 6 5s-5 0-6-5z" fill="currentColor"/>',
+ snow:'<path d="M14 3v22M4.5 8.5l19 11M4.5 19.5l19-11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+ car:'<path d="M4 19v-5l3-6h14l3 6v5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="9" cy="20" r="2.5" fill="currentColor"/><circle cx="19" cy="20" r="2.5" fill="currentColor"/>',
+ brush:'<path d="M6 4h16v8H6z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 12v4M12 16h4v8h-4z" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+ ruler:'<path d="M3 19L19 3l6 6L9 25z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 14l2 2M11 11l3 3M14 8l2 2M17 5l3 3" stroke="currentColor" stroke-width="2"/>',
+ tool:'<path d="M18 3a6 6 0 00-5 8L4 20l4 4 9-9a6 6 0 008-5l-4 1-3-3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>',
+ alert:'<path d="M14 3L2 24h24z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 11v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="14" cy="20.5" r="1.4" fill="currentColor"/>',
+ clock:'<circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 8v6l4 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+ door:'<path d="M7 25V3h14v22M4 25h20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="17" cy="14" r="1.6" fill="currentColor"/>',
+ battery:'<rect x="3" y="8" width="20" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M25 12v4M8 14h4M10 12v4M16 14h3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'
+};
+window.kbaIcon=k=>`<svg viewBox="0 0 28 28" aria-hidden="true">${IC[k]||IC.tool}</svg>`;
+
+/* ticker */
+if($('tick')&&S.services){const t=S.services;$('tick').innerHTML=[...t,...t].map(x=>`<span>${esc(x)}</span>`).join('')}
+
+/* problem helper */
+const chips=$('chips'),panel=$('panel'),P=S.problems||[],L=Object.assign({now:'Right now',say:'When you ring me',btn:'Call me about this',aside:'You’ll get me on the phone, not a call centre.'},S.labels||{});
+if(chips&&panel&&P.length){
+ chips.innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${kbaIcon(p.k)}<span>${esc(p.t)}<small>${esc(p.tag)}</small></span><span class="go" aria-hidden="true">&rarr;</span></button>`).join('');
+ const show=i=>{const p=P[i];
+  panel.classList.remove('anim');void panel.offsetWidth;panel.classList.add('anim');
+  panel.innerHTML=`<div class="bd"><div class="tag">${esc(p.tag)}</div><h3>${esc(p.h)}</h3><p>${esc(p.d)}</p><dl><dt>${esc(L.now)}</dt><dd>${esc(p.n)}</dd><dt>${esc(L.say)}</dt><dd class="quote">${esc(p.s)}</dd></dl><div class="act"><a class="btn" href="tel:${S.tel}">${esc(L.btn)}</a><span>${esc(L.aside)}</span></div></div>`;
+  chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));};
+ chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+ show(0);
+}
+
+/* schematic service-area map: base in the centre, other suburbs on two rings */
+const map=$('map'),ul=$('subs'),SB=S.suburbs||[];
+if(map&&SB.length){
+ const W=600,H=440,cx=300,cy=220,o=SB.slice(1),pos=[[cx,cy]];
+ const nIn=Math.min(4,Math.ceil(o.length*.4)),nOut=o.length-nIn;
+ o.forEach((s,i)=>{const inner=i<nIn,k=inner?i:i-nIn,n=inner?nIn:nOut,a=-Math.PI/2+(k+(inner?.5:0))*2*Math.PI/n+(inner?0:.12),r=inner?92:172;pos.push([cx+Math.cos(a)*r*.98,cy+Math.sin(a)*r*1.02])});
+ let h=`<circle class="ring" cx="${cx}" cy="${cy}" r="205"/><circle class="ring" cx="${cx}" cy="${cy}" r="128"/>`;
+ h+=pos.slice(1).map(p=>`<line class="spoke" x1="${cx}" y1="${cy}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}"/>`).join('');
+ h+=SB.map((s,i)=>{const [x,y]=pos[i];const base=i===0;const dx=x-cx;const inner=i>0&&i<=nIn;const anc=(base||inner)?'middle':(Math.abs(dx)<30?'middle':dx>0?'start':'end');
+  const tx=base?x:(anc==='middle'?x:x+(dx>0?14:-14));const ty=base?y+44:(anc==='middle'?(y<cy?y-14:y+26):y+5);
+  return `<g class="pin${base?' base':''}" data-i="${i}"><circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${base?12:7}"/>${base?`<circle class="halo" cx="${x}" cy="${y}" r="22"/>`:''}<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anc}">${esc(s)}${base?' (base)':''}</text></g>`}).join('');
+ map.setAttribute('viewBox',`0 0 ${W} ${H}`);map.innerHTML=h;
+ if(ul){ul.innerHTML=SB.map((s,i)=>`<li data-i="${i}" tabindex="0">${esc(s)}</li>`).join('');
+  const pins=[...map.querySelectorAll('.pin')];
+  const hi=i=>{pins.forEach((p,j)=>p.classList.toggle('on',j===i&&i>0));ul.querySelectorAll('li').forEach((l,j)=>l.classList.toggle('on',j===i&&i>0))};
+  ['mouseover','focusin'].forEach(ev=>ul.addEventListener(ev,e=>{const l=e.target.closest('li');if(l)hi(+l.dataset.i)}));
+  ['mouseleave','focusout'].forEach(ev=>ul.addEventListener(ev,()=>hi(-1)));}
+}
+
+/* reveal on scroll */
+const rv=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.06});rv.forEach(el=>io.observe(el))}else rv.forEach(el=>el.classList.add('seen'));
+}
+</script>
+</body>
+</html>
