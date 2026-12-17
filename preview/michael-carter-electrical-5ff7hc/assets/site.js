@@ -77,3 +77,32 @@ if(ck){const boxes=[...ck.querySelectorAll('input')],m=$('.meter i'),c=$('.count
  const upd=()=>{const n=boxes.filter(b=>b.checked).length;m.style.width=(n/boxes.length*100)+'%';c.textContent=n===boxes.length?'All set. Call me.':`${n} of ${boxes.length} ready`;if(btn)btn.classList.toggle('acc',n===boxes.length)};
  ck.addEventListener('change',upd);upd();}
 }
+
+/* live-wire hero: wires from the switch to each pendant, lights flood on */
+(()=>{const h=document.querySelector('.hero.live');if(!h)return;
+const img=h.querySelector('.room .dark'),sw=h.querySelector('.switch'),svg=h.querySelector('.wires'),glow=h.querySelector('.glow');
+const SRC=[1400,925],BULBS=[[722,322,725,88],[898,300,896,45],[1106,295,1105,8]];
+const NS='http://www.w3.org/2000/svg',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const map=(x,y)=>{const r=h.getBoundingClientRect(),cs=getComputedStyle(img).objectPosition.split(' ').map(v=>parseFloat(v)/100),
+ k=Math.max(r.width/SRC[0],r.height/SRC[1]),w=SRC[0]*k,hh=SRC[1]*k;return[(r.width-w)*cs[0]+x*k,(r.height-hh)*cs[1]+y*k]};
+function draw(){const r=h.getBoundingClientRect(),s=sw.getBoundingClientRect();
+ const sx=s.left-r.left+s.width/2,sy=s.top-r.top+s.height/2,top=s.top-r.top;
+ h.style.setProperty('--sx',sx+'px');h.style.setProperty('--sy',sy+'px');
+ svg.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);
+ const W=svg.querySelector('.w'),RN=svg.querySelector('.run');W.innerHTML='';RN.innerHTML='';glow.innerHTML='';
+ BULBS.forEach(([bx,by,cx,cy],i)=>{const[gx,gy]=map(bx,by),[px,py]=map(cx,cy);
+  const b=document.createElement('span');b.className='bulb';b.style.left=gx+'px';b.style.top=gy+'px';b.style.transitionDelay=(.75+i*.12)+'s';glow.appendChild(b);
+  const ry=Math.max(18,py),x0=sx+(i-1)*14,lane=ry+ (2-i)*0;
+  const d=`M${x0} ${top} V${lane} H${px} V${Math.max(py,lane)}`;
+  [W,RN].forEach(g=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);g.appendChild(p)});
+  const len=RN.lastChild.getTotalLength();RN.lastChild.style.setProperty('--len',len);RN.lastChild.style.transitionDelay=(i*.08)+'s';
+  const c=document.createElementNS(NS,'circle');c.setAttribute('cx',px);c.setAttribute('cy',Math.max(py,lane));c.setAttribute('r',4);W.appendChild(c);
+  if(!calm){const sp=document.createElementNS(NS,'circle');sp.setAttribute('r',3.2);sp.setAttribute('class','spark');
+   const m=document.createElementNS(NS,'animateMotion');m.setAttribute('dur',(2.4+i*.5)+'s');m.setAttribute('repeatCount','indefinite');m.setAttribute('path',d);m.setAttribute('begin',(1+i*.4)+'s');sp.appendChild(m);RN.appendChild(sp)}
+ })}
+const set=on=>{h.dataset.lit=on?'1':'0';sw.setAttribute('aria-pressed',on);sw.setAttribute('aria-label',on?'Turn the lights off':'Turn the lights on')};
+sw.addEventListener('click',()=>set(h.dataset.lit!=='1'));
+const go=()=>{draw();setTimeout(()=>set(true),calm?0:1300)};
+img.complete?go():img.addEventListener('load',go);
+let t;new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(draw,120)}).observe(h);addEventListener('load',draw);
+})();

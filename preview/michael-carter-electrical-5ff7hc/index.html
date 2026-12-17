@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Electrician in Everton Park · Michael Carter Electrical, Everton Park (private demo)</title>
-<meta name="claude:search" content="Private demo home page for an Everton Park electrician: a full-screen orange hero with the photo set in a light-switch faceplate, a row of breakers that switch on, a scrolling strip of job photos, service photo cards, a photo band with the three steps, reasons, suburbs and a dark FAQ band.">
+<meta name="claude:search" content="Private demo home page for an Everton Park electrician: a full-screen hero where a wall switch sends orange current up to the kitchen pendants and the room lights up, a row of breakers that switch on, a scrolling strip of job photos, service photo cards, a photo band with the three steps, reasons, suburbs and a dark FAQ band.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@800;900&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=6">
+<link rel="stylesheet" href="assets/site.css?v=7">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -34,20 +34,26 @@
  <div class="acts"><a class="btn line" href="sms:0417763320">Text a photo</a><a class="btn acc" href="tel:0417763320"><svg><use href="#i-phone"/></svg><span>Call<span class="long"> Michael</span></span></a><button class="menu" type="button" aria-label="Menu" aria-expanded="false"><i></i></button></div>
 </div></header>
 <main>
-<section class="hero">
+<section class="hero live" data-lit="0">
+ <div class="room" aria-hidden="true">
+  <img class="dark" src="img/pendants.jpg" alt="" fetchpriority="high">
+  <img class="lit" src="img/pendants.jpg" alt="">
+  <span class="glow"></span>
+ </div>
+ <svg class="wires" aria-hidden="true"><g class="w"></g><g class="run"></g></svg>
  <div class="wrap grid">
   <div class="copy">
    <span class="eyebrow"><i></i>Electrician · Everton Park, Brisbane</span>
-   <h1><span class="ln"><span>Everton Park</span></span><span class="ln"><span>electrician.</span></span><span class="ln"><span>Tested &amp; tidy.</span></span></h1>
-   <p class="lead">Power points, lights, switchboards and fault-finding across Brisbane’s north-west. Michael finds the real fault, tells you what it is and agrees the price before he starts.</p>
-   <div class="ctas"><a class="btn ink" href="tel:0417763320"><svg><use href="#i-phone"/></svg>Call Michael 0417 763 320</a><a class="btn line" href="services/index.html">What I can fix</a></div>
+   <h1><span class="ln"><span>Everton Park’s</span></span><span class="ln"><span class="neon">switched-on</span></span><span class="ln"><span>electrician.</span></span></h1>
+   <p class="lead">Lights that work, power points you can trust and a switchboard that doesn’t trip. Michael finds the real fault, explains it plainly and agrees the price before he starts.</p>
+   <div class="ctas"><a class="btn acc" href="tel:0417763320"><svg><use href="#i-phone"/></svg>Call Michael 0417 763 320</a><a class="btn ghost" href="services/index.html">What I can fix <svg><use href="#i-arrow"/></svg></a></div>
   </div>
-  <figure class="plate">
-   <div class="ph"><img src="img/hero.jpg" alt="Electrician in a hi-vis vest holding stripped cable in work gloves" fetchpriority="high"><span class="tag">Stock photo. Michael’s own photo goes here.</span></div>
-   <div class="tested" aria-hidden="true"><svg><use href="#i-check"/></svg>Tested<br>&amp; labelled<small>every job</small></div>
-   <figcaption class="cap">You ring Michael, Michael turns up, Michael fixes it. <b>No call centre, no surprises on the bill.</b></figcaption>
-  </figure>
+  <div class="sw">
+   <button class="switch" type="button" aria-pressed="false" aria-label="Turn the lights on"><span class="rock"></span></button>
+   <p class="hint"><b>Go on, flick it.</b><span>Same switch, same result, every job.</span></p>
+  </div>
  </div>
+ <span class="tag">Stock photo. Michael’s own job photo goes here.</span>
  <div class="rail" aria-label="What you can count on"><ul class="wrap">
   <li><span class="brk" aria-hidden="true"></span><div><b>Michael</b><small>on every job</small></div></li>
   <li><span class="brk" aria-hidden="true"></span><div><b>Price first</b><small>agreed before I start</small></div></li>
@@ -154,6 +160,6 @@
 </div></footer>
 <div class="bar"><a class="btn" href="tel:0417763320"><svg><use href="#i-phone"/></svg>Call Michael 0417 763 320</a></div>
 <script>window.SITE={accent:"#ff9a3c"};</script>
-<script src="assets/site.js?v=6"></script>
+<script src="assets/site.js?v=7"></script>
 </body>
 </html>
