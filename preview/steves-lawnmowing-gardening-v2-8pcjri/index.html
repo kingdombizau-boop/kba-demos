@@ -7,9 +7,12 @@
 <meta name="claude:search" content="Demo website for a lawn mowing and gardening business in Kallangur, Queensland. Deep green and lime design with a mower-pass reveal hero, a mowing frequency picker, a seasonal growth guide, stripe-style service rows with a photo that follows the cursor, a road-sign reviews slider and a circular mowing round. Five pages.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Regular lawn mowing, overgrown yards, hedges and garden tidy-ups in Kallangur, Petrie, North Lakes and around. Mown, edged and blown clean.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Krona+One&family=Albert+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>*,*::before,*::after{box-sizing:border-box;min-width:0}
+<style>@font-face{font-family:'Albert Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/albertsans-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Albert Sans';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/albertsans-500.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Albert Sans';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/albertsans-600.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Albert Sans';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/albertsans-700.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Krona One';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/kronaone-400.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
 body{margin:0;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
@@ -70,13 +73,25 @@ h1,h2,h3,.kr{font-family:"Krona One",system-ui,sans-serif;font-weight:400;letter
 @media(max-width:980px){.nv,.hd .btn{display:none}.burger{display:block}.menu .nv{display:flex;position:fixed;inset:76px 0 0;border-radius:0;background:var(--g);flex-direction:column;padding:24px}.menu .nv a{font:400 22px/1.6 "Krona One"}}
 /* hero */
 .hero{position:relative;min-height:100vh;min-height:100svh;color:#fff;overflow:hidden;display:flex;align-items:flex-end;background:var(--g)}
-.hero .ph0,.hero .ph1{position:absolute;inset:0;background:url(img/hero.jpg) 50% 50%/cover}
-.hero .ph0{filter:saturate(.55) brightness(.75) blur(3px);transform:scale(1.05)}
-.hero .ph1{clip-path:inset(0 100% 0 0);animation:pass 2.6s .3s cubic-bezier(.6,0,.25,1) forwards}
-.hero .edge{position:absolute;top:0;bottom:0;left:0;width:6px;background:var(--l);box-shadow:0 0 30px 6px rgba(215,247,91,.6);animation:edge 2.6s .3s cubic-bezier(.6,0,.25,1) forwards;z-index:2}
-@keyframes pass{to{clip-path:inset(0 0 0 0)}}@keyframes edge{to{left:100%;opacity:0}}
+.hero{--x:0%}
+.hero .ph0,.hero .ph1{position:absolute;inset:0;background:url(img/before.jpg) 50% 60%/cover}
+.hero .ph0{filter:saturate(.8) brightness(.9)}
+.hero .ph1{background-image:url(img/hero.jpg);background-position:50% 50%;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.hero .edge{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1px;background:linear-gradient(180deg,transparent,rgba(215,247,91,.9) 40%,var(--l));box-shadow:0 0 24px 4px rgba(215,247,91,.45);z-index:2;pointer-events:none}
+.hero .mower{position:absolute;z-index:4;left:var(--x);top:calc(100svh - clamp(96px,9vw,128px));width:clamp(130px,12vw,180px);transform:translateX(-64%);cursor:grab;touch-action:none;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45));border:0;background:none;padding:0}
+.hero .mower:active{cursor:grabbing}
+.hero .mower svg{display:block;width:100%;height:auto}
+.hero .mower .wh{transform-box:fill-box;transform-origin:center;animation:wh .5s linear infinite;animation-play-state:var(--ps,paused)}
+@keyframes wh{to{transform:rotate(360deg)}}
+.hero .mower .clp{position:absolute;left:-6%;bottom:8%;width:34%;height:40%;pointer-events:none;opacity:var(--co,0);transition:opacity .3s}
+.hero .mower .clp i{position:absolute;width:5px;height:2px;border-radius:2px;background:#9ccf4a;animation:clip .7s linear infinite}
+@keyframes clip{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(-60px,-34px) rotate(260deg);opacity:0}}
+.hero .tip{position:absolute;z-index:4;left:var(--x);top:calc(100svh - clamp(140px,13vw,180px));transform:translateX(-112%);background:var(--l);color:var(--g);font:700 13px/1 "Albert Sans";padding:9px 14px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none}
+.hero.done .tip{opacity:1}
+.hero .lab{position:absolute;z-index:3;top:100px;font:400 12px/1 "Krona One";letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-radius:999px;background:rgba(11,31,18,.55);backdrop-filter:blur(6px)}
+.hero .lab.l0{right:24px}.hero .lab.l1{left:24px;opacity:min(1,calc(var(--xn,0) * 3))}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,31,18,.35),rgba(11,31,18,.15) 30%,rgba(11,31,18,.9) 85%)}
-.hero .wrap{position:relative;z-index:3;width:100%;padding-bottom:60px;padding-top:120px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:end}
+.hero .wrap{position:relative;z-index:3;width:100%;padding-bottom:130px;padding-top:120px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:40px;align-items:end}
 .hero .kick{color:var(--l);font-weight:700}
 .hero h1{font-size:clamp(38px,5.6vw,86px);margin:16px 0 20px}
 .hero p.lede{font-size:clamp(17px,1.4vw,20px);opacity:.9;max-width:30em}
@@ -88,6 +103,7 @@ h1,h2,h3,.kr{font-family:"Krona One",system-ui,sans-serif;font-weight:400;letter
 .freq .out{margin-top:14px;font-size:15px;min-height:72px}
 .freq .btn{width:100%;margin-top:12px}
 @media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero .mower{top:calc(100svh - 200px)}.hero .tip{top:calc(100svh - 236px)}}
 /* stripes welcome */
 .mow{padding:130px 0;background:repeating-linear-gradient(90deg,#fff 0 120px,var(--soft) 120px 240px)}
 .mow .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:60px;align-items:center}
@@ -203,7 +219,8 @@ h1,h2,h3,.kr{font-family:"Krona One",system-ui,sans-serif;font-weight:400;letter
 <body>
 <header class="hd"><div class="wrap"><a class="logo" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#d7f75b"/><path d="M8 28c4-10 6-14 7-18M15 28c2-8 3-11 5-15M22 28c1-6 3-9 6-13M29 28c0-4 1-6 3-8" stroke="#0f3d22" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span>Steves<br>Lawnmowing</span></a><nav class="nv" aria-label="Pages"><a data-nav href="#home" class="">Home</a><a data-nav href="#services" class="">Services</a><a data-nav href="#process" class="">Our Process</a><a data-nav href="#about" class="">About</a><a data-nav href="#contact" class="">Contact</a></nav><a class="btn b1" href="tel:0412684010">0412 684 010</a>
 <button class="burger" aria-label="Menu"><svg viewBox="0 0 24 24" width="26" height="26" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button></div></header><main><section class="pg" id="p-home">
-<div class="hero"><div class="ph0"></div><div class="ph1" role="img" aria-label="Freshly mown lawn with neat stripes"></div><span class="edge"></span>
+<div class="hero" id="mowhero"><div class="ph0" role="img" aria-label="An overgrown lawn before mowing"></div><div class="ph1" role="img" aria-label="The same kind of yard after Steve's mow: short, neat lawn"></div><span class="edge"></span><span class="lab l0">Before</span><span class="lab l1">After Steve</span>
+<button class="mower" type="button" aria-label="Drag the mower to compare before and after"><span class="clp"><i style="left:80%;top:70%;animation-delay:0s"></i><i style="left:60%;top:50%;animation-delay:0.15s"></i><i style="left:90%;top:40%;animation-delay:0.3s"></i><i style="left:70%;top:85%;animation-delay:0.45s"></i><i style="left:50%;top:65%;animation-delay:0.55s"></i><i style="left:85%;top:60%;animation-delay:0.25s"></i></span><svg viewBox="0 0 200 130" aria-hidden="true"><path d="M8 6 L70 70" stroke="#1b1b1b" stroke-width="7" stroke-linecap="round"/><path d="M2 4 h22" stroke="#1b1b1b" stroke-width="9" stroke-linecap="round"/><path d="M60 64 h110 c12 0 20 8 22 20 l2 10 H52 l4-18 c1-7 1-12 2-12z" fill="#d7f75b"/><path d="M52 94 h142 v8 H52z" fill="#0b1f12"/><rect x="92" y="48" width="44" height="18" rx="5" fill="#1b1b1b"/><rect x="100" y="40" width="20" height="10" rx="3" fill="#333"/><g class="wh"><circle cx="72" cy="108" r="17" fill="#1b1b1b"/><circle cx="72" cy="108" r="6" fill="#d7f75b"/><path d="M72 93v30M57 108h30" stroke="#444" stroke-width="3"/></g><g class="wh"><circle cx="172" cy="108" r="17" fill="#1b1b1b"/><circle cx="172" cy="108" r="6" fill="#d7f75b"/><path d="M172 93v30M157 108h30" stroke="#444" stroke-width="3"/></g></svg></button><span class="tip">Drag the mower</span>
 <div class="wrap"><div><span class="kick">Lawn mowing and gardening · Kallangur, Moreton Bay</span><h1 data-split>Lawns mown in Kallangur.</h1>
 <p class="lede r" style="--d:.6s">Regular mows, overgrown yards, hedges and garden tidy-ups. Mown, edged and blown clean every visit.</p>
 <div class="r" style="--d:.8s;margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn b1" href="tel:0412684010">Call Steve 0412 684 010</a><a class="btn b2" href="#contact">Book a mow</a></div></div>
@@ -229,7 +246,14 @@ h1,h2,h3,.kr{font-family:"Krona One",system-ui,sans-serif;font-weight:400;letter
 <p class="small">Booking calendar placeholder for this demo. On the live site it connects to the real calendar. No forms: calls and bookings only.</p></div></div></section><section class="round"><div class="wrap"><div><h2 data-split>Steve’s mowing round</h2><p class="r">Based in Kallangur and mowing across these suburbs every week. Close by but not on the ring? Text and ask.</p></div>
 <div class="ring r"><div class="c"><span><b>Home base</b>Kallangur</span></div><ul><li style="--a:-90.0">Petrie</li><li style="--a:-54.0">Murrumba Downs</li><li style="--a:-18.0">Dakabin</li><li style="--a:18.0">North Lakes</li><li style="--a:54.0">Mango Hill</li><li style="--a:90.0">Lawnton</li><li style="--a:126.0">Griffin</li><li style="--a:162.0">Kurwongbah</li><li style="--a:198.0">Narangba</li><li style="--a:234.0">Strathpine</li></ul></div></div></section></section></main><template id="fq0"><b>Weekly</b>: Weekly mows suit fast-growing lawns in the peak of summer. Text Steve your address and a photo of the yard for a price.</template><template id="fq1"><b>Fortnightly</b>: Fortnightly is the most popular way to keep a lawn tidy all year. Text Steve your address and a photo of the yard for a price.</template><template id="fq2"><b>Monthly</b>: Monthly visits work for slower lawns and the cooler months. Text Steve your address and a photo of the yard for a price.</template><template id="fq3"><b>One-off</b>: A one-off mow for a clean-up, an inspection or a special day. Text Steve your address and a photo of the yard for a price.</template><footer class="ft"><div class="wrap"><div><a class="logo" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#d7f75b"/><path d="M8 28c4-10 6-14 7-18M15 28c2-8 3-11 5-15M22 28c1-6 3-9 6-13M29 28c0-4 1-6 3-8" stroke="#0f3d22" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><span>Steves<br>Lawnmowing</span></a><p>Kallangur QLD · <a href="tel:0412684010">0412 684 010</a></p></div><nav aria-label="Footer"><a data-nav href="#home" class="">Home</a><a data-nav href="#services" class="">Services</a><a data-nav href="#process" class="">Our Process</a><a data-nav href="#about" class="">About</a><a data-nav href="#contact" class="">Contact</a></nav><div><p>Insurance details: to be added<br>ABN: to be added</p></div>
 <p class="fine">Stock photos from Unsplash for this demo, to be swapped for the business’s own photos. · Website by Kingdom Business Australia</p></div></footer>
-<div class="callbar"><a class="btn b1" href="tel:0412684010">Call Steve</a><a class="btn b3" href="#contact">Book</a></div><script>{document.querySelectorAll('.srow').forEach(r=>r.addEventListener('pointermove',e=>{const b=r.getBoundingClientRect();r.style.setProperty('--mx',(e.clientX-b.left)+'px');r.style.setProperty('--my',(e.clientY-b.top)+'px')}))}</script>
+<div class="callbar"><a class="btn b1" href="tel:0412684010">Call Steve</a><a class="btn b3" href="#contact">Book</a></div><script>{const h=document.getElementById('mowhero'),m=h.querySelector('.mower');const set=v=>{v=Math.max(0,Math.min(100,v));h.style.setProperty('--x',v+'%');h.style.setProperty('--xn',v/100)};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let auto=true;
+const run=()=>{if(RM){set(100);h.classList.add('done');return}const T=3400,t0=performance.now();m.style.setProperty('--ps','running');m.style.setProperty('--co',1);const f=t=>{if(!auto)return;const k=Math.min(1,(t-t0)/T),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;set(e*100);if(k<1)requestAnimationFrame(f);else{m.style.setProperty('--ps','paused');m.style.setProperty('--co',0);set(100);h.classList.add('done')}};requestAnimationFrame(f)};
+setTimeout(run,700);let dr=false;const mv=e=>{if(!dr)return;const b=h.getBoundingClientRect();set((e.clientX-b.left)/b.width*100)};
+m.addEventListener('pointerdown',e=>{auto=false;dr=true;m.setPointerCapture(e.pointerId);m.style.setProperty('--ps','running');m.style.setProperty('--co',1);h.classList.remove('done')});m.addEventListener('pointermove',mv);
+const up=()=>{if(!dr)return;dr=false;m.style.setProperty('--ps','paused');m.style.setProperty('--co',0)};m.addEventListener('pointerup',up);m.addEventListener('pointercancel',up);
+m.addEventListener('keydown',e=>{const c=parseFloat(h.style.getPropertyValue('--x'))||0;if(e.key==='ArrowLeft'){auto=false;set(c-5)}if(e.key==='ArrowRight'){auto=false;set(c+5)}})}
+{document.querySelectorAll('.srow').forEach(r=>r.addEventListener('pointermove',e=>{const b=r.getBoundingClientRect();r.style.setProperty('--mx',(e.clientX-b.left)+'px');r.style.setProperty('--my',(e.clientY-b.top)+'px')}))}</script>
 <script>{
 const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
