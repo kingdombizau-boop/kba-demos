@@ -236,6 +236,102 @@ footer .tel{font:800 30px/1 var(--fd);color:var(--accent);display:inline-block;m
 footer .legal{margin-top:50px;border-top:1px solid rgba(255,255,255,.16);padding:22px 0 30px;font-size:13.5px;color:#a9c1bd;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 footer .legal p{margin:0;max-width:760px}
 
+
+/* ---- inner pages (5-page site) ---- */
+.nav a[aria-current=page]{color:var(--accent);text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:3px}
+.pagehero{position:relative;color:#fff;min-height:400px;display:flex;align-items:flex-end;overflow:hidden}
+.pagehero.short{min-height:300px}
+.pagehero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pagehero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,color-mix(in srgb,var(--primary) 92%,transparent) 0%,color-mix(in srgb,var(--primary) 70%,transparent) 50%,rgba(0,0,0,.15) 100%)}
+.pagehero .wrap{position:relative;z-index:2;width:100%;padding-top:60px;padding-bottom:56px}
+.pagehero h1{font:800 clamp(40px,5vw,64px)/1 var(--fd);max-width:720px;margin:10px 0 14px}
+.pagehero p{max-width:560px;font-size:19px;color:#e3eeec;margin-bottom:22px}
+.pagehero .ph{left:auto;right:clamp(18px,3.4vw,40px)}
+.crumb{font-size:14px;color:#cfe0dd}.crumb a{color:#fff;text-underline-offset:3px}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+/* services page */
+.srow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:center;padding:48px 0;border-top:1px solid var(--line);scroll-margin-top:110px}
+.srow:first-child{border-top:0;padding-top:0}
+.srow:nth-child(even) .pic{order:2}
+.srow .pic{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}
+.srow .pic img{width:100%;height:100%;object-fit:cover}
+.srow .pic i{position:absolute;left:18px;top:18px;width:56px;height:56px;border-radius:50%;background:var(--primary);color:var(--accent);display:grid;place-items:center}
+.srow .pic i svg{width:28px;height:28px}
+.srow h2{color:var(--primary);margin-bottom:12px}
+.srow p{color:#3a4644}
+.srow h3{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:20px 0 10px}
+.srow ul{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:8px}
+.srow li{display:flex;gap:10px;align-items:flex-start}
+.srow li:before{content:"";width:18px;height:18px;border-radius:50%;flex:none;margin-top:4px;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.5L13 6.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px}
+.srow .say{border-left:0;border-top:1px solid var(--line);padding-top:14px;margin:0 0 22px;color:var(--mute);font-size:16px}
+.srow .say b{color:var(--ink)}
+.nd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:50px;align-items:start}
+.nd p{color:var(--mute);margin-top:12px}
+.nd ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.nd li{padding:18px 0;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.nd li b{font-size:18px}.nd li span{color:var(--mute)}
+/* process page */
+.steps4 ol{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.steps4 li{display:grid;grid-template-columns:110px minmax(0,1.2fr) minmax(0,.9fr);gap:40px;align-items:center;padding:44px 0;border-top:1px solid var(--line)}
+.steps4 li:first-child{border-top:0;padding-top:0}
+.steps4 .n{font:800 84px/1 var(--fd);color:var(--accent);-webkit-text-stroke:2px var(--primary)}
+.steps4 h2{color:var(--primary);margin-bottom:10px}
+.steps4 p{color:#3a4644}
+.steps4 ul{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.steps4 ul li{display:block;padding:6px 14px;border:1px solid var(--line);border-radius:99px;font-size:15px;font-weight:600;color:var(--primary);grid-template-columns:none}
+.steps4 img{border-radius:var(--r);aspect-ratio:4/3;object-fit:cover;width:100%}
+.fq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:50px;align-items:start}
+.fq>div>p{color:var(--mute);margin-top:12px}
+.acc details{border-bottom:1px solid var(--line)}
+.acc details:first-child{border-top:1px solid var(--line)}
+.acc summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-weight:700;font-size:18.5px;position:relative}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary:after{content:"+";position:absolute;right:4px;top:14px;font:800 28px/1 var(--fd);color:var(--primary)}
+.acc details[open] summary:after{content:"–"}
+.acc details p{color:var(--mute);margin:0 0 20px}
+/* about page */
+.am{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,5vw,70px);align-items:center}
+.owner{aspect-ratio:4/5;border-radius:var(--r);background:repeating-linear-gradient(45deg,var(--soft) 0 14px,#e7ece9 14px 28px);border:2px dashed #b9c6c2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--primary);font-weight:700;font-size:20px}
+.owner small{font-weight:500;font-size:14px;color:var(--mute);margin-top:6px}
+.am h2{color:var(--primary);margin-bottom:16px}
+.am .big{font-size:22px;line-height:1.45;color:var(--ink);font-weight:500}
+.am p{color:#3a4644}
+.am .sig{font:800 28px/1 var(--fd);color:var(--primary);margin:20px 0 22px}
+.revs{text-align:center}.revs h2{color:var(--primary);margin-bottom:10px}.revs p{color:var(--mute)}
+/* contact page */
+.ct{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,70px);align-items:start}
+.bignum{display:block;font:800 clamp(44px,5.4vw,72px)/1 var(--fd);color:var(--primary);text-decoration:none;margin:4px 0 26px}
+.bignum:hover{color:var(--ink)}
+.det dl{display:grid;grid-template-columns:110px 1fr;margin:0;border-top:1px solid var(--line)}
+.det dt,.det dd{margin:0;padding:14px 0;border-bottom:1px solid var(--line)}
+.det dt{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding-top:17px}
+.book{background:var(--soft);border-radius:var(--r);padding:clamp(24px,3vw,36px)}
+.book h2{color:var(--primary);margin-bottom:8px}.book>p{color:var(--mute)}
+.cal{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:18px}
+.cal .ch{display:flex;justify-content:space-between;margin-bottom:12px;color:var(--primary)}
+.cal .days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.cal .days>div{display:grid;gap:6px;text-align:center}
+.cal small{font-weight:700;color:var(--mute)}
+.cal i{font-style:normal;border:1px solid var(--line);border-radius:5px;padding:8px 0;font-size:14px;font-weight:600}
+.cal i.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.callband .row .btn.ghost{color:#fff}
+@media (max-width:900px){
+ .srow,.nd,.fq,.am,.ct{grid-template-columns:1fr}
+ .srow:nth-child(even) .pic{order:0}
+ .steps4 li{grid-template-columns:1fr;gap:14px}
+ .steps4 .n{font-size:60px}
+ .pagehero{min-height:340px}
+ .pagehero .ph{display:none}
+ .owner{aspect-ratio:16/11}
+}
+@media (max-width:760px){.pagehero h1{font-size:40px}.cal .days{grid-template-columns:repeat(3,minmax(0,1fr))}.det dl{grid-template-columns:90px 1fr}}
+
+.menu{display:none;align-items:center;gap:8px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5);border-radius:var(--r);padding:9px 12px;font:700 15px var(--fb);cursor:pointer;order:3}
+.menu span{width:16px;height:2px;background:currentColor;box-shadow:0 -5px 0 currentColor,0 5px 0 currentColor}
+@media (max-width:1080px){.top .wrap{position:relative}.menu{display:inline-flex}.phone{order:2}
+ .nav.open{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;background:var(--primary);padding:6px clamp(18px,3.4vw,40px) 14px;border-top:1px solid rgba(255,255,255,.15);box-shadow:0 14px 24px rgba(0,0,0,.25)}
+ .nav.open a{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:18px}}
+@media (max-width:760px){.top .wrap{gap:12px}.mark small{display:none}.menu{padding:0;width:42px;height:42px;justify-content:center}.menu b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 /* mobile call bar */
 .bar{display:none}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
@@ -303,14 +399,16 @@ footer .legal p{margin:0;max-width:760px}
 </head>
 <body>
 <div class="demo"><b>Private demo</b> prepared by Kingdom Business Australia for Mano Handyman. Not a live website.</div>
-<div class="util"><div class="wrap"><span>Handyman for Carseldine and Brisbane’s north</span><a href="#jobs">Jobs</a><a href="#expect">How I work</a><a href="#area">Where I go</a><a href="#contact">Contact</a></div></div>
+<div class="util"><div class="wrap"><span>Handyman for Carseldine and Brisbane’s north</span><a href="about/index.html">About Mano</a><a href="contact/index.html">Contact</a></div></div>
 <header class="top"><div class="wrap">
- <a class="mark" href="#top"><i>M</i><span><b>Mano Handyman</b><small>Carseldine · Brisbane north</small></span></a>
- <nav class="nav" aria-label="Sections"><a href="#jobs">Jobs I do</a><a href="#why">Why me</a><a href="#expect">What to expect</a><a href="#area">Where I go</a></nav>
+ <a class="mark" href="index.html"><i>M</i><span><b>Mano Handyman</b><small>Carseldine · Brisbane north</small></span></a>
+ <button class="menu" type="button" aria-expanded="false" aria-controls="nav"><span></span><b>Menu</b></button>
+ <nav class="nav" id="nav" aria-label="Pages"><a href="index.html" data-p="home" aria-current="page">Home</a><a href="services/index.html" data-p="services">Services</a><a href="our-process/index.html" data-p="our-process">Our Process</a><a href="about/index.html" data-p="about">About</a><a href="contact/index.html" data-p="contact">Contact</a></nav>
  <a class="phone" href="tel:0408647297"><small>Call or text</small><b>0408 647 297</b></a>
 </div></header>
 <div class="tape" aria-hidden="true"></div>
 
+<main>
 <section class="hero" id="top">
  <img src="hero.jpg" alt="A handyman cutting a timber plank with a circular saw on a job" fetchpriority="high">
  <div class="wrap">
@@ -319,7 +417,7 @@ footer .legal p{margin:0;max-width:760px}
    <div class="bd">
     <h1>Your local handyman in <em>Carseldine.</em></h1>
     <p class="lead">Sticking doors, shelves and TVs to hang, gates that drag and the jobs that pile up. Mano turns up when promised, agrees the price before starting and leaves the place tidy.</p>
-    <div class="call"><a class="btn acc" href="tel:0408647297"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.6 3.6a1 1 0 01-.25 1z" fill="currentColor"/></svg>Call 0408 647 297</a><a class="more" href="#jobs">See the jobs I do</a></div>
+    <div class="call"><a class="btn acc" href="tel:0408647297"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.6 3.6a1 1 0 01-.25 1z" fill="currentColor"/></svg>Call 0408 647 297</a><a class="more" href="services/index.html">See the jobs I do</a></div>
     <ul><li>You deal with me</li><li>Price before I start</li><li>Northside local</li></ul>
    </div>
   </div>
@@ -328,12 +426,12 @@ footer .legal p{margin:0;max-width:760px}
 </section>
 
 <nav class="iconband" aria-label="Jobs"><ul class="wrap" style="padding:0">
- <li><a href="#j-door"><i data-ic="door"></i>Doors &amp; locks</a></li>
- <li><a href="#j-wall"><i data-ic="tv"></i>Shelves &amp; TVs</a></li>
- <li><a href="#j-fence"><i data-ic="fence"></i>Fences &amp; gates</a></li>
- <li><a href="#j-patch"><i data-ic="patch"></i>Patching</a></li>
- <li><a href="#j-flat"><i data-ic="box"></i>Flat-pack</a></li>
- <li><a href="#j-build"><i data-ic="saw"></i>Small builds</a></li>
+ <li><a href="services/index.html#s-door"><i data-ic="door"></i>Doors &amp; locks</a></li>
+ <li><a href="services/index.html#s-wall"><i data-ic="tv"></i>Shelves &amp; TVs</a></li>
+ <li><a href="services/index.html#s-fence"><i data-ic="fence"></i>Fences &amp; gates</a></li>
+ <li><a href="services/index.html#s-patch"><i data-ic="patch"></i>Patching</a></li>
+ <li><a href="services/index.html#s-flat"><i data-ic="box"></i>Flat-pack</a></li>
+ <li><a href="services/index.html#s-build"><i data-ic="saw"></i>Small builds</a></li>
 </ul></nav>
 
 <section class="band intro"><div class="wrap reveal">
@@ -346,7 +444,7 @@ footer .legal p{margin:0;max-width:760px}
 </div></section>
 
 <section class="band" id="jobs"><div class="wrap reveal">
- <div class="head"><div><span class="kicker">Jobs I do</span><h2>The little jobs I fix every week</h2></div><p>Not sure if it’s a handyman job? Send me a photo and I’ll tell you straight.</p></div>
+ <div class="head"><div><span class="kicker">Jobs I do</span><h2>The little jobs I fix every week</h2></div><p>Not sure if it’s a handyman job? Send me a photo and I’ll tell you straight. <a class="go" href="services/index.html">See every service &rarr;</a></p></div>
  <div class="svc">
   <article id="j-door"><div class="pic"><img src="door.jpg" alt="Hands using a screwdriver to fit a bracket inside a cabinet" loading="lazy"><i data-ic="door"></i></div><div class="tx"><h3>Doors, locks and handles</h3><p>Doors that stick or won’t latch, new handles, door stops and cupboard hinges. Most are an adjustment, not a new door.</p><a class="go" href="tel:0408647297">Call me about this &rarr;</a></div></article>
   <article id="j-wall"><div class="pic"><img src="wall.jpg" alt="Drilling into a white wall to put up a bracket" loading="lazy"><i data-ic="tv"></i></div><div class="tx"><h3>Shelves, TVs and hanging</h3><p>Shelves, mirrors, curtain rails and TV brackets. I find the studs and use the right fixings so it stays put.</p><a class="go" href="tel:0408647297">Call me about this &rarr;</a></div></article>
@@ -385,6 +483,7 @@ footer .legal p{margin:0;max-width:760px}
     <li><div><b>We agree the price</b><span>You know the cost before I start. No surprises on the invoice.</span></div></li>
     <li><div><b>Done and tidied</b><span>I do it properly, clean up, and check you’re happy before I leave.</span></div></li>
    </ol>
+   <a class="btn acc" href="our-process/index.html" style="margin-top:22px">How I work, step by step</a>
   </div>
  </div>
  </div>
@@ -427,6 +526,7 @@ footer .legal p{margin:0;max-width:760px}
  <li><i data-ic="star"></i><div><b>Google reviews</b><span>Real reviews go here once live</span></div></li>
 </ul></section>
 
+</main>
 <section class="callband" id="contact">
  <div class="wrap">
   <h2>Got a job that’s been bugging you?</h2>
@@ -438,15 +538,15 @@ footer .legal p{margin:0;max-width:760px}
 
 <footer><div class="wrap">
  <div class="cols">
-  <div><a class="mark" href="#top"><i>M</i><span><b>Mano Handyman</b><small>Carseldine · Brisbane north</small></span></a>
+  <div><a class="mark" href="index.html"><i>M</i><span><b>Mano Handyman</b><small>Carseldine · Brisbane north</small></span></a>
    <p>Handyman jobs, big and small, across Brisbane’s northside.</p>
    <a class="tel" href="tel:0408647297">0408 647 297</a>
    <p>Carseldine, Brisbane QLD 4034<br>QBCC licence: to be added<br>ABN: to be added</p></div>
-  <div><h4>Jobs</h4><ul><li><a href="#j-door">Doors, locks and handles</a></li><li><a href="#j-wall">Shelves, TVs and hanging</a></li><li><a href="#j-fence">Fences and gates</a></li><li><a href="#j-patch">Holes and patching</a></li><li><a href="#j-flat">Flat-pack and assembly</a></li><li><a href="#j-build">Small timber jobs</a></li></ul></div>
-  <div><h4>Suburbs</h4><ul><li>Carseldine</li><li>Aspley</li><li>Bridgeman Downs</li><li>Fitzgibbon</li><li>Bracken Ridge</li><li>Chermside</li><li><a href="#area">More suburbs</a></li></ul></div>
-  <div><h4>Quick links</h4><ul><li><a href="#why">Why me</a></li><li><a href="#expect">What to expect</a></li><li><a href="#prep">Before you call me</a></li><li><a href="#area">Where I go</a></li><li><a href="#contact">Contact</a></li></ul></div>
+  <div><h4>Jobs</h4><ul><li><a href="services/index.html#s-door">Doors, locks and handles</a></li><li><a href="services/index.html#s-wall">Shelves, TVs and hanging</a></li><li><a href="services/index.html#s-fence">Fences and gates</a></li><li><a href="services/index.html#s-patch">Holes and patching</a></li><li><a href="services/index.html#s-flat">Flat-pack and assembly</a></li><li><a href="services/index.html#s-build">Small timber jobs</a></li></ul></div>
+  <div><h4>Suburbs</h4><ul><li>Carseldine</li><li>Aspley</li><li>Bridgeman Downs</li><li>Fitzgibbon</li><li>Bracken Ridge</li><li>Chermside</li><li><a href="contact/index.html#area">More suburbs</a></li></ul></div>
+  <div><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="services/index.html">Services</a></li><li><a href="our-process/index.html">Our Process</a></li><li><a href="about/index.html">About</a></li><li><a href="contact/index.html">Contact</a></li></ul></div>
  </div>
- <div class="legal"><p>Photos: Greyson Joralemon, Sleepline, charlesdeluvio, Jacob Walsh, Sasun Bughdaryan, David Schultz, TROY ALLEN and Valentina Giarre on Unsplash. Stock photos for this demo, to be swapped for the business’s own photos.</p><p>Website by Kingdom Business Australia</p></div>
+ <div class="legal"><p>Photos: Greyson Joralemon, Sleepline, charlesdeluvio, Jacob Walsh, Sasun Bughdaryan, David Schultz, TROY ALLEN, Valentina Giarre and Bolt Belts on Unsplash. Stock photos for this demo, to be swapped for the business’s own photos.</p><p>Website by Kingdom Business Australia</p></div>
 </div></footer>
 <div class="bar"><a class="btn acc" href="tel:0408647297">Call 0408 647 297</a></div>
 <script>
@@ -574,6 +674,7 @@ if(ag){const map=ag.querySelector('.mapsvg'),L=ag.querySelector('.leaders'),rows
  const hi=i=>{[rows,dots,[...L.children]].forEach(a=>a.forEach(e=>e.classList.toggle('on',+e.dataset.i===i)))};
  rows.forEach(r=>{r.addEventListener('mouseenter',()=>hi(+r.dataset.i));r.addEventListener('mouseleave',()=>hi(-1))});
  const ro=new ResizeObserver(draw);ro.observe(ag);addEventListener('load',draw);draw();}
+const mb=document.querySelector('.menu'),nv=document.getElementById('nav');if(mb)mb.onclick=()=>{const o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
 document.querySelectorAll('[data-ck]').forEach(box=>{
  const cs=[...box.querySelectorAll('input[type=checkbox]')],bar=box.querySelector('.prog i'),n=box.querySelector('.count'),m=box.querySelector('.msg');
  const up=()=>{const k=cs.filter(c=>c.checked).length;bar.style.width=(k/cs.length*100)+'%';n.textContent=`${k} of ${cs.length} ready`;
