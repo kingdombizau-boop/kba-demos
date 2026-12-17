@@ -447,6 +447,35 @@ footer .legal p{margin:0;max-width:760px}
 @media (max-width:1080px){.pcards{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){.phead{align-items:flex-start}.pcount b{font-size:40px}.pcards li:last-child{grid-column:span 2}.pcards li:last-child .ph2{aspect-ratio:16/7}.pcards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pc .tx{padding:10px 12px 14px}.pc b{font-size:15.5px}.pc small{display:none}.tapebar .case{width:44px;height:44px;font-size:22px}}
 
+
+/* Reviews: notes stuck on a fridge with magnets, sliding (T13's own review design) */
+.reviews{background:linear-gradient(180deg,#fff 0%,var(--soft) 100%);overflow:hidden}
+.rhead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:26px}
+.rhead h2{color:var(--primary)}.rhead p{color:var(--mute);margin:10px 0 0}
+.rnav{display:flex;gap:10px}
+.rnav button{width:54px;height:54px;border-radius:50%;border:2px solid var(--primary);background:#fff;color:var(--primary);font:700 22px var(--fb);cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.rnav button:hover{background:var(--primary);color:#fff;transform:scale(1.06)}
+.fridge{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:34px 6px 34px;margin:0 -6px;outline:none}
+.fridge::-webkit-scrollbar{display:none}
+.fridge:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.notes{list-style:none;margin:0;padding:0;display:flex;gap:28px;width:max-content}
+.notes li{scroll-snap-align:start;width:min(360px,78vw);min-height:300px;flex:none;position:relative;padding:40px 28px 26px;display:flex;flex-direction:column;
+ background:#fffdf6;box-shadow:0 1px 0 #e9e2cf,0 18px 30px -16px rgba(0,0,0,.3);border-radius:3px;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.notes li:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 31px,#e7efec 31px 32px);opacity:.8;pointer-events:none;border-radius:3px}
+.notes .n0{transform:rotate(-2deg)}.notes .n1{transform:rotate(1.5deg) translateY(10px);background:#fff8e1}.notes .n2{transform:rotate(-1deg) translateY(-4px)}.notes .n3{transform:rotate(2.2deg) translateY(6px);background:#f1f7f5}
+.notes li:hover{transform:rotate(0) translateY(-6px)}
+.mag{position:absolute;left:50%;top:-14px;width:38px;height:38px;margin-left:-19px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7 0 18%,transparent 19%),var(--accent);box-shadow:0 6px 10px -3px rgba(0,0,0,.35),inset 0 -4px 0 rgba(0,0,0,.12);z-index:1}
+.notes .n1 .mag,.notes .n3 .mag{background:radial-gradient(circle at 35% 30%,#fff5 0 18%,transparent 19%),var(--primary)}
+.notes .job{position:relative;align-self:flex-start;font:700 12.5px var(--fb);letter-spacing:.1em;text-transform:uppercase;color:var(--primary);border:1.5px solid var(--primary);border-radius:99px;padding:5px 11px;margin-bottom:16px}
+.notes p{position:relative;font-size:19px;line-height:32px;color:var(--ink);margin:0 0 20px;flex:1}
+.notes .who{position:relative;display:block;border-top:2px dashed #d8d1bd;padding-top:12px;color:var(--mute);font-size:15px}
+.notes .who b{display:block;font:800 26px/1.05 var(--fd);color:var(--ink)}
+.rdots{display:flex;gap:8px;justify-content:center}
+.rdots button{width:10px;height:10px;border-radius:99px;border:0;background:#c9d4d1;cursor:pointer;padding:0;transition:width .3s,background .3s}
+.rdots button.on{width:30px;background:var(--primary)}
+.reviews .note{text-align:center;max-width:720px;margin:20px auto 0}
+@media (max-width:760px){.rnav button{width:46px;height:46px}.rhead{align-items:center}.notes li{min-height:260px}}
+
 /* mobile call bar */
 .bar{display:none}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
@@ -576,7 +605,16 @@ footer .legal p{margin:0;max-width:760px}
 </div></footer>
 <div class="bar"><a class="btn acc" href="tel:0408647297">Call 0408 647 297</a></div>
 <script>
-window.SITE={tel:"0408647297",accent:"#ffb627",primary:"#0c4f4c"};
+window.SITE={tel:"0408647297",accent:"#ffb627",primary:"#0c4f4c",
+ /* REVIEWS: replace each placeholder with a real Google review (text, first name, suburb, job). Add or remove entries freely. */
+ reviews:[
+  {text:"Customer review goes here, word for word from Google.",name:"Customer name",sub:"Suburb",job:"Door repair"},
+  {text:"Customer review goes here, word for word from Google.",name:"Customer name",sub:"Suburb",job:"TV bracket and shelves"},
+  {text:"Customer review goes here, word for word from Google.",name:"Customer name",sub:"Suburb",job:"Gate and fence"},
+  {text:"Customer review goes here, word for word from Google.",name:"Customer name",sub:"Suburb",job:"Patching before paint"},
+  {text:"Customer review goes here, word for word from Google.",name:"Customer name",sub:"Suburb",job:"Flat-pack wardrobes"},
+  {text:"Customer review goes here, word for word from Google.",name:"Customer name",sub:"Suburb",job:"Deck boards"}
+ ]};
 </script>
 <script>
 /* KBA tradie template kit: shared behaviour for every T-series design.
@@ -707,6 +745,20 @@ if(!rm){const par=[...document.querySelectorAll('[data-par]')];let tk=0;
  const run=()=>{tk=0;const vh=innerHeight;par.forEach(im=>{const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const k=(r.top+r.height/2-vh/2)/vh;im.style.transform=`translate3d(0,${(k*-60).toFixed(1)}px,0)`})};
  addEventListener('scroll',()=>{if(!tk){tk=requestAnimationFrame(run)}},{passive:true});run();}
 requestAnimationFrame(()=>document.body.classList.add('loaded'));
+/* reviews: fridge notes slider */
+{const ul=document.getElementById('notes');if(ul&&SITE.reviews){const e=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ ul.innerHTML=SITE.reviews.map((r,i)=>`<li class="n${i%4}"><span class="mag" aria-hidden="true"></span><span class="job">${e(r.job)}</span><p>“${e(r.text)}”</p><span class="who"><b>${e(r.name)}</b>${e(r.sub)}</span></li>`).join('');
+ const box=ul.parentElement,items=[...ul.children],dots=document.getElementById('rdots');
+ dots.innerHTML=items.map((_,i)=>`<button type="button" aria-label="Review ${i+1}"></button>`).join('');const db=[...dots.children];
+ const cur=()=>{let b=0,d=1e9;items.forEach((it,i)=>{const x=Math.abs(it.offsetLeft-ul.offsetLeft-box.scrollLeft);if(x<d){d=x;b=i}});return b};
+ const go=i=>{i=(i+items.length)%items.length;box.scrollTo({left:items[i].offsetLeft-ul.offsetLeft,behavior:'smooth'})};
+ const mark=()=>{const c=cur();db.forEach((d,i)=>d.classList.toggle('on',i===c))};
+ box.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});mark();
+ db.forEach((d,i)=>d.onclick=()=>go(i));
+ document.querySelector('.rprev').onclick=()=>go(cur()-1);document.querySelector('.rnext').onclick=()=>go(box.scrollLeft+box.clientWidth>=box.scrollWidth-4?0:cur()+1);
+ box.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight'){ev.preventDefault();go(cur()+1)}if(ev.key==='ArrowLeft'){ev.preventDefault();go(cur()-1)}});
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let hold=false;['mouseenter','focusin','touchstart'].forEach(v=>box.addEventListener(v,()=>hold=true,{passive:true}));box.addEventListener('mouseleave',()=>hold=false);
+  setInterval(()=>{if(!hold&&!document.hidden)document.querySelector('.rnext').click()},5500)}}}
 const mb=document.querySelector('.menu'),nv=document.getElementById('nav');if(mb)mb.onclick=()=>{const o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
 document.querySelectorAll('[data-ready]').forEach(box=>{const bs=[...box.querySelectorAll('.pc')],bl=box.querySelector('.blade i'),n=box.querySelector('.count'),m=box.querySelector('.msg');
  const up=()=>{const k=bs.filter(b=>b.getAttribute('aria-pressed')==='true').length;bl.style.width=(k/bs.length*100)+'%';n.textContent=`${k} of ${bs.length}`;box.classList.toggle('ready',k===bs.length);
