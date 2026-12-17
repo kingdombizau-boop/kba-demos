@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mano Handyman · Handyman in Carseldine (private demo)</title>
+<meta name="claude:search" content="Private demo website for Mano Handyman, handyman in Carseldine, prepared by Kingdom Business Australia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* T02 FRIENDLY LOCAL. Trade track. Plus Jakarta Sans throughout, white ground, one cheerful accent, pill buttons.
+   Custom detail: the owner's own "little jobs list" — a fridge-note style to-do list with round tick boxes, and a "That’s me" tag on his photo.
+   Voice: first person from the hero down. Accent = the single swappable colour (--accent / --on-accent). */
+:root{--accent:#ff6a13;--on-accent:#fff;--ink:#1b1d21;--mute:#5b616b;--line:#e7e4df;--soft:#f7f4ef;--deep:#1b1d21;
+--ac-soft:color-mix(in srgb,var(--accent) 14%,#fff);--ac-deep:color-mix(in srgb,var(--accent) 70%,#000)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(42px,4.9vw,70px)}h2{font-size:clamp(32px,3.8vw,50px)}h3{font-size:22px;letter-spacing:-.02em;line-height:1.2}
+p{margin:0}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(60px,8vw,120px) max(5vw,18px)}
+.demo{background:var(--deep);color:#b9bdc4;font-size:13px;text-align:center;padding:7px 16px}.demo b{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;background:var(--accent);color:var(--on-accent);font:700 17px/1 "Plus Jakarta Sans",sans-serif;text-decoration:none;border:0;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px var(--accent)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+a:focus-visible,button:focus-visible,li:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);padding:0 max(5vw,18px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.03em}
+.mark i{width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-style:normal;font-size:18px}
+.mark small{display:block;font-size:13px;font-weight:600;color:var(--mute);letter-spacing:0}
+.nav{display:flex;gap:30px;font-weight:600;font-size:15px}.nav a{text-decoration:none;color:var(--mute)}.nav a:hover{color:var(--ink)}
+.top .btn{min-height:48px;font-size:16px}
+
+.hero{padding:clamp(28px,4vw,56px) max(5vw,18px) clamp(48px,6vw,90px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(28px,4vw,64px);align-items:center}
+.hi{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--ac-deep);background:var(--ac-soft);padding:8px 16px 8px 10px;border-radius:999px;margin-bottom:22px}
+.hi::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 25%,transparent)}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--accent) 40%,transparent) 62%)}
+.lead{font-size:clamp(18px,1.5vw,21px);color:var(--mute);margin:22px 0 30px;max-width:30em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px;padding:0;list-style:none}
+.facts li{font-size:15px;font-weight:600;padding:9px 16px;border-radius:999px;background:var(--soft)}
+.photo{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:5/4.6;background:#ddd}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:38% 30%;display:block}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.35),transparent 35%)}
+.me{position:absolute;z-index:2;left:22px;bottom:22px;background:#fff;border-radius:999px;padding:10px 18px 10px 12px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:10px;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+.me::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--accent)}
+.ph{position:absolute;z-index:2;right:16px;top:16px;font-size:12px;color:#fff;background:rgba(0,0,0,.5);padding:6px 12px;border-radius:999px}
+
+.soft{background:var(--soft)}
+.intro{color:var(--mute);margin-top:16px;max-width:34em;font-size:18px}
+.helper{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);margin-top:44px;align-items:start}
+.chips{background:#fff;border-radius:26px;padding:10px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 20px 40px -24px rgba(0,0,0,.2)}
+.chips button{width:100%;font:600 17px/1.3 "Plus Jakarta Sans",sans-serif;text-align:left;min-height:66px;padding:12px 16px;border:0;border-radius:18px;background:transparent;color:var(--ink);cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:14px;transition:background .2s}
+.chips button+button{margin-top:2px}
+.chips button small{display:block;font-size:14px;font-weight:500;color:var(--mute);margin-top:1px}
+.chips svg{width:44px;height:44px;padding:10px;border-radius:50%;background:var(--soft);color:var(--ink);transition:background .2s,color .2s}
+.chips .go{opacity:0;transition:opacity .2s,transform .2s}
+.chips button:hover{background:var(--soft)}
+.chips button[aria-pressed=true]{background:var(--ac-soft)}
+.chips button[aria-pressed=true] svg{background:var(--accent);color:var(--on-accent)}
+.chips button[aria-pressed=true] .go{opacity:1;transform:translateX(2px)}
+.panel{background:#fff;border-radius:26px;padding:clamp(26px,3.4vw,44px);box-shadow:0 1px 2px rgba(0,0,0,.04),0 20px 40px -24px rgba(0,0,0,.2)}
+.panel.anim{animation:in .35s ease-out}
+.panel .tag{display:inline-block;font-size:14px;font-weight:700;color:var(--ac-deep);background:var(--ac-soft);padding:6px 14px;border-radius:999px;margin-bottom:16px}
+.panel h3{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.03em;margin-bottom:12px}
+.panel p{color:var(--mute)}
+.panel dl{margin:24px 0 0;display:grid;grid-template-columns:150px minmax(0,1fr);border-top:1px solid var(--line)}
+.panel dt,.panel dd{margin:0;padding:16px 0;border-bottom:1px solid var(--line)}
+.panel dt{font-weight:700;font-size:15px}
+.panel dd.quote{font-weight:600}
+.panel .act{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}.panel .act span{font-size:14px;color:var(--mute)}
+@keyframes in{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:56px;position:relative}
+.steps::before{content:"";position:absolute;left:28px;right:28px;top:28px;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 10px,transparent 10px 18px)}
+.step{position:relative}
+.step b{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:22px;font-weight:800;margin-bottom:22px;box-shadow:0 0 0 8px #fff}
+.step p{color:var(--mute);margin-top:10px;max-width:22em}
+
+.area .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.area p{color:var(--mute);margin-top:18px;max-width:30em}
+.subs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none}
+.subs li{background:#fff;border-radius:999px;padding:10px 16px;font-size:15px;font-weight:600;cursor:default;box-shadow:inset 0 0 0 1px var(--line);transition:background .15s,color .15s}
+.subs li:first-child{background:var(--ink);color:#fff;box-shadow:none}
+.subs li.on{background:var(--accent);color:var(--on-accent);box-shadow:none}
+.map{background:#fff;border-radius:32px;padding:18px;aspect-ratio:1/.83;box-shadow:0 20px 40px -24px rgba(0,0,0,.2)}
+.map svg{width:100%;height:100%;display:block;overflow:visible}
+.map .ring{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:2 8;stroke-linecap:round}
+.map .spoke{stroke:var(--line);stroke-width:1.5}
+.map .dot{fill:#c9c4bc;transition:fill .15s,r .15s}
+.map .base .dot,.map .on .dot{fill:var(--accent)}
+.map .halo{fill:none;stroke:var(--accent);stroke-width:2;opacity:.5}
+.map text{font:600 15px "Plus Jakarta Sans",sans-serif;fill:var(--ink)}
+.map .base text{font-weight:800}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin-top:44px}
+.list{background:#fff;border-radius:26px;padding:clamp(26px,3vw,40px);box-shadow:0 20px 40px -24px rgba(0,0,0,.2)}
+.list ul{list-style:none;margin:18px 0 0;padding:0}
+.list li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line);color:var(--mute)}
+.list li::before{content:"";width:26px;height:26px;border-radius:50%;border:2px solid var(--accent);background:radial-gradient(circle,var(--accent) 0 5px,transparent 6px);margin-top:1px}
+.list li b{color:var(--ink)}
+.rev{border-radius:26px;border:2px dashed var(--line);padding:clamp(26px,3vw,40px);display:flex;flex-direction:column;justify-content:center}
+.stars{color:var(--accent);font-size:28px;letter-spacing:4px;margin:12px 0}
+.rev p{color:var(--mute)}
+
+.cta{background:var(--accent);color:var(--on-accent);border-radius:40px;margin:0 max(2vw,10px) max(2vw,10px);text-align:center}
+.cta h2{max-width:14em;margin:0 auto}
+.cta .num{display:block;font-weight:800;font-size:clamp(56px,10vw,140px);letter-spacing:-.05em;line-height:1;margin:22px 0 30px;text-decoration:none;white-space:nowrap}
+.cta .btn{background:var(--on-accent);color:var(--accent);min-height:60px;font-size:18px;padding:0 32px}
+.cta .sign{margin-top:22px;font-weight:600}
+footer{padding:40px max(5vw,18px) 56px;color:var(--mute);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between}
+footer b{color:var(--ink);font-size:18px}
+footer small{display:block;width:100%;font-size:12px;margin-top:10px}
+.bar{display:none}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}.reveal.seen{opacity:1;transform:none}
+
+@media(max-width:960px){.nav{display:none}.helper,.area .wrap,.two,.hero .wrap{grid-template-columns:1fr}.hero .photo{order:-1;aspect-ratio:4/3.4}}
+@media(max-width:640px){
+ .top .btn{display:none}
+ .hero{padding-top:14px}
+ .hi{display:none}
+ .photo{border-radius:24px}
+ .ctas .btn{width:100%}
+ .steps{grid-template-columns:1fr;gap:28px}.steps::before{left:27px;right:auto;top:28px;bottom:28px;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--line) 0 10px,transparent 10px 18px)}
+ .step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 18px}.step b{margin:0;grid-row:span 2}.step p{margin-top:6px}
+ .panel dl{grid-template-columns:1fr}.panel dt{border-bottom:0;padding-bottom:0}.panel dd{padding-top:4px}
+ .cta{border-radius:28px}
+ body{padding-bottom:86px}
+ .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line)}
+ .bar .btn{width:100%;min-height:56px;font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.panel.anim{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="demo"><b>Private demo</b> prepared by Kingdom Business Australia for Mano Handyman. Not a live website.</div>
+<header class="top"><div class="wrap">
+ <a class="mark" href="#top"><i>M</i><span>Mano Handyman<small>Handyman · Carseldine</small></span></a>
+ <nav class="nav" aria-label="Sections"><a href="#help">Little jobs</a><a href="#how">How I work</a><a href="#area">Where I go</a><a href="#prep">Before you call</a></nav>
+ <a class="btn" href="tel:0408647297">Call 0408 647 297</a>
+</div></header>
+
+<section class="hero" id="top"><div class="wrap">
+ <div>
+  <span class="hi">Handyman in Carseldine and Brisbane’s north</span>
+  <h1>Your local <em>handyman</em> in Carseldine.</h1>
+  <p class="lead">Doors that stick, shelves to hang, fences that lean and the odd jobs that pile up. Mano Handyman turns up when promised, agrees the price before starting and leaves the place tidy.</p>
+  <div class="ctas"><a class="btn" href="tel:0408647297">Call 0408 647 297</a><a class="btn ghost" href="#help">See the jobs I do</a></div>
+  <ul class="facts"><li>You deal with me</li><li>Price before I start</li><li>Northside local</li></ul>
+ </div>
+ <div class="photo"><img src="hero.jpg" alt="A handyman’s tools laid out on a workbench: drill, spanner, pliers and tape measure"><span class="me">Mano Handyman · Carseldine</span><span class="ph">Stock photo: your own photo goes here</span></div>
+</div></section>
+
+<section class="band soft" id="help"><div class="wrap reveal">
+ <h2>What’s on your little jobs list?</h2>
+ <p class="intro">Tap the closest one. I’ll tell you how I usually handle it, what you can do now, and what to say when you ring.</p>
+ <div class="helper"><div class="chips" id="chips" role="group" aria-label="Choose a job"></div><div class="panel" id="panel" aria-live="polite"></div></div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap reveal">
+ <h2>How I work</h2>
+ <div class="steps">
+  <div class="step"><b>1</b><h3>You ring me</h3><p>You talk to me, not a call centre. Send a couple of photos and I’ll know what to bring.</p></div>
+  <div class="step"><b>2</b><h3>Price before I start</h3><p>I’ll have a look, explain the fix and agree the price with you first. No surprises.</p></div>
+  <div class="step"><b>3</b><h3>Done and tidied</h3><p>I do the job properly, sweep up, and check you’re happy before I head off.</p></div>
+ </div>
+</div></section>
+
+<section class="band soft area" id="area"><div class="wrap reveal">
+ <div><h2>Where I go</h2><p>I’m based in Carseldine, so these northside suburbs are a short drive for me. Not on the list? Ring me and ask.</p><ul class="subs" id="subs"></ul></div>
+ <div><div class="map"><svg id="map" role="img" aria-label="Schematic map of suburbs around Carseldine"></svg></div><p class="note">Schematic, not to scale. Demo note: service area to be confirmed with the owner.</p></div>
+</div></section>
+
+<section class="band" id="prep"><div class="wrap reveal">
+ <h2>Before you call me</h2>
+ <div class="two">
+  <div class="list"><h3>A few things that make the job quicker</h3><ul>
+   <li><span><b>Make a list.</b> If there are a few little jobs, I can often knock them over in one visit.</span></li>
+   <li><span><b>Snap a photo or two</b> so I can see what we’re dealing with before I arrive.</span></li>
+   <li><span><b>Got the parts?</b> If you’ve bought the shelf, handle or flat-pack, let me know the brand.</span></li>
+   <li><span><b>Clear a little space</b> around the job so I can get straight into it.</span></li>
+  </ul></div>
+  <div class="rev"><h3>What neighbours say</h3><div class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>My real Google reviews go here once the site is live.</p><p class="note">Demo note: Kingdom Business Australia never writes reviews.</p></div>
+ </div>
+</div></section>
+
+<section class="band cta" id="contact"><div class="wrap">
+ <h2>Got a job that’s been bugging you?</h2>
+ <a class="num" href="tel:0408647297">0408 647 297</a>
+ <a class="btn" href="tel:0408647297">Call me now</a>
+ <p class="sign">You’ll get me on the other end. Talk soon.</p>
+</div></section>
+
+<footer><div class="wrap">
+ <div><b>Mano Handyman</b><br>Carseldine, Brisbane QLD · 0408 647 297</div>
+ <div>QBCC licence: to be added<br>ABN: to be added</div>
+ <div>Website by Kingdom Business Australia</div>
+ <small>Photo: Bermix Studio / Unsplash. Stock photo for this demo, to be swapped for the business’s own photos.</small>
+</div></footer>
+<div class="bar"><a class="btn" href="tel:0408647297">Call 0408 647 297</a></div>
+<script>
+window.SITE={tel:"0408647297",accent:"#0f8a6a",
+ suburbs:["Carseldine","Aspley","Bridgeman Downs","Fitzgibbon","Bald Hills","Zillmere","Taigum","Bracken Ridge","Chermside","McDowall","Geebung"],
+ labels:{now:"You can do now",say:"When you ring me"},
+ problems:[
+  {k:"door",t:"Sticking door",tag:"Usually one visit",h:"A door that sticks or won’t latch",d:"Usually it’s loose hinges, a dropped door or a strike plate that’s moved. Most are an easy adjustment rather than a new door.",n:"Check whether the hinge screws are loose. Don’t plane it yourself until we know why it’s sticking.",s:"“I’ve got a door that sticks at the top.”"},
+  {k:"tool",t:"Shelves, TVs and hanging",tag:"Quick and tidy",h:"Things that need to go up on the wall",d:"Shelves, mirrors, curtain rails and TV brackets. I’ll find the studs and use the right fixings so it stays put.",n:"Pick the spot and measure the height you want. Keep the fixings that came in the box.",s:"“I need a TV bracket and two shelves put up.”"},
+  {k:"home",t:"Fence or gate repairs",tag:"Outdoor jobs",h:"A gate that drags or a fence that leans",d:"Often it’s a sagging hinge, a rotted rail or a post that’s moved. Fixing it early saves replacing the whole run.",n:"Prop the gate so it isn’t hanging on the hinges. Take a photo of the post at ground level.",s:"“My side gate drags and a couple of palings are loose.”"},
+  {k:"brush",t:"Holes and patching",tag:"Before you paint",h:"Holes, dents and cracks in the walls",d:"From picture hooks to door handles through the plaster, I’ll patch it, sand it and leave it ready for paint.",n:"Note roughly how big the hole is and whether there’s a crack running from it.",s:"“I’ve got a few holes to patch before I paint.”"},
+  {k:"ruler",t:"Flat-pack and small builds",tag:"Saves your weekend",h:"Flat-pack, shelving and odd jobs",d:"Wardrobes, desks, outdoor storage and small timber jobs. Built square and fixed to the wall where it should be.",n:"Leave the boxes unopened if you can, so nothing goes missing.",s:"“I’ve got two flat-pack wardrobes to build.”"}
+ ]};
+</script>
+<script>
+/* KBA tradie template kit: shared behaviour for every T-series design.
+   Reads window.SITE and fills #tick, #chips/#panel, #map/#subs, .reveal, and handles the colourway.
+   Colourway: ?accent=yellow|orange|red|<hex without #>, or a postMessage {kbaAccent:'#hex'} from the review page. */
+{
+const PRESET={yellow:'#ffd200',orange:'#ff6a13',red:'#e0241b'};
+const root=document.documentElement;
+const setAccent=v=>{
+  if(!v)return;v=String(v).trim().toLowerCase();
+  let hex=PRESET[v]||(/^#?[0-9a-f]{6}$/.test(v)?(v[0]==='#'?v:'#'+v):null);
+  if(!hex)return;
+  const n=parseInt(hex.slice(1),16),c=[n>>16,(n>>8)&255,n&255].map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});
+  const L=.2126*c[0]+.7152*c[1]+.0722*c[2];
+  root.style.setProperty('--accent',hex);
+  root.style.setProperty('--on-accent',L>.4?'#111418':'#ffffff');
+  root.dataset.accentTone=L>.4?'light':'dark';
+};
+const q=new URLSearchParams(location.search).get('accent');
+setAccent(q||(window.SITE&&SITE.accent));
+addEventListener('message',e=>{if(e.data&&e.data.kbaAccent)setAccent(e.data.kbaAccent)});
+window.kbaSetAccent=setAccent;
+
+const S=window.SITE||{};
+const esc=s=>String(s).replace(/'/g,'’').replace(/^"(.*)"$/,'“$1”').replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=id=>document.getElementById(id);
+
+const IC={
+ drop:'<path d="M14 3s-7 8-7 13a7 7 0 0014 0c0-5-7-13-7-13z" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+ bolt:'<path d="M15 2L6 16h7l-2 10 9-14h-7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>',
+ key:'<circle cx="9" cy="14" r="5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h11M21 14v4M25 14v3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+ home:'<path d="M4 24V12l10-8 10 8v12z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 24v-7h6v7" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+ bug:'<ellipse cx="14" cy="16" rx="6" ry="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 8v16M8 13H3M8 19H3M20 13h5M20 19h5M11 7L8 3M17 7l3-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ roof:'<path d="M2 15L14 5l12 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 13v11h16V13" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+ fan:'<circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 14c0-5 3-7 5-6s0 5-5 6zm0 0c-5 0-7-3-6-5s5 0 6 5zm0 0c0 5-3 7-5 6s0-5 5-6zm0 0c5 0 7 3 6 5s-5 0-6-5z" fill="currentColor"/>',
+ snow:'<path d="M14 3v22M4.5 8.5l19 11M4.5 19.5l19-11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+ car:'<path d="M4 19v-5l3-6h14l3 6v5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="9" cy="20" r="2.5" fill="currentColor"/><circle cx="19" cy="20" r="2.5" fill="currentColor"/>',
+ brush:'<path d="M6 4h16v8H6z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 12v4M12 16h4v8h-4z" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+ ruler:'<path d="M3 19L19 3l6 6L9 25z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 14l2 2M11 11l3 3M14 8l2 2M17 5l3 3" stroke="currentColor" stroke-width="2"/>',
+ tool:'<path d="M18 3a6 6 0 00-5 8L4 20l4 4 9-9a6 6 0 008-5l-4 1-3-3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>',
+ alert:'<path d="M14 3L2 24h24z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 11v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="14" cy="20.5" r="1.4" fill="currentColor"/>',
+ clock:'<circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 8v6l4 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+ door:'<path d="M7 25V3h14v22M4 25h20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="17" cy="14" r="1.6" fill="currentColor"/>',
+ battery:'<rect x="3" y="8" width="20" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M25 12v4M8 14h4M10 12v4M16 14h3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'
+};
+window.kbaIcon=k=>`<svg viewBox="0 0 28 28" aria-hidden="true">${IC[k]||IC.tool}</svg>`;
+
+/* ticker */
+if($('tick')&&S.services){const t=S.services;$('tick').innerHTML=[...t,...t].map(x=>`<span>${esc(x)}</span>`).join('')}
+
+/* problem helper */
+const chips=$('chips'),panel=$('panel'),P=S.problems||[],L=Object.assign({now:'Right now',say:'When you ring me',btn:'Call me about this',aside:'You’ll get me on the phone, not a call centre.'},S.labels||{});
+if(chips&&panel&&P.length){
+ chips.innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${kbaIcon(p.k)}<span>${esc(p.t)}<small>${esc(p.tag)}</small></span><span class="go" aria-hidden="true">&rarr;</span></button>`).join('');
+ const show=i=>{const p=P[i];
+  panel.classList.remove('anim');void panel.offsetWidth;panel.classList.add('anim');
+  panel.innerHTML=`<div class="bd"><div class="tag">${esc(p.tag)}</div><h3>${esc(p.h)}</h3><p>${esc(p.d)}</p><dl><dt>${esc(L.now)}</dt><dd>${esc(p.n)}</dd><dt>${esc(L.say)}</dt><dd class="quote">${esc(p.s)}</dd></dl><div class="act"><a class="btn" href="tel:${S.tel}">${esc(L.btn)}</a><span>${esc(L.aside)}</span></div></div>`;
+  chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));};
+ chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+ show(0);
+}
+
+/* schematic service-area map: base in the centre, other suburbs on two rings */
+const map=$('map'),ul=$('subs'),SB=S.suburbs||[];
+if(map&&SB.length){
+ const W=600,H=440,cx=300,cy=220,o=SB.slice(1),pos=[[cx,cy]];
+ const nIn=Math.min(4,Math.ceil(o.length*.4)),nOut=o.length-nIn;
+ o.forEach((s,i)=>{const inner=i<nIn,k=inner?i:i-nIn,n=inner?nIn:nOut,a=-Math.PI/2+(k+(inner?.5:0))*2*Math.PI/n+(inner?0:.12),r=inner?92:172;pos.push([cx+Math.cos(a)*r*.98,cy+Math.sin(a)*r*1.02])});
+ let h=`<circle class="ring" cx="${cx}" cy="${cy}" r="205"/><circle class="ring" cx="${cx}" cy="${cy}" r="128"/>`;
+ h+=pos.slice(1).map(p=>`<line class="spoke" x1="${cx}" y1="${cy}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}"/>`).join('');
+ h+=SB.map((s,i)=>{const [x,y]=pos[i];const base=i===0;const dx=x-cx;const inner=i>0&&i<=nIn;const anc=(base||inner)?'middle':(Math.abs(dx)<30?'middle':dx>0?'start':'end');
+  const tx=base?x:(anc==='middle'?x:x+(dx>0?14:-14));const ty=base?y+44:(anc==='middle'?(y<cy?y-14:y+26):y+5);
+  return `<g class="pin${base?' base':''}" data-i="${i}"><circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${base?12:7}"/>${base?`<circle class="halo" cx="${x}" cy="${y}" r="22"/>`:''}<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anc}">${esc(s)}${base?' (base)':''}</text></g>`}).join('');
+ map.setAttribute('viewBox',`0 0 ${W} ${H}`);map.innerHTML=h;
+ if(ul){ul.innerHTML=SB.map((s,i)=>`<li data-i="${i}" tabindex="0">${esc(s)}</li>`).join('');
+  const pins=[...map.querySelectorAll('.pin')];
+  const hi=i=>{pins.forEach((p,j)=>p.classList.toggle('on',j===i&&i>0));ul.querySelectorAll('li').forEach((l,j)=>l.classList.toggle('on',j===i&&i>0))};
+  ['mouseover','focusin'].forEach(ev=>ul.addEventListener(ev,e=>{const l=e.target.closest('li');if(l)hi(+l.dataset.i)}));
+  ['mouseleave','focusout'].forEach(ev=>ul.addEventListener(ev,()=>hi(-1)));}
+}
+
+/* reveal on scroll */
+const rv=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.06});rv.forEach(el=>io.observe(el))}else rv.forEach(el=>el.classList.add('seen'));
+}
+</script>
+</body>
+</html>
