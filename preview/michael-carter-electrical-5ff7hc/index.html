@@ -4,270 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Michael Carter Electrical · Electrician in Everton Park (private demo)</title>
-<meta name="claude:search" content="Private demo website for Michael Carter Electrical, electrician in Everton Park, prepared by Kingdom Business Australia.">
+<title>Electrician in Everton Park · Michael Carter Electrical, Everton Park (private demo)</title>
+<meta name="claude:search" content="Private demo home page for an Everton Park electrician: a full-screen orange hero with the photo set in a light-switch faceplate, a row of breakers that switch on, a scrolling strip of job photos, service photo cards, a photo band with the three steps, reasons, suburbs and a dark FAQ band.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* T12 SPLIT PANEL. Trade track. Sofia Sans Condensed ExtraBold (headlines, card titles, big numbers) + Figtree (everything else).
-   Look: warm off-white page, a full-screen colour hero (headline beside a real photo set in a light-switch faceplate, breaker rail along the bottom), soft rounded cards everywhere,
-   photo service cards with a button each, icon-tile reasons grid, a dark "before you call" band with a white inset card.
-   Custom detail: circuit-trace lines on the dark band and a "tested" tick tag, from the sparky's world (swap the trace motif per trade:
-   pipe runs for plumbers, contour lines for landscapers).
-   Accent = --accent (panel, cards, icon tiles). Text on the panel is always --ink, so pick mid-light accents (L > .4):
-   ORG-light #FF9A3C (default), YEL #FFD200, sky #7CC4FF, mint #6EDCB0. Dark accents switch panel text to white automatically. */
-:root{--accent:#ff9a3c;--on-accent:#0f1e33;--ink:#0f1e33;--ink2:#22324a;--mute:#56606e;--bg:#fbf7f1;--card:#fff;--line:#e7e0d5;--soft:#f3ece1;
- --tint:color-mix(in srgb,var(--accent) 16%,#fff);--fd:'Sofia Sans Condensed','Arial Narrow',sans-serif;--fb:Figtree,system-ui,sans-serif;--r:26px}
-[data-accent-tone=dark]{--on-accent:#fff}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--fb)}
-img{display:block;max-width:100%}
-a{color:inherit}
-h1,h2,h3{font-family:var(--fd);font-weight:800;letter-spacing:-.01em;margin:0}
-p{margin:0 0 12px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3.4vw,40px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;font:600 17px/1 var(--fb);text-decoration:none;white-space:nowrap;border:0;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn.ink{background:var(--ink);color:#fff}
-.btn.ink:hover{background:var(--ink2)}
-.btn.acc{background:var(--accent);color:var(--on-accent)}
-.btn.line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
-.btn svg{width:20px;height:20px;flex:none}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.demo{background:var(--ink);color:#d9dee6;font-size:13px;text-align:center;padding:8px 14px}
-.demo b{color:#fff}
-
-/* header */
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px)}
-.top .wrap{display:flex;align-items:center;gap:28px;min-height:84px}
-.mark{text-decoration:none;display:flex;flex-direction:column;line-height:1}
-.mark b{font:800 30px/0.95 var(--fd);letter-spacing:-.01em}
-.mark span{font-size:13px;color:var(--mute);margin-top:4px;letter-spacing:.01em}
-.nav{display:flex;gap:26px;margin-left:auto}
-.nav a{text-decoration:none;font-weight:500;font-size:16px}
-.nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--accent)}
-.top .acts{display:flex;gap:10px}
-.top .btn{min-height:48px;padding:0 22px;font-size:16px}
-
-/* hero: full-screen colour field, photo set in a switch faceplate, breaker rail along the bottom */
-.hero{position:relative;background:var(--accent);color:var(--on-accent);min-height:calc(100svh - var(--top,120px));display:flex;flex-direction:column;overflow:hidden}
-.hero::before{content:"";position:absolute;right:-6vw;top:-10vh;width:58vw;height:58vw;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--on-accent) 18%,transparent);pointer-events:none}
-.hero .grid{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,72px);align-items:center;padding-top:clamp(28px,5vh,64px);padding-bottom:clamp(28px,5vh,56px)}
-.hero .eyebrow{font-weight:600;font-size:15px;margin-bottom:16px;display:flex;align-items:center;gap:8px}
-.hero .eyebrow i{width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 18%,transparent)}
-.hero h1{font-size:clamp(52px,6.3vw,104px);line-height:.9;letter-spacing:-.018em;margin-bottom:24px;text-wrap:balance}
-.hero .lead{font-size:clamp(17px,1.4vw,20px);max-width:32em;margin-bottom:28px}
-.hero .ctas{display:flex;flex-wrap:wrap;gap:12px}
-[data-accent-tone=dark] .hero .btn.ink{background:#fff;color:var(--ink)}
-.plate{position:relative;margin:0;justify-self:end;width:100%;max-width:540px;background:#fff;border-radius:38px;padding:34px 18px 20px;box-shadow:0 2px 0 rgba(15,30,51,.08),0 30px 60px -20px rgba(15,30,51,.35);transform:rotate(1.2deg)}
-.plate::before{content:"";position:absolute;left:50%;top:11px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:linear-gradient(45deg,transparent 44%,#9aa3af 44% 56%,transparent 56%),#e4e7eb;box-shadow:inset 0 0 0 1px #c7ccd3}
-.plate .ph{position:relative;border-radius:24px;overflow:hidden;background:var(--ink)}
-.plate img{width:100%;height:clamp(300px,calc(100svh - var(--top,120px) - 300px),600px);object-fit:cover;object-position:var(--hero-pos,50% 50%)}
-.plate .cap{margin:14px 6px 0;color:var(--ink);font-size:15.5px;line-height:1.4}
-.plate .cap b{font-weight:700}
-.tag{position:absolute;left:14px;top:14px;background:rgba(15,30,51,.78);color:#fff;font-size:12px;padding:6px 12px;border-radius:999px;backdrop-filter:blur(4px)}
-.tested{position:absolute;left:-46px;bottom:96px;width:120px;height:120px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-content:center;text-align:center;font:800 24px/.95 var(--fd);box-shadow:0 12px 30px rgba(15,30,51,.3);transform:rotate(-10deg);outline:3px dashed color-mix(in srgb,var(--accent) 85%,#fff);outline-offset:-9px}
-.tested small{display:block;font:600 12px/1.2 var(--fb);margin-top:6px;color:#c7cdd6}
-.tested svg{width:28px;height:28px;margin:0 auto 4px;color:var(--accent)}
-.rail{position:relative;background:var(--ink);color:#fff}
-.rail ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-.rail li{display:flex;align-items:center;gap:14px;padding:16px clamp(12px,1.6vw,22px);border-left:1px solid #26354d}
-.rail li:last-child{border-right:1px solid #26354d}
-.brk{flex:none;width:30px;height:46px;border-radius:6px;background:#26354d;position:relative;box-shadow:inset 0 0 0 1px #33455f}
-.brk::after{content:"ON";position:absolute;left:5px;right:5px;top:5px;height:19px;border-radius:3px;background:var(--accent);color:var(--on-accent);font:800 9px/19px var(--fb);text-align:center;letter-spacing:.02em}
-.rail b{display:block;font:800 22px/1 var(--fd)}
-.rail small{display:block;font-size:13px;color:#aeb7c4;margin-top:3px}
-
-/* trust strip */
-.trust{padding:22px 0 0}
-.trust ul{list-style:none;margin:0;padding:22px 26px;background:var(--tint);border-radius:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px 26px}
-.trust li{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;font-size:15px;line-height:1.4}
-.trust svg{width:38px;height:38px;color:var(--ink)}
-.trust b{display:block;font-size:16px}
-.trust span{color:var(--ink2)}
-
-/* section shells */
-.sec{padding:clamp(64px,8vw,110px) 0}
-.sec-h{text-align:center;max-width:820px;margin:0 auto 38px}
-.sec-h h2,.h2{font-size:clamp(40px,5vw,68px);line-height:.95;text-wrap:balance}
-.sec-h p{font-size:19px;color:var(--ink2);margin:16px auto 0;max-width:40em}
-
-/* services: rounded photo cards with a button each */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.card{background:var(--accent);color:var(--on-accent);border-radius:var(--r);padding:20px 20px 28px;display:flex;flex-direction:column;align-items:center;text-align:center}
-.card .ph{aspect-ratio:16/11;width:100%;border-radius:18px;overflow:hidden;margin-bottom:22px;background:var(--ink)}
-.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.card:hover .ph img{transform:scale(1.04)}
-.card h3{font-size:clamp(30px,2.6vw,38px);line-height:.98;margin-bottom:10px}
-.card p{font-size:16.5px;max-width:24em;margin-bottom:22px}
-.card .btn{margin-top:auto}
-[data-accent-tone=dark] .card .btn.ink{background:#fff;color:var(--ink)}
-.also{text-align:center;margin:26px 0 0;color:var(--ink2)}
-.also a{font-weight:600}
-
-/* how it works: accent band, three white cards with big line drawings */
-.how{background:var(--accent);color:var(--on-accent)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.step{background:var(--card);color:var(--ink);border-radius:var(--r);padding:36px 30px 34px;text-align:center}
-.step .art{height:150px;display:grid;place-items:center;margin-bottom:18px}
-.step .art svg{height:140px;width:auto;color:var(--ink)}
-.step .n{display:inline-block;font:800 15px var(--fb);letter-spacing:.04em;color:var(--mute);margin-bottom:6px}
-.step h3{font-size:clamp(30px,2.6vw,38px);line-height:1;margin-bottom:10px}
-.step p{color:var(--ink2);margin:0}
-
-/* reasons: heading left, icon-tile grid right */
-.why .grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(30px,5vw,70px);align-items:start}
-.why .side p{font-size:19px;color:var(--ink2);margin:18px 0 26px}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:34px 34px}
-.tile{display:grid;grid-template-columns:96px 1fr;gap:20px;align-items:start}
-.tile .ic{width:96px;height:96px;border-radius:20px;background:var(--accent);display:grid;place-items:center}
-.tile .ic svg{width:52px;height:52px;color:var(--ink)}
-[data-accent-tone=dark] .tile .ic svg{color:#fff}
-.tile h3{font-size:28px;line-height:1;margin:4px 0 8px}
-.tile p{font-size:16px;color:var(--ink2);margin:0}
-
-/* area: AREA-02 suburb typography inside a soft card */
-.area .box{background:var(--card);border-radius:var(--r);padding:clamp(30px,5vw,64px)}
-.area .kick{font-weight:600;margin-bottom:6px}
-.area .big{font:800 clamp(34px,5.6vw,76px)/1.02 var(--fd);letter-spacing:-.015em;color:#c9c0b2;margin:6px 0 0}
-.area .big b{color:var(--ink);font-weight:inherit}
-.area .big .home{color:var(--ink);background:linear-gradient(transparent 62%,var(--accent) 62%,var(--accent) 92%,transparent 92%)}
-.area .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:center;margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
-.area .row p{margin:0;color:var(--ink2);max-width:36em}
-.note{font-size:13px;color:var(--mute)}
-
-/* faq: dark band with circuit traces and a white inset card (PREP-01 accordion) */
-.faq{background:var(--ink);position:relative;overflow:hidden;padding:clamp(56px,7vw,96px) 0}
-.faq .traces{position:absolute;inset:0;width:100%;height:100%;color:var(--accent);opacity:.55;pointer-events:none}
-.faq .inset{position:relative;background:var(--card);border-radius:var(--r);padding:clamp(30px,5vw,72px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(26px,5vw,64px)}
-.faq .inset .side p{font-size:18px;color:var(--ink2);margin:18px 0 24px}
-.faq details{border-top:1px solid var(--line)}
-.faq details:last-child{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto 22px;gap:14px;align-items:center;padding:20px 0;font:700 19px/1.3 var(--fb)}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary span{font:800 20px var(--fd);background:var(--tint);padding:4px 12px;border-radius:999px;white-space:nowrap}
-.faq summary::after{content:"";width:12px;height:12px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s;justify-self:center}
-.faq details[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
-.faq details p{color:var(--ink2);margin:-4px 0 20px;max-width:40em}
-.faq details.urgent summary span{background:var(--ink);color:#fff}
-
-/* closing call */
-.close{padding:clamp(56px,7vw,96px) 0}
-.close .box{background:var(--accent);color:var(--on-accent);border-radius:var(--r);padding:clamp(34px,5vw,64px);display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
-.close h2{font-size:clamp(40px,5vw,68px);line-height:.95}
-.close .num{display:block;font:800 clamp(46px,6vw,84px)/1 var(--fd);text-decoration:none;letter-spacing:-.01em;margin:0 0 14px}
-.close .sign{margin:16px 0 0;font-size:17px}
-.close .right{justify-self:end;text-align:right}
-[data-accent-tone=dark] .close .btn.ink{background:#fff;color:var(--ink)}
-
-footer{background:var(--ink);color:#c7cdd6;font-size:14.5px;padding:44px 0 48px}
-footer .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-footer b{color:#fff;font:800 24px var(--fd)}
-footer small{grid-column:1/-1;color:#8f98a6;font-size:12.5px;border-top:1px solid #26354d;padding-top:16px}
-
-.bar{display:none}
-
-/* motion */
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
-.reveal.seen{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
-
-/* tablet */
-@media(max-width:1080px){
- .nav{display:none}
- .top .acts{margin-left:auto}
- .trust ul{grid-template-columns:1fr 1fr}
- .tiles{grid-template-columns:1fr}
- .why .grid{grid-template-columns:1fr}
-}
-@media(max-width:860px){
- .hero .grid{grid-template-columns:minmax(0,1fr);gap:26px}
- .plate{order:-1;justify-self:stretch;max-width:none;transform:none;padding:26px 12px 12px;border-radius:28px}
- .plate img{height:min(23svh,230px)}
- .plate .cap{display:none}
- .tested{width:80px;height:80px;font-size:16px;left:auto;right:14px;bottom:-18px;outline-offset:-6px}
- .tested svg{width:20px;height:20px}
- .tested small{display:none}
- .rail ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
- .rail li{flex:none;scroll-snap-align:start}
- .cards,.steps{grid-template-columns:1fr}
- .faq .inset{grid-template-columns:1fr}
- .close .box{grid-template-columns:1fr}
- .close .right{justify-self:start;text-align:left}
- footer .wrap{grid-template-columns:1fr}
-}
-/* phone */
-@media(max-width:600px){
- body{font-size:16px}
- .top .wrap{min-height:66px;gap:12px}
- .mark b{font-size:24px}
- .mark span{font-size:12px}
- .top .acts .line{display:none}
- .top .btn{min-height:42px;padding:0 16px;font-size:15px}
- .top .btn .long{display:none}
- .hero{min-height:calc(100svh - var(--top,120px) - 74px)}
- .hero .grid{padding-top:12px;padding-bottom:22px;gap:24px}
- .plate{padding:22px 10px 10px;border-radius:24px}
- .plate::before{top:6px}
- .plate .ph{border-radius:16px}
- .hero h1{font-size:44px;margin-bottom:12px}
- .hero .lead{font-size:17px;margin-bottom:20px}
- .hero .ctas .btn{width:100%}
- .rail li{padding:12px 14px;gap:10px}
- .brk{width:24px;height:38px}
- .brk::after{height:15px;line-height:15px;font-size:8px}
- .rail b{font-size:19px}
- .trust ul{grid-template-columns:1fr;padding:18px}
- .tile{grid-template-columns:72px 1fr;gap:16px}
- .tile .ic{width:72px;height:72px;border-radius:16px}
- .tile .ic svg{width:40px;height:40px}
- .faq summary{font-size:17px;grid-template-columns:1fr 18px;gap:8px 10px}
- .faq summary span{font-size:16px;padding:3px 10px;grid-column:1;grid-row:2;justify-self:start}
- .faq summary::after{grid-column:2;grid-row:1}
- footer{padding-bottom:110px}
- .step .art{height:120px}
- .step .art svg{height:112px}
- .bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--ink)}
- .bar .btn{width:100%;background:var(--accent);color:var(--on-accent)}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@800;900&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=3">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A17 17 0 013 5a2 2 0 012-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
- <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c1-4.5 4.3-6.5 8-6.5s7 2 8 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
- <symbol id="i-price" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8h6M9 12h6M9 16h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
- <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
- <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
- <symbol id="t-find" viewBox="0 0 48 48"><path d="M10 6h20v36H10z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M15 12h4v6h-4zM21 12h4v6h-4zM15 22h4v6h-4z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="33" cy="30" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M38 35l6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
- <symbol id="t-talk" viewBox="0 0 48 48"><path d="M6 9h26v17H17l-8 7v-7H6z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M36 17h6v16h-3v6l-7-6H22v-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 15h14M12 20h9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
- <symbol id="t-label" viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 15h5v9h-5zM21.5 15h5v9h-5zM31 15h5v9h-5z" fill="none" stroke="currentColor" stroke-width="2"/><rect x="11" y="29" width="26" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 32h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
- <symbol id="t-clean" viewBox="0 0 48 48"><path d="M30 5l-6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M16 24h16l4 18H12z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M18 34l-1 8M24 34v8M30 34l1 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M40 8l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5z" fill="currentColor"/></symbol>
- <symbol id="t-clock" viewBox="0 0 48 48"><circle cx="24" cy="26" r="16" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M24 17v9l6 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M19 5h10M24 5v5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
- <symbol id="t-photo" viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M13 10h22M13 36h22" stroke="currentColor" stroke-width="2"/><path d="M18 29l4-5 3 3 2-2 4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="21" cy="17" r="2" fill="currentColor"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A17 17 0 013 5a2 2 0 012-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="i-msg" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-find" viewBox="0 0 48 48"><path d="M10 6h20v36H10z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M15 12h4v6h-4zM21 12h4v6h-4zM15 22h4v6h-4z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="33" cy="30" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M38 35l6 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="t-talk" viewBox="0 0 48 48"><path d="M6 9h26v17H17l-8 7v-7H6z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M36 17h6v16h-3v6l-7-6H22v-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 15h14M12 20h9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="t-label" viewBox="0 0 48 48"><rect x="6" y="8" width="36" height="32" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 15h5v9h-5zM21.5 15h5v9h-5zM31 15h5v9h-5z" fill="none" stroke="currentColor" stroke-width="2"/><rect x="11" y="29" width="26" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="t-clean" viewBox="0 0 48 48"><path d="M30 5l-6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M16 24h16l4 18H12z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M18 34l-1 8M24 34v8M30 34l1 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M40 8l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5z" fill="currentColor"/></symbol>
+<symbol id="t-clock" viewBox="0 0 48 48"><circle cx="24" cy="26" r="16" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M24 17v9l6 4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M19 5h10M24 5v5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="t-photo" viewBox="0 0 48 48"><rect x="13" y="4" width="22" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M13 10h22M13 36h22" stroke="currentColor" stroke-width="2"/><path d="M18 29l4-5 3 3 2-2 4 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="21" cy="17" r="2" fill="currentColor"/></symbol>
+<symbol id="t-shield" viewBox="0 0 48 48"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M17 24l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="t-home" viewBox="0 0 48 48"><path d="M6 22L24 7l18 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 19v22h26V19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M25 22l-5 8h6l-3 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></symbol>
 </svg>
-
 <div class="demo"><b>Private demo</b> prepared by Kingdom Business Australia for Michael Carter Electrical. Not a live website.</div>
-
 <header class="top"><div class="wrap">
- <a class="mark" href="#top"><b>Michael Carter</b><span>Electrical · Everton Park</span></a>
- <nav class="nav" aria-label="Sections"><a href="#services">Services</a><a href="#how">How it works</a><a href="#area">Area</a><a href="#faq">Before you call</a></nav>
- <div class="acts"><a class="btn line" href="sms:0417763320">Text a photo</a><a class="btn acc" href="tel:0417763320"><svg><use href="#i-phone"/></svg><span>Call<span class="long"> Michael</span></span></a></div>
+ <a class="mark" href="index.html"><span class="bolt"><svg><use href="#i-bolt"/></svg></span><span><b>Michael Carter</b><span>Electrical · Everton Park</span></span></a>
+ <nav class="nav" aria-label="Pages"><a href="index.html" aria-current="page">Home</a><a href="services/index.html">Services</a><a href="our-process/index.html">Our Process</a><a href="about/index.html">About</a><a href="contact/index.html">Contact</a></nav>
+ <div class="acts"><a class="btn line" href="sms:0417763320">Text a photo</a><a class="btn acc" href="tel:0417763320"><svg><use href="#i-phone"/></svg><span>Call<span class="long"> Michael</span></span></a><button class="menu" type="button" aria-label="Menu" aria-expanded="false"><i></i></button></div>
 </div></header>
-
-<main id="top">
+<main>
 <section class="hero">
  <div class="wrap grid">
   <div class="copy">
    <span class="eyebrow"><i></i>Electrician · Everton Park, Brisbane</span>
-   <h1>Everton Park electrician. Tested, labelled and tidy.</h1>
+   <h1><span class="ln"><span>Everton Park</span></span><span class="ln"><span>electrician.</span></span><span class="ln"><span>Tested &amp; tidy.</span></span></h1>
    <p class="lead">Power points, lights, switchboards and fault-finding across Brisbane’s north-west. Michael finds the real fault, tells you what it is and agrees the price before he starts.</p>
-   <div class="ctas"><a class="btn ink" href="tel:0417763320"><svg><use href="#i-phone"/></svg>Call Michael 0417 763 320</a><a class="btn line" href="#services">What I can fix</a></div>
+   <div class="ctas"><a class="btn ink" href="tel:0417763320"><svg><use href="#i-phone"/></svg>Call Michael 0417 763 320</a><a class="btn line" href="services/index.html">What I can fix</a></div>
   </div>
   <figure class="plate">
-   <div class="ph"><img src="hero.jpg" alt="Electrician in a hi-vis vest holding stripped cable in work gloves" fetchpriority="high"><span class="tag">Stock photo. Michael’s own photo goes here.</span></div>
+   <div class="ph"><img src="img/hero.jpg" alt="Electrician in a hi-vis vest holding stripped cable in work gloves" fetchpriority="high"><span class="tag">Stock photo. Michael’s own photo goes here.</span></div>
    <div class="tested" aria-hidden="true"><svg><use href="#i-check"/></svg>Tested<br>&amp; labelled<small>every job</small></div>
    <figcaption class="cap">You ring Michael, Michael turns up, Michael fixes it. <b>No call centre, no surprises on the bill.</b></figcaption>
   </figure>
@@ -280,30 +56,45 @@ footer small{grid-column:1/-1;color:#8f98a6;font-size:12.5px;border-top:1px soli
   <li><span class="brk" aria-hidden="true"></span><div><b>Local</b><small>Everton Park based</small></div></li>
  </ul></div>
 </section>
-<script>{const h=document.querySelector('.hero'),f=()=>document.documentElement.style.setProperty('--top',Math.round(h.getBoundingClientRect().top+scrollY)+'px');f();addEventListener('resize',f)}</script>
 
-<section class="sec" id="services"><div class="wrap reveal">
- <div class="sec-h"><h2>What I can sort out for you</h2><p>From one dead power point to a full switchboard upgrade. Pick the closest match and give me a call.</p></div>
- <div class="cards">
-  <article class="card"><div class="ph"><img src="fault.jpg" alt="Electrician testing a switchboard with a multimeter" loading="lazy"></div><h3>Faults and tripping power</h3><p>Safety switch keeps tripping, half the house is dead, or a power point’s gone hot. I find the cause, not just reset it.</p><a class="btn ink" href="tel:0417763320">Call about a fault</a></article>
-  <article class="card"><div class="ph"><img src="lights.jpg" alt="Electrician on a ladder fitting lights in a ceiling" loading="lazy"></div><h3>Lights, fans and power points</h3><p>New power points, downlights, ceiling fans and outdoor lighting, installed where you want them and tested properly.</p><a class="btn ink" href="tel:0417763320">Plan a new job</a></article>
-  <article class="card"><div class="ph"><img src="board.jpg" alt="Rows of circuit breakers and neat wiring in a switchboard" loading="lazy"></div><h3>Switchboard upgrades</h3><p>Old boards with ceramic fuses and no safety switches. An upgrade protects your family and copes with modern appliances.</p><a class="btn ink" href="tel:0417763320">Ask about my board</a></article>
+<div class="marquee" aria-label="Recent kinds of jobs"><div class="track">
+ <figure><img src="img/kitchen.jpg" alt="Kitchen with pendant lights over the island" loading="lazy"><figcaption>Pendant lights</figcaption></figure>
+ <figure><img src="img/fault.jpg" alt="Testing a switchboard with a meter" loading="lazy"><figcaption>Fault-finding</figcaption></figure>
+ <figure><img src="img/fan.jpg" alt="Timber ceiling fan" loading="lazy"><figcaption>Ceiling fans</figcaption></figure>
+ <figure><img src="img/breakers.jpg" alt="Row of circuit breakers" loading="lazy"><figcaption>Switchboards</figcaption></figure>
+ <figure><img src="img/downlights.jpg" alt="LED downlights in a dark ceiling" loading="lazy"><figcaption>Downlights</figcaption></figure>
+ <figure><img src="img/bedroom.jpg" alt="Bedroom with a ceiling fan and light" loading="lazy"><figcaption>Bedroom fans</figcaption></figure>
+ <figure><img src="img/meter.jpg" alt="Electrician working on an outdoor meter box" loading="lazy"><figcaption>Meter boxes</figcaption></figure>
+ <figure><img src="img/pendants.jpg" alt="Pendant lamp over a bench" loading="lazy"><figcaption>Feature lights</figcaption></figure>
+</div></div>
+
+<section class="sec" id="services"><div class="wrap">
+ <div class="sec-h rv"><span class="kicker">Services</span><h2>What I can <em>sort out</em> for you</h2><p>From one dead power point to a full switchboard upgrade. Pick the closest match and give me a call.</p></div>
+ <div class="cards" data-stagger>
+  <article class="card"><div class="ph"><img src="img/fault.jpg" alt="Electrician testing a switchboard with a multimeter" loading="lazy"></div><h3>Faults and tripping</h3><p>Safety switch keeps tripping, half the house is dead, or a power point’s gone hot. I find the cause, not just reset it.</p><a class="btn ink" href="tel:0417763320">Call about a fault</a></article>
+  <article class="card"><div class="ph"><img src="img/kitchen.jpg" alt="Kitchen lit by pendant lights and downlights" loading="lazy"></div><h3>Lights and fans</h3><p>Downlights, pendants, ceiling fans and outdoor lighting, installed where you want them and tested properly.</p><a class="btn ink" href="tel:0417763320">Plan a new job</a></article>
+  <article class="card"><div class="ph"><img src="img/board.jpg" alt="Rows of circuit breakers and neat wiring in a switchboard" loading="lazy"></div><h3>Switchboards</h3><p>Old boards with ceramic fuses and no safety switches. An upgrade protects your family and copes with modern appliances.</p><a class="btn ink" href="tel:0417763320">Ask about my board</a></article>
  </div>
- <p class="also">Not sure which one it is? <a href="tel:0417763320">Ring me</a> or <a href="sms:0417763320">text me a photo</a> and I’ll tell you.</p>
+ <p class="more rv"><a class="btn line" href="services/index.html">See all services <svg><use href="#i-arrow"/></svg></a></p>
 </div></section>
 
-<section class="sec how" id="how"><div class="wrap reveal">
- <div class="sec-h"><h2>How a job works with me</h2><p>No runaround. Three steps, and you know where you stand at each one.</p></div>
- <div class="steps">
-  <article class="step"><div class="art"><svg viewBox="0 0 160 150" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="46" y="14" width="62" height="118" rx="12"/><path d="M46 32h62M46 112h62M70 123h14"/><path d="M60 52h34v24H72l-8 8v-8h-4z"/><path d="M118 46c8 6 8 20 0 26M128 38c14 10 14 32 0 42"/><path d="M34 70c-6 5-6 15 0 20"/></g><circle cx="70" cy="64" r="3" fill="currentColor"/><circle cx="78" cy="64" r="3" fill="currentColor"/><circle cx="86" cy="64" r="3" fill="currentColor"/></svg></div><span class="n">STEP 01</span><h3>You call me</h3><p>You talk to me, not a call centre. Tell me what’s happening. Photos help.</p></article>
-  <article class="step"><div class="art"><svg viewBox="0 0 160 150" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="38" y="20" width="76" height="112" rx="8"/><path d="M60 14h32v14H60z"/><path d="M52 52h48M52 68h48M52 84h30"/><path d="M52 108l8 8 16-18"/></g><circle cx="116" cy="98" r="22" fill="#fff" stroke="currentColor" stroke-width="4"/><path d="M116 86v24M122 91c-2-3-11-4-11 2s11 3 11 9-9 5-12 2" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></div><span class="n">STEP 02</span><h3>Price before work</h3><p>I find the fault, explain it in plain English and agree the price before I start.</p></article>
-  <article class="step"><div class="art"><svg viewBox="0 0 160 150" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="18" width="84" height="112" rx="6"/><path d="M44 34h14v26H44zM66 34h14v26H66zM88 34h14v26H88z"/><path d="M51 40v12M73 40v12M95 40v12"/><path d="M44 74h58v14H44z"/><path d="M50 81h20"/><path d="M44 100h58v14H44z"/><path d="M50 107h28"/></g><circle cx="118" cy="110" r="22" fill="#fff" stroke="currentColor" stroke-width="4"/><path d="M107 110l8 8 14-15" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="n">STEP 03</span><h3>Fixed, tested, labelled</h3><p>I test everything, label the switchboard properly and leave the place clean.</p></article>
- </div>
-</div></section>
+<section class="band">
+ <img src="img/tools.jpg" alt="" data-px loading="lazy">
+ <div class="wrap"><div class="panel rv r">
+  <span class="kicker" style="color:var(--accent)">How a job works</span>
+  <h2 class="h2">No runaround. <em>Three steps.</em></h2>
+  <ol class="steps3">
+   <li><div><b>You call me</b><span>You talk to me, not a call centre. Photos help.</span></div></li>
+   <li><div><b>Price before work</b><span>I find the fault, explain it plainly and agree the price first.</span></div></li>
+   <li><div><b>Fixed, tested, labelled</b><span>Everything tested, the board labelled, the place left clean.</span></div></li>
+  </ol>
+  <a class="btn acc" href="our-process/index.html">See how I work <svg><use href="#i-arrow"/></svg></a>
+ </div></div>
+</section>
 
-<section class="sec why" id="why"><div class="wrap reveal"><div class="grid">
- <div class="side"><h2 class="h2">Why people call me back</h2><p>The small things that make a sparky easy to deal with, done on every job.</p><a class="btn acc" href="tel:0417763320"><svg><use href="#i-phone"/></svg>Call Michael</a></div>
- <div class="tiles">
+<section class="sec why"><div class="wrap"><div class="grid">
+ <div class="side rv l"><span class="kicker">Why me</span><h2 class="h2">Why people <em>call me back</em></h2><p>The small things that make a sparky easy to deal with, done on every job.</p><a class="btn acc" href="tel:0417763320"><svg><use href="#i-phone"/></svg>Call Michael</a><div class="ph"><img src="img/lights.jpg" alt="Electrician on a ladder fitting ceiling lights" loading="lazy" style="object-position:50% 30%"></div></div>
+ <div class="tiles" data-stagger>
   <div class="tile"><div class="ic"><svg><use href="#t-find"/></svg></div><div><h3>Found, not reset</h3><p>When something trips, I find out why instead of flicking it back on and leaving.</p></div></div>
   <div class="tile"><div class="ic"><svg><use href="#t-talk"/></svg></div><div><h3>Plain English</h3><p>I show you what I found and explain it without the jargon, so you can decide.</p></div></div>
   <div class="tile"><div class="ic"><svg><use href="#t-label"/></svg></div><div><h3>A labelled board</h3><p>Next time something goes, you’ll know exactly which switch runs what.</p></div></div>
@@ -313,124 +104,48 @@ footer small{grid-column:1/-1;color:#8f98a6;font-size:12.5px;border-top:1px soli
  </div>
 </div></div></section>
 
-<section class="area" id="area"><div class="wrap reveal"><div class="box">
- <p class="kick">I’m based in Everton Park and work across</p>
- <p class="big"><span class="home">Everton Park</span> <b>Stafford</b> Mitchelton <b>Everton Hills</b> Gaythorne <b>Stafford Heights</b> Keperra <b>Enoggera</b> Alderley <b>McDowall</b> Grange</p>
- <div class="row"><p>These suburbs are close to home, so getting to you is easy. Somewhere else in Brisbane’s north-west? Call me and ask.<br><span class="note">Demo note: service area to be confirmed with the owner.</span></p><a class="btn ink" href="tel:0417763320">Not listed? Call me</a></div>
-</div></div></section>
+<section class="sec tint"><div class="wrap split">
+ <div class="pics rv l"><img src="img/toolbox.jpg" alt="Hard hat and tools ready in a work tray" loading="lazy"><img src="img/bulbs.jpg" alt="Glass pendant bulbs" loading="lazy"><span class="sticker">Local<br>sparky</span></div>
+ <div class="txt rv r"><span class="kicker">About Michael</span><h2 class="h2">You deal with <em>me</em>, start to finish</h2><p>I’m based in Everton Park and work across Brisbane’s north-west. When you call, you get me. I’m the one who turns up, finds the fault and does the work.</p><p>I’d rather explain what’s going on and let you decide than sell you something you don’t need.</p><span class="sign">Talk soon, Michael</span><br><a class="btn ink" href="about/index.html">More about me <svg><use href="#i-arrow"/></svg></a></div>
+</div></section>
 
-<section class="faq" id="faq">
- <svg class="traces" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 120h180l40 40h160"/><path d="M0 520h120l60-60h140l30 30h90"/><path d="M260 0v70l30 30v120"/><path d="M1440 90h-210l-40 40h-130"/><path d="M1440 540h-150l-50-50h-170"/><path d="M1180 640v-80l-30-30v-90"/><path d="M90 640v-60l40-40"/><path d="M1350 0v60l-40 40v70"/><path d="M640 0v40M800 0v40M640 640v-40M800 640v-40"/></g><g fill="currentColor"><circle cx="380" cy="160" r="5"/><circle cx="410" cy="490" r="5"/><circle cx="290" cy="220" r="5"/><circle cx="1060" cy="130" r="5"/><circle cx="900" cy="490" r="5"/><circle cx="1150" cy="440" r="5"/><circle cx="130" cy="540" r="5"/><circle cx="1310" cy="170" r="5"/></g></svg>
- <div class="wrap reveal"><div class="inset">
-  <div class="side"><h2 class="h2">Before you call me</h2><p>The questions people ask first, answered straight. If yours isn’t here, just ring.</p><a class="btn ink" href="tel:0417763320"><svg><use href="#i-phone"/></svg>0417 763 320</a></div>
-  <div>
+<section class="area">
+ <img src="img/house.jpg" alt="" data-px loading="lazy">
+ <div class="wrap"><div class="box rv z">
+  <p class="kick">I’m based in Everton Park and work across</p>
+  <p class="big"><span class="home">Everton Park</span> <b>Stafford</b> Mitchelton <b>Everton Hills</b> Gaythorne <b>Stafford Heights</b> Keperra <b>Enoggera</b> Alderley <b>McDowall</b> Grange</p>
+  <div class="row"><p>These suburbs are close to home, so getting to you is easy. Somewhere else in Brisbane’s north-west? Call me and ask.<br><span class="note">Demo note: service area to be confirmed with the owner.</span></p><a class="btn ink" href="tel:0417763320">Not listed? Call me</a></div>
+ </div></div>
+</section>
+
+<section class="faq">
+ <img src="img/downlights.jpg" alt="" loading="lazy">
+ <svg class="traces" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 120h180l40 40h160"/><path d="M0 520h120l60-60h140l30 30h90"/><path d="M1440 90h-210l-40 40h-130"/><path d="M1440 540h-150l-50-50h-170"/><path d="M260 0v70l30 30v120"/><path d="M1180 640v-80l-30-30v-90"/></g><g fill="none" stroke="currentColor"><path class="run" d="M0 120h180l40 40h160"/><path class="run" d="M1440 540h-150l-50-50h-170"/><path class="run" d="M1440 90h-210l-40 40h-130"/></g><g fill="currentColor"><circle cx="380" cy="160" r="5"/><circle cx="410" cy="490" r="5"/><circle cx="1060" cy="130" r="5"/><circle cx="1070" cy="490" r="5"/><circle cx="290" cy="220" r="5"/><circle cx="1150" cy="440" r="5"/></g></svg>
+ <div class="wrap"><div class="inset rv z">
+  <div class="side"><span class="kicker">Before you call</span><h2 class="h2">Questions, <em>answered straight</em></h2><p>The questions people ask first. If yours isn’t here, just ring.</p><a class="btn ink" href="tel:0417763320"><svg><use href="#i-phone"/></svg>0417 763 320</a></div>
+  <div class="acc">
    <details class="urgent" open><summary>I can smell burning or see sparks. What do I do?<span>Act now</span></summary><p>Turn off the main switch if it’s safe to reach, then call me straight away. If there’s smoke or flame, get everyone out and call 000 first.</p></details>
    <details><summary>My safety switch keeps tripping. Is it safe?<span>Leave it off</span></summary><p>Unplug everything on that circuit and reset it once. If it trips again straight away, leave it off and call me. It’s usually a faulty appliance or water in a circuit, and I’ll find which.</p></details>
    <details><summary>Will I know the price before you start?<span>Always</span></summary><p>Yes. I find the fault, explain it in plain English and agree the price with you before any work starts.</p></details>
-   <details><summary>What should I have ready?<span>3 things</span></summary><p>Check if a safety switch or breaker has tripped (but don’t keep resetting it), take a photo of the switchboard and the problem, and for new work, mark where you’d like the lights or power points with painter’s tape.</p></details>
    <details><summary>My switchboard still has old fuses. Should I upgrade?<span>Worth asking</span></summary><p>Older boards often have no safety switches. Send me a photo of the board with the door open and I’ll tell you what an upgrade involves.</p></details>
   </div>
  </div></div>
 </section>
 
-<section class="close" id="contact"><div class="wrap reveal"><div class="box">
- <div><h2>Power trouble? Call me.</h2><p class="sign">You’ll get me on the phone, not a call centre. Talk soon, Michael.</p></div>
- <div class="right"><a class="num" href="tel:0417763320">0417 763 320</a><a class="btn ink" href="tel:0417763320"><svg><use href="#i-phone"/></svg>Call Michael now</a></div>
+<section class="close"><div class="wrap"><div class="box rv">
+ <div class="txt"><h2>Power trouble? Call me.</h2><a class="num" href="tel:0417763320">0417 763 320</a><a class="btn ink" href="tel:0417763320"><svg><use href="#i-phone"/></svg>Call Michael now</a><p class="sig">You’ll get me on the phone, not a call centre. Talk soon, Michael.</p></div>
+ <div class="ph"><img src="img/fanshadow.jpg" alt="Ceiling fan and its shadow on a warm ceiling" loading="lazy"></div>
 </div></div></section>
 </main>
-
 <footer><div class="wrap">
- <div><b>Michael Carter Electrical</b><br>Everton Park, Brisbane QLD<br>0417 763 320</div>
- <div>Electrical contractor licence: to be added<br>ABN: to be added</div>
- <div>Website by Kingdom Business Australia</div>
- <small>Photos: Jimmy Nilsson Masth, Toolmash Expo, David Cain and mostafa mahmoudi / Unsplash. Stock photos for this demo, to be swapped for the business’s own photos.</small>
+ <div><span class="fb">Michael Carter Electrical</span><p>Local electrician for Everton Park and Brisbane’s north-west. You talk to me, not a call centre.</p><a class="btn acc" href="tel:0417763320"><svg><use href="#i-phone"/></svg>0417 763 320</a></div>
+ <div><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="services/index.html">Services</a></li><li><a href="our-process/index.html">Our Process</a></li><li><a href="about/index.html">About</a></li><li><a href="contact/index.html">Contact</a></li></ul></div>
+ <div><h4>Get in touch</h4><ul><li><a href="tel:0417763320">Call 0417 763 320</a></li><li><a href="sms:0417763320">Text a photo</a></li><li>Everton Park, Brisbane QLD</li></ul></div>
+ <div><h4>Licences</h4><ul><li>Electrical contractor licence: to be added</li><li>ABN: to be added</li></ul><p style="margin-top:14px">Website by Kingdom Business Australia</p></div>
+ <small>Photos: Jimmy Nilsson Masth, Toolmash Expo, David Cain, mostafa mahmoudi, Ahmad Budi, Clay Banks, Marija Zaric, Mark Kats, Hobi industri, Grace Anne Bobadilla, Oleg, Raze Solar, Bailey Alexander, Jason Anderson, Tina Witherspoon and Alexander Fife / Unsplash. Stock photos for this demo, to be swapped for the business’s own photos.</small>
 </div></footer>
 <div class="bar"><a class="btn" href="tel:0417763320"><svg><use href="#i-phone"/></svg>Call Michael 0417 763 320</a></div>
-<script>window.SITE={tel:"0417763320",accent:"#ff9a3c"};</script>
-<script>
-/* KBA tradie template kit: shared behaviour for every T-series design.
-   Reads window.SITE and fills #tick, #chips/#panel, #map/#subs, .reveal, and handles the colourway.
-   Colourway: ?accent=yellow|orange|red|<hex without #>, or a postMessage {kbaAccent:'#hex'} from the review page. */
-{
-const PRESET={yellow:'#ffd200',orange:'#ff6a13',red:'#e0241b'};
-const root=document.documentElement;
-const setAccent=v=>{
-  if(!v)return;v=String(v).trim().toLowerCase();
-  let hex=PRESET[v]||(/^#?[0-9a-f]{6}$/.test(v)?(v[0]==='#'?v:'#'+v):null);
-  if(!hex)return;
-  const n=parseInt(hex.slice(1),16),c=[n>>16,(n>>8)&255,n&255].map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});
-  const L=.2126*c[0]+.7152*c[1]+.0722*c[2];
-  root.style.setProperty('--accent',hex);
-  root.style.setProperty('--on-accent',L>.4?'#111418':'#ffffff');
-  root.dataset.accentTone=L>.4?'light':'dark';
-};
-const q=new URLSearchParams(location.search).get('accent');
-setAccent(q||(window.SITE&&SITE.accent));
-addEventListener('message',e=>{if(e.data&&e.data.kbaAccent)setAccent(e.data.kbaAccent)});
-window.kbaSetAccent=setAccent;
-
-const S=window.SITE||{};
-const esc=s=>String(s).replace(/'/g,'’').replace(/^"(.*)"$/,'“$1”').replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const $=id=>document.getElementById(id);
-
-const IC={
- drop:'<path d="M14 3s-7 8-7 13a7 7 0 0014 0c0-5-7-13-7-13z" fill="none" stroke="currentColor" stroke-width="2.2"/>',
- bolt:'<path d="M15 2L6 16h7l-2 10 9-14h-7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>',
- key:'<circle cx="9" cy="14" r="5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 14h11M21 14v4M25 14v3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
- home:'<path d="M4 24V12l10-8 10 8v12z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 24v-7h6v7" fill="none" stroke="currentColor" stroke-width="2.2"/>',
- bug:'<ellipse cx="14" cy="16" rx="6" ry="8" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 8v16M8 13H3M8 19H3M20 13h5M20 19h5M11 7L8 3M17 7l3-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
- roof:'<path d="M2 15L14 5l12 10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><path d="M6 13v11h16V13" fill="none" stroke="currentColor" stroke-width="2.2"/>',
- fan:'<circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 14c0-5 3-7 5-6s0 5-5 6zm0 0c-5 0-7-3-6-5s5 0 6 5zm0 0c0 5-3 7-5 6s0-5 5-6zm0 0c5 0 7 3 6 5s-5 0-6-5z" fill="currentColor"/>',
- snow:'<path d="M14 3v22M4.5 8.5l19 11M4.5 19.5l19-11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
- car:'<path d="M4 19v-5l3-6h14l3 6v5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="9" cy="20" r="2.5" fill="currentColor"/><circle cx="19" cy="20" r="2.5" fill="currentColor"/>',
- brush:'<path d="M6 4h16v8H6z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 12v4M12 16h4v8h-4z" fill="none" stroke="currentColor" stroke-width="2.2"/>',
- ruler:'<path d="M3 19L19 3l6 6L9 25z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 14l2 2M11 11l3 3M14 8l2 2M17 5l3 3" stroke="currentColor" stroke-width="2"/>',
- tool:'<path d="M18 3a6 6 0 00-5 8L4 20l4 4 9-9a6 6 0 008-5l-4 1-3-3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>',
- alert:'<path d="M14 3L2 24h24z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 11v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="14" cy="20.5" r="1.4" fill="currentColor"/>',
- clock:'<circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M14 8v6l4 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
- door:'<path d="M7 25V3h14v22M4 25h20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="17" cy="14" r="1.6" fill="currentColor"/>',
- battery:'<rect x="3" y="8" width="20" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M25 12v4M8 14h4M10 12v4M16 14h3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'
-};
-window.kbaIcon=k=>`<svg viewBox="0 0 28 28" aria-hidden="true">${IC[k]||IC.tool}</svg>`;
-
-/* ticker */
-if($('tick')&&S.services){const t=S.services;$('tick').innerHTML=[...t,...t].map(x=>`<span>${esc(x)}</span>`).join('')}
-
-/* problem helper */
-const chips=$('chips'),panel=$('panel'),P=S.problems||[],L=Object.assign({now:'Right now',say:'When you ring me',btn:'Call me about this',aside:'You’ll get me on the phone, not a call centre.'},S.labels||{});
-if(chips&&panel&&P.length){
- chips.innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${kbaIcon(p.k)}<span>${esc(p.t)}<small>${esc(p.tag)}</small></span><span class="go" aria-hidden="true">&rarr;</span></button>`).join('');
- const show=i=>{const p=P[i];
-  panel.classList.remove('anim');void panel.offsetWidth;panel.classList.add('anim');
-  panel.innerHTML=`<div class="bd"><div class="tag">${esc(p.tag)}</div><h3>${esc(p.h)}</h3><p>${esc(p.d)}</p><dl><dt>${esc(L.now)}</dt><dd>${esc(p.n)}</dd><dt>${esc(L.say)}</dt><dd class="quote">${esc(p.s)}</dd></dl><div class="act"><a class="btn" href="tel:${S.tel}">${esc(L.btn)}</a><span>${esc(L.aside)}</span></div></div>`;
-  chips.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)));};
- chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
- show(0);
-}
-
-/* schematic service-area map: base in the centre, other suburbs on two rings */
-const map=$('map'),ul=$('subs'),SB=S.suburbs||[];
-if(map&&SB.length){
- const W=600,H=440,cx=300,cy=220,o=SB.slice(1),pos=[[cx,cy]];
- const nIn=Math.min(4,Math.ceil(o.length*.4)),nOut=o.length-nIn;
- o.forEach((s,i)=>{const inner=i<nIn,k=inner?i:i-nIn,n=inner?nIn:nOut,a=-Math.PI/2+(k+(inner?.5:0))*2*Math.PI/n+(inner?0:.12),r=inner?92:172;pos.push([cx+Math.cos(a)*r*.98,cy+Math.sin(a)*r*1.02])});
- let h=`<circle class="ring" cx="${cx}" cy="${cy}" r="205"/><circle class="ring" cx="${cx}" cy="${cy}" r="128"/>`;
- h+=pos.slice(1).map(p=>`<line class="spoke" x1="${cx}" y1="${cy}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}"/>`).join('');
- h+=SB.map((s,i)=>{const [x,y]=pos[i];const base=i===0;const dx=x-cx;const inner=i>0&&i<=nIn;const anc=(base||inner)?'middle':(Math.abs(dx)<30?'middle':dx>0?'start':'end');
-  const tx=base?x:(anc==='middle'?x:x+(dx>0?14:-14));const ty=base?y+44:(anc==='middle'?(y<cy?y-14:y+26):y+5);
-  return `<g class="pin${base?' base':''}" data-i="${i}"><circle class="dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${base?12:7}"/>${base?`<circle class="halo" cx="${x}" cy="${y}" r="22"/>`:''}<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anc}">${esc(s)}${base?' (base)':''}</text></g>`}).join('');
- map.setAttribute('viewBox',`0 0 ${W} ${H}`);map.innerHTML=h;
- if(ul){ul.innerHTML=SB.map((s,i)=>`<li data-i="${i}" tabindex="0">${esc(s)}</li>`).join('');
-  const pins=[...map.querySelectorAll('.pin')];
-  const hi=i=>{pins.forEach((p,j)=>p.classList.toggle('on',j===i&&i>0));ul.querySelectorAll('li').forEach((l,j)=>l.classList.toggle('on',j===i&&i>0))};
-  ['mouseover','focusin'].forEach(ev=>ul.addEventListener(ev,e=>{const l=e.target.closest('li');if(l)hi(+l.dataset.i)}));
-  ['mouseleave','focusout'].forEach(ev=>ul.addEventListener(ev,()=>hi(-1)));}
-}
-
-/* reveal on scroll */
-const rv=document.querySelectorAll('.reveal');
-if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.06});rv.forEach(el=>io.observe(el))}else rv.forEach(el=>el.classList.add('seen'));
-}
-</script>
+<script>window.SITE={accent:"#ff9a3c"};</script>
+<script src="assets/site.js?v=3"></script>
 </body>
 </html>
