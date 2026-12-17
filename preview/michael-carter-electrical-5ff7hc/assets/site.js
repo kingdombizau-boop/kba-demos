@@ -58,6 +58,19 @@ if(sb){const brs=[...sb.querySelectorAll('.br')],lcd=sb.querySelector('.lcd span
  const upd=()=>{const n=brs.filter(b=>b.getAttribute('aria-pressed')==='true').length,all=n===brs.length;lcd.textContent=`${n}/${brs.length} on`;sb.classList.toggle('done',all);msg.textContent=all?'All switched on. You’re ready to call.':'Flip a breaker for each one you’ve done.'};
  brs.forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));upd()}));upd();}
 
+/* reviews slider: snap scroller with rocker buttons, LED dots and a gentle autoplay */
+const tr=$('.rtrack');
+if(tr){const cards=[...tr.children],leds=[...document.querySelectorAll('.leds button')];let cur=0,timer=0;
+ const go=i=>{cur=(i+cards.length)%cards.length;tr.scrollTo({left:cards[cur].offsetLeft-tr.offsetLeft-4,behavior:calm?'auto':'smooth'})};
+ const mark=()=>{const x=tr.scrollLeft;let best=0,d=1e9;cards.forEach((c,i)=>{const dd=Math.abs(c.offsetLeft-tr.offsetLeft-4-x);if(dd<d){d=dd;best=i}});cur=best;cards.forEach((c,i)=>c.classList.toggle('cur',i===cur));leds.forEach((l,i)=>l.setAttribute('aria-current',String(i===cur)))};
+ tr.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});mark();
+ $('.rk.prev').addEventListener('click',()=>go(cur-1));$('.rk.next').addEventListener('click',()=>go(cur+1));
+ leds.forEach((l,i)=>l.addEventListener('click',()=>go(i)));
+ tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+ const play=()=>{if(calm)return;clearInterval(timer);timer=setInterval(()=>{const end=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-8;go(end?0:cur+1)},5000)};
+ const stop=()=>clearInterval(timer);
+ const box=tr.closest('.revs');box.addEventListener('mouseenter',stop);box.addEventListener('mouseleave',play);box.addEventListener('focusin',stop);box.addEventListener('touchstart',stop,{passive:true});play();}
+
 /* checklist */
 const ck=$('.check ul');
 if(ck){const boxes=[...ck.querySelectorAll('input')],m=$('.meter i'),c=$('.count'),btn=$('.check .ready');
