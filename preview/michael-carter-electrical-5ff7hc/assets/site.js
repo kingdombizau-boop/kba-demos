@@ -52,6 +52,12 @@ const tick=()=>{
 if(!calm&&(px.length||tl)){let q=0;addEventListener('scroll',()=>{if(!q){q=requestAnimationFrame(()=>{tick();q=0})}},{passive:true});tick()}
 else if(tl)tl.style.setProperty('--p','100%');
 
+/* breaker checklist */
+const sb=$('.sb');
+if(sb){const brs=[...sb.querySelectorAll('.br')],lcd=sb.querySelector('.lcd span'),msg=sb.querySelector('.sb-foot p');
+ const upd=()=>{const n=brs.filter(b=>b.getAttribute('aria-pressed')==='true').length,all=n===brs.length;lcd.textContent=`${n}/${brs.length} on`;sb.classList.toggle('done',all);msg.textContent=all?'All switched on. You’re ready to call.':'Flip a breaker for each one you’ve done.'};
+ brs.forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));upd()}));upd();}
+
 /* checklist */
 const ck=$('.check ul');
 if(ck){const boxes=[...ck.querySelectorAll('input')],m=$('.meter i'),c=$('.count'),btn=$('.check .ready');
