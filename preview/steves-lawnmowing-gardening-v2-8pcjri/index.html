@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Steves Lawnmowing and Gardening · Lawn mowing and gardening in Kallangur (private demo v2)</title>
+<title>Steves Lawnmowing and Gardening · Lawn mowing and gardening in Kallangur (private demo)</title>
 <meta name="claude:search" content="Private demo website for Steves Lawnmowing and Gardening, lawn mowing and gardening in Kallangur, prepared by Kingdom Business Australia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@700;800&family=Red+Hat+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* T09 ROAD SIGN. Trade track. Overpass ExtraBold (a highway-sign typeface) + Inter. Road-sign green panel, asphalt grey, white, with the accent for buttons and markings.
+/* T09 ROAD SIGN. Trade track. Overpass ExtraBold (a highway-sign typeface) + "Red Hat Text". Road-sign green panel, asphalt grey, white, with the accent for buttons and markings.
    Custom detail: the hero headline is set on an Australian-style guide sign with a white border and direction rows; steps sit along a road with a dashed centre line.
    Suits mobile trades that come to you. Accent = --accent / --on-accent. */
 :root{--accent:#ff6a13;--on-accent:#fff;--sign:#0e6b3b;--asph:#23262a;--asph2:#2d3136;--ink:#1a1c1f;--mute:#5c6168;--line:#e2e4e6;--paper:#f3f4f5}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{margin:0;text-wrap:balance}
 h1{font:800 clamp(42px,4.6vw,68px)/1.02 Overpass,sans-serif;letter-spacing:-.02em}
 h2{font:800 clamp(32px,3.8vw,50px)/1.06 Overpass,sans-serif;letter-spacing:-.025em}
-h3{font:700 21px/1.25 Inter,sans-serif;letter-spacing:-.015em}
+h3{font:700 21px/1.25 "Red Hat Text",sans-serif;letter-spacing:-.015em}
 p{margin:0}a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding:clamp(60px,7.5vw,112px) max(5vw,18px)}
@@ -57,7 +57,7 @@ a:focus-visible,button:focus-visible,li:focus-visible{outline:3px solid var(--ac
 .intro{color:var(--mute);margin-top:16px;max-width:34em;font-size:18px}
 .helper{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);margin-top:44px}
 .chips{border-top:1px solid var(--line)}
-.chips button{width:100%;font:600 18px/1.25 Inter,sans-serif;text-align:left;min-height:68px;padding:14px 14px 14px 18px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:16px;position:relative;transition:background .2s}
+.chips button{width:100%;font:600 18px/1.25 "Red Hat Text",sans-serif;text-align:left;min-height:68px;padding:14px 14px 14px 18px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:16px;position:relative;transition:background .2s}
 .chips button small{display:block;font-size:14px;font-weight:500;color:var(--mute);margin-top:2px}
 .chips svg{width:26px;height:26px;color:#8b9096}
 .chips .go{color:var(--mute)}
@@ -144,7 +144,7 @@ footer small{display:block;width:100%;font-size:12px;margin-top:10px;color:#6c71
 
 /* section library (template-clashing classes prefixed k-) */
 /* KBA section library: shared block styles. Every block sits in <section class="kb ..."> and uses only these tokens, so any brand colour and font pair works. */
-.kb{--a:#1f6fe5;--on-a:#fff;--a-soft:color-mix(in srgb,var(--a) 12%,#fff);--ink:#16181b;--mute:#5b6068;--line:#e3e5e8;--soft:#f4f5f7;--dark:#15171a;--bg:#fff;--fd:Inter,system-ui,sans-serif;--fb:Inter,system-ui,sans-serif;--r:8px;
+.kb{--a:#1f6fe5;--on-a:#fff;--a-soft:color-mix(in srgb,var(--a) 12%,#fff);--ink:#16181b;--mute:#5b6068;--line:#e3e5e8;--soft:#f4f5f7;--dark:#15171a;--bg:#fff;--fd:"Red Hat Text",system-ui,sans-serif;--fb:"Red Hat Text",system-ui,sans-serif;--r:8px;
 container-type:inline-size;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);padding:clamp(44px,7cqi,88px) 0}
 .kb *{box-sizing:border-box;min-width:0}
 .kb .k-in{max-width:1120px;margin:auto;padding:0 clamp(16px,4cqi,32px)}
@@ -630,16 +630,17 @@ container-type:inline-size;background:var(--bg);color:var(--ink);font:16px/1.55 
 .vp08 .me li b{display:block}
 @container (max-width:640px){.vp08 .cmp{grid-template-columns:1fr}}
 
-.kb{--a:var(--accent);--on-a:var(--on-accent);--fd:Overpass,Inter,sans-serif;--fb:Inter,system-ui,sans-serif;--dark:#0f2a1a}.kb h2{font-weight:800}.kb{--r:10px}.prep10 .s b,.svc06 small{color:#0e6b3b}.vp07 mark{background:var(--accent);color:var(--on-accent)}.area10 .day b{background:#0e6b3b}.st-close{background:#0e6b3b;color:#fff;padding:clamp(48px,7vw,90px) 0}.st-close .in{max-width:1000px;margin:auto;padding:0 20px;display:flex;gap:28px;align-items:center;flex-wrap:wrap;justify-content:space-between}.st-close .sign{border:4px solid #fff;border-radius:14px;padding:26px 30px;flex:1 1 420px;box-shadow:inset 0 0 0 4px #0e6b3b,inset 0 0 0 6px #fff}.st-close small{font:800 14px Overpass;letter-spacing:.12em;text-transform:uppercase;opacity:.8}.st-close h2{font:800 clamp(32px,4.5vw,56px)/1 Overpass,sans-serif;margin:8px 0 6px}.st-close p{margin:0;opacity:.9}.st-close .btn{display:inline-flex;align-items:center;min-height:56px;padding:0 26px;border-radius:10px;background:var(--accent);color:var(--on-accent);font:800 18px Overpass;text-decoration:none}
+.kb{--a:var(--accent);--on-a:var(--on-accent);--fd:Overpass,"Red Hat Text",sans-serif;--fb:"Red Hat Text",system-ui,sans-serif;--dark:#0f2a1a}.kb h2{font-weight:800}.kb{--r:10px}.prep10 .s b,.svc06 small{color:#0e6b3b}.vp07 mark{background:var(--accent);color:var(--on-accent)}.area10 .day b{background:#0e6b3b}.st-close{background:#0e6b3b;color:#fff;padding:clamp(48px,7vw,90px) 0}.st-close .in{max-width:1000px;margin:auto;padding:0 20px;display:flex;gap:28px;align-items:center;flex-wrap:wrap;justify-content:space-between}.st-close .sign{border:4px solid #fff;border-radius:14px;padding:26px 30px;flex:1 1 420px;box-shadow:inset 0 0 0 4px #0e6b3b,inset 0 0 0 6px #fff}.st-close small{font:800 14px Overpass;letter-spacing:.12em;text-transform:uppercase;opacity:.8}.st-close h2{font:800 clamp(32px,4.5vw,56px)/1 Overpass,sans-serif;margin:8px 0 6px}.st-close p{margin:0;opacity:.9}.st-close .btn{display:inline-flex;align-items:center;min-height:56px;padding:0 26px;border-radius:10px;background:var(--accent);color:var(--on-accent);font:800 18px Overpass;text-decoration:none}
+:root{--df:Overpass,sans-serif;--bf:"Red Hat Text",system-ui,sans-serif;--pgf:"Red Hat Text",system-ui,sans-serif;--pr:10px}@media(min-width:900px){#top{min-height:calc(100svh - 74px)}}.rv .rin{position:relative;max-width:1120px;margin:auto;padding:0 24px;box-sizing:border-box}.rv *{box-sizing:border-box}.fx{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.fx.fx-in{opacity:1;transform:none}.rv-note{font-size:12px;opacity:.75;margin-top:14px}.pgnav-m{display:none}@media(max-width:899px){.pgnav-m{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:#fff;border-bottom:1px solid #e5e5e5;position:sticky;top:0;z-index:40;scrollbar-width:none}.pgnav-m a{flex:none;font:600 14px/1 var(--pgf,system-ui);padding:10px 14px;border-radius:99px;background:#f1f1f1;color:#111;text-decoration:none}.pgnav-m a[aria-current]{background:var(--accent);color:var(--on-accent)}}.nav a[aria-current],.ax-top nav a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}.pg-hero{position:relative;min-height:min(62vh,560px);display:flex;align-items:flex-end;overflow:hidden}.pg-hero>img{position:absolute;right:0;top:0;width:68%;height:100%;object-fit:cover}.pg-hero::after{content:"";position:absolute;inset:0}.pg-hero .pgin{position:relative;z-index:2;max-width:1120px;width:100%;margin:0 auto;padding:clamp(48px,8vw,96px) 24px}.pg-hero .pgcrumb{font:600 13px var(--bf);opacity:.8;margin-bottom:14px}.pg-hero .pgcrumb a{color:inherit}.pg-hero h1{font:inherit;font-family:var(--df);font-size:clamp(40px,6vw,80px);line-height:1;letter-spacing:-.03em;margin:0 0 14px;max-width:700px}.pg-hero p{font:400 19px/1.5 var(--bf);max-width:540px;opacity:.9;margin:0 0 22px}.pbtn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:var(--pr,6px);background:var(--accent);color:var(--on-accent);font:700 16px var(--bf);text-decoration:none;box-shadow:0 0 0 2px rgba(255,255,255,.5)}@media(max-width:760px){.pg-hero>img{width:100%;opacity:.35}.pg-hero::after{display:none}}.pg-rows{max-width:1120px;margin:auto;padding:clamp(50px,7vw,90px) 24px;display:grid;gap:clamp(40px,6vw,80px);font-family:var(--bf)}.pg-row{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}.pg-row:nth-child(even) .pgpic{order:2}.pg-row .pgpic{border-radius:var(--pr,6px);overflow:hidden;aspect-ratio:4/3}.pg-row .pgpic img{width:100%;height:100%;object-fit:cover;display:block}.pg-row small{font:700 13px var(--bf);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);filter:brightness(.8)}.pg-row h2{font-family:var(--df);font-size:clamp(28px,3.4vw,42px);line-height:1.05;letter-spacing:-.02em;margin:8px 0 12px}.pg-row p{font-size:17px;line-height:1.6;color:#4d5259;margin:0 0 14px}.pg-row dl{margin:0 0 18px;display:grid;gap:6px}.pg-row dt{font-weight:700}.pg-row dd{margin:0 0 8px;color:#4d5259}@media(max-width:760px){.pg-row{grid-template-columns:1fr}.pg-row:nth-child(even) .pgpic{order:0}}.pg-about{max-width:1120px;margin:auto;padding:clamp(50px,7vw,90px) 24px;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,5vw,64px);align-items:center;font-family:var(--bf)}.pg-about .pgpic{position:relative;border-radius:var(--pr,6px);overflow:hidden;aspect-ratio:4/5}.pg-about .pgpic img{width:100%;height:100%;object-fit:cover}.pg-about .pgpic span{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.65);color:#fff;font-size:13px;padding:6px 10px;border-radius:4px}.pg-about h2{font-family:var(--df);font-size:clamp(30px,3.6vw,46px);line-height:1.05;margin:0 0 14px}.pg-about p{font-size:17px;line-height:1.65;color:#4d5259}.pg-about .pgph{background:#f4f4f2;border-left:4px solid var(--accent);padding:14px 16px;font-size:15px}@media(max-width:760px){.pg-about{grid-template-columns:1fr}}.pg-ct{max-width:1120px;margin:auto;padding:clamp(50px,7vw,90px) 24px;display:grid;grid-template-columns:1fr 1fr;gap:40px;font-family:var(--bf)}.pg-ct .pgbig{font-family:var(--df);font-size:clamp(34px,4.6vw,58px);color:inherit;text-decoration:none;display:block;margin:6px 0 18px;letter-spacing:-.02em}.pg-ct dl{display:grid;grid-template-columns:120px 1fr;gap:10px;margin:0}.pg-ct dt{font-weight:700}.pg-ct dd{margin:0;color:#4d5259}.pg-ct form{background:#f5f5f3;border-radius:var(--pr,6px);padding:26px;display:grid;gap:12px}.pg-ct label{display:grid;gap:6px;font-weight:600;font-size:14px}.pg-ct input,.pg-ct textarea{font:inherit;padding:12px;border:1px solid #cfcfcf;border-radius:6px;background:#fff}.pg-ct textarea{min-height:110px}.pg-ct button{min-height:52px;border:0;border-radius:var(--pr,6px);background:var(--accent);color:var(--on-accent);font:700 16px var(--bf);cursor:pointer}.pg-ct .pgok{display:none;color:#0a6b3a;font-weight:600}.pg-ct .pgnote{font-size:13px;color:#6b7078}@media(max-width:760px){.pg-ct{grid-template-columns:1fr}}.pg-hero{background:#0e6b3b;color:#fff}.pg-hero::after{background:linear-gradient(90deg,#0e6b3b 30%,rgba(14,107,59,.15))}.rv-signs{position:relative;padding:clamp(60px,8vw,110px) 0 clamp(50px,6vw,80px);color:#fff;overflow:hidden;font-family:var(--bf)}.rv-signs .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55)}.rv-signs .hd{display:flex;align-items:end;flex-wrap:wrap;gap:16px;margin-bottom:26px}.rv-signs .hd small{display:block;width:100%;font:800 13px Overpass;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}.rv-signs h2{font:800 clamp(32px,4.4vw,54px)/1 Overpass,sans-serif;margin:4px 0 0}.rv-ctl{display:flex;align-items:center;gap:10px;margin-left:auto}.rv-ctl button{width:50px;height:50px;border-radius:10px;border:0;background:var(--accent);color:var(--on-accent);font-size:20px;cursor:pointer}.rv-ctl span{font:800 15px Overpass;min-width:50px;text-align:center}.rv-signs .rroad{overflow:hidden;padding:10px 0}.rv-signs .trk{display:flex;gap:24px;transition:transform .8s cubic-bezier(.3,.6,.2,1);transform:translateX(calc(var(--i,0)*(-1*(min(560px,86vw) + 24px))))}.rv-signs .rv-s{flex:0 0 min(560px,86vw);transition:opacity .5s,transform .5s;opacity:.55;transform:scale(.94)}.rv-signs .rv-s.on{opacity:1;transform:none}.rv-signs .sg{background:#0e6b3b;border-radius:14px;padding:26px 28px;box-shadow:inset 0 0 0 4px #0e6b3b,inset 0 0 0 7px #fff,0 24px 40px -20px #000;min-height:230px;display:flex;flex-direction:column}.rv-signs .km{align-self:flex-start;background:var(--accent);color:var(--on-accent);font:800 13px Overpass;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:5px}.rv-signs .sg p{font:700 clamp(19px,2vw,23px)/1.35 Overpass,sans-serif;margin:16px 0;flex:1}.rv-signs .sg b{font-size:14px;opacity:.9}.rv-signs .dots{display:flex;gap:8px;margin-top:20px}.rv-signs .dots button{width:34px;height:6px;border:0;border-radius:3px;background:rgba(255,255,255,.4);cursor:pointer}.rv-signs .dots button[aria-current=true]{background:var(--accent)}
 </style>
 </head>
 <body>
 <div class="demo"><b>Private demo</b> prepared by Kingdom Business Australia for Steves Lawnmowing and Gardening. Not a live website.</div>
 <header class="top"><div class="wrap">
- <a class="mark" href="#top"><i>S</i><span><b>Steves Lawnmowing and Gardening</b><small>Kallangur and Moreton Bay</small></span></a>
- <nav class="nav" aria-label="Sections"><a href="#jobs">Your yard</a><a href="#how">How it works</a><a href="#area">My run</a><a href="#prep">Questions</a></nav>
+ <a class="mark" href="index.html"><i>S</i><span><b>Steves Lawnmowing and Gardening</b><small>Kallangur and Moreton Bay</small></span></a>
+ <nav class="nav" aria-label="Sections"><a href="services/index.html">Services</a><a href="our-process/index.html">Our Process</a><a href="about/index.html">About</a><a href="contact/index.html">Contact</a></nav>
  <a class="btn" href="tel:0412684010">Call Steve 0412 684 010</a>
-</div></header>
+</div></header><nav class="pgnav-m" aria-label="Pages"><a href="index.html" aria-current=page>Home</a><a href="services/index.html">Services</a><a href="our-process/index.html">Our Process</a><a href="about/index.html">About</a><a href="contact/index.html">Contact</a></nav>
 
 <section class="hero" id="top">
  <img src="hero.jpg" alt="A freshly mown lawn with neat stripes in afternoon sun" fetchpriority="high">
@@ -700,6 +701,7 @@ container-type:inline-size;background:var(--bg);color:var(--ink);font:16px/1.55 
 <div class="k-ctas"><a class="btn" href="tel:0412684010">Call Steve 0412 684 010</a></div>
 </div></section>
 
+<section class="rv rv-signs" aria-label="What locals say"><img class="bg" src="st-lawn.jpg" alt="" loading="lazy"><div class="rin" data-rv><div class="hd"><small>On the run</small><h2>What the street says</h2><div class="rv-ctl"><button type="button" data-rv-prev aria-label="Previous review">←</button><span data-rv-n></span><button type="button" data-rv-next aria-label="Next review">→</button></div></div><div class="rroad"><div class="trk"><article class="rv-s"><div class="sg"><span class="km">Petrie</span><p>“Steve turns up the same week every fortnight. The lawn has never looked this good.”</p><b>Customer name · Regular mow</b></div></article><article class="rv-s"><div class="sg"><span class="km">Murrumba Downs</span><p>“Our yard was knee high. Sent Steve a photo, he gave us a price and had it done that Thursday.”</p><b>Customer name · Overgrown yard</b></div></article><article class="rv-s"><div class="sg"><span class="km">North Lakes</span><p>“Edges done properly and the clippings blown off the driveway. Little things that matter.”</p><b>Customer name · Mow and edge</b></div></article><article class="rv-s"><div class="sg"><span class="km">Kallangur</span><p>“Friendly, fair and easy to book by text.”</p><b>Customer name · Hedges and tidy-up</b></div></article></div></div><div data-rv-dots class="dots"></div><p class="rv-note">Sample reviews for this demo. Swapped for the business’s real customer reviews and names before the site goes live.</p></div></section>
 <section class="st-close" id="contact"><div class="in"><div class="sign"><small>Next stop</small><h2>Your yard, Kallangur</h2><p>Mowing, edges, hedges and tidy-ups across Moreton Bay. Talk soon, Steve.</p></div><a class="btn" href="tel:0412684010">Call Steve 0412 684 010</a></div></section>
 <footer><div class="wrap">
  <div><b>Steves Lawnmowing and Gardening</b><br>Kallangur QLD · 0412 684 010</div>
@@ -829,5 +831,21 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce
 }
 </script>
 <script>kbInit(document)</script>
+<script>
+(()=>{const R=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('[data-rv]').forEach(m=>{const s=[...m.querySelectorAll('.rv-s')],n=s.length;let i=0,t=null;
+ const dots=m.querySelector('[data-rv-dots]');if(dots)dots.innerHTML=s.map((_,j)=>`<button type="button" aria-label="Review ${j+1}"></button>`).join('');
+ const db=dots?[...dots.children]:[];const cnt=m.querySelector('[data-rv-n]');
+ const go=k=>{i=(k+n)%n;m.style.setProperty('--i',i);s.forEach((x,j)=>{x.classList.toggle('on',j===i);x.classList.toggle('prev',j===(i-1+n)%n);x.setAttribute('aria-hidden',j!==i)});db.forEach((d,j)=>d.setAttribute('aria-current',j===i));if(cnt)cnt.textContent=(i+1)+' / '+n;m.classList.remove('rvt');void m.offsetWidth;m.classList.add('rvt')};
+ const play=()=>{if(R)return;clearInterval(t);t=setInterval(()=>go(i+1),6500)};
+ m.querySelector('[data-rv-prev]')?.addEventListener('click',()=>{go(i-1);play()});
+ m.querySelector('[data-rv-next]')?.addEventListener('click',()=>{go(i+1);play()});
+ db.forEach((d,j)=>d.addEventListener('click',()=>{go(j);play()}));
+ m.addEventListener('mouseenter',()=>clearInterval(t));m.addEventListener('mouseleave',play);
+ let x0=null;m.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});m.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));play()}x0=null});
+ go(0);play()})})();
+(()=>{const els=document.querySelectorAll('.kb .in, .rv, .pg-row');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ els.forEach(e=>e.classList.add('fx'));const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('fx-in');io.unobserve(e.target)}}),{threshold:.08});els.forEach(e=>io.observe(e))})();
+</script>
 </body>
 </html>
