@@ -8,9 +8,9 @@
 <meta name="claude:search" content="Private demo website for Mano Handyman, handyman in Carseldine, prepared by Kingdom Business Australia.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* T13 TWO-TONE. Trade track. Barlow Semi Condensed ExtraBold (hero headline, wordmark, phone numbers, big figures) + Barlow (everything else).
+/* T13 TWO-TONE. Trade track. Big Shoulders Display (signage: hero headline, wordmark, phone numbers, big figures, section titles) + Onest (everything else).
    Look: two strong colours doing all the work, like a signwritten ute. A deep --primary (header, panels, footer) and a bright --accent
    (phone number, service icon band, buttons). Big phone number in the header, full-photo hero with a boxed call card,
    a full-width accent band of service icons, photo service cards, round two-tone "why me" tiles, a split photo + colour-panel
@@ -19,14 +19,14 @@
    Colourway: two swappable colours. ?primary=<hex>&accent=<hex|yellow|orange|red>. Default deep teal #0c4f4c + amber #ffb627.
    Primary must be dark (white text sits on it). Accent text flips automatically. */
 :root{--primary:#0c4f4c;--primary2:color-mix(in srgb,var(--primary) 72%,#000);--accent:#ffb627;--on-accent:#111418;--ink:#14201f;--mute:#56625f;--bg:#fff;--soft:#f3f5f2;--line:#dfe5e1;
- --fd:'Barlow Semi Condensed','Arial Narrow',sans-serif;--fb:Barlow,system-ui,sans-serif;--r:6px}
+ --fd:'Big Shoulders Display','Arial Narrow',sans-serif;--fb:Onest,system-ui,sans-serif;--r:6px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 var(--fb)}
 img{display:block;max-width:100%}
 a{color:inherit}
 h1,h2,h3{margin:0;line-height:1.1}
-h2{font:700 clamp(30px,3.6vw,44px)/1.08 var(--fb);letter-spacing:-.015em}
+h2{font:800 clamp(36px,4.4vw,56px)/1 var(--fd);letter-spacing:-.005em}
 h3{font:700 21px/1.2 var(--fb);letter-spacing:-.005em}
 p{margin:0 0 12px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,3.4vw,40px)}
@@ -218,7 +218,7 @@ p{margin:0 0 12px}
 
 /* dark call band */
 .callband{background:#121615;color:#fff;text-align:center;padding:clamp(54px,7vw,84px) 0 0}
-.callband h2{font:700 clamp(30px,3.8vw,46px)/1.1 var(--fb);margin-bottom:24px}
+.callband h2{font:800 clamp(38px,5vw,64px)/1 var(--fd);margin-bottom:24px}
 .callband .row{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap}
 .callband .num{font:800 clamp(34px,4.6vw,56px)/1 var(--fd);padding:14px 30px;min-height:auto}
 .callband .sign{color:#b9c3c1;margin:22px 0 clamp(40px,5vw,60px);font-size:17px}
@@ -332,6 +332,86 @@ footer .legal p{margin:0;max-width:760px}
  .nav.open{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:100%;background:var(--primary);padding:6px clamp(18px,3.4vw,40px) 14px;border-top:1px solid rgba(255,255,255,.15);box-shadow:0 14px 24px rgba(0,0,0,.25)}
  .nav.open a{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:18px}}
 @media (max-width:760px){.top .wrap{gap:12px}.mark small{display:none}.menu{padding:0;width:42px;height:42px;justify-content:center}.menu b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+
+/* ---- photo bands, gallery and motion (T13 v2) ---- */
+.photo-band{position:relative;overflow:hidden;isolation:isolate}
+.photo-band>.bg{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;z-index:-2;will-change:transform}
+.photo-band:after{content:"";position:absolute;inset:0;z-index:-1}
+.intro.photo-band{background:none}
+.intro.photo-band:after{background:linear-gradient(100deg,color-mix(in srgb,var(--primary) 94%,transparent) 0%,color-mix(in srgb,var(--primary) 82%,transparent) 55%,color-mix(in srgb,var(--primary) 45%,transparent) 100%)}
+.callband.photo-band{background:none}
+.callband.photo-band:after{background:linear-gradient(180deg,rgba(10,14,13,.5),rgba(10,14,13,.78))}
+/* hero: slow zoom + staggered headline */
+.hero>img{animation:kb 22s ease-out both}
+@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1)}}
+.fx .card{opacity:0;transform:translateY(30px)}
+.fx .loaded .card,.loaded .card{opacity:1;transform:none;transition:opacity .8s .15s,transform .8s .15s cubic-bezier(.2,.7,.2,1)}
+.card h1 .w{display:inline-block;opacity:0;transform:translateY(.5em)}
+.loaded .card h1 .w{opacity:1;transform:none;transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.loaded .card h1 .w:nth-child(1){transition-delay:.35s}.loaded .card h1 .w:nth-child(2){transition-delay:.45s}.loaded .card h1 .w:nth-child(3){transition-delay:.55s}.loaded .card h1 .w:nth-child(4){transition-delay:.65s}.loaded .card h1 .w:nth-child(5){transition-delay:.75s}
+.pagehero>img{animation:kb 18s ease-out both}
+/* tape measure runs in */
+.tape{background-position:-400px 0,-400px 0;animation:tape 1.6s .2s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes tape{to{background-position:0 0,0 0}}
+/* buttons: light sweep */
+.btn{position:relative;overflow:hidden}
+.btn:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover:after{left:130%}
+/* icon band: icons lift */
+.iconband svg{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.iconband a:hover svg{transform:translateY(-6px) rotate(-6deg)}
+/* service cards: photo wipe in, staggered */
+.svc article{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+.svc .pic img{clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.7,0,.2,1),transform .6s}
+.seen .svc article{opacity:1;transform:none}
+.seen .svc .pic img{clip-path:inset(0)}
+.seen .svc article:nth-child(2),.seen .svc article:nth-child(2) img{transition-delay:.12s}
+.seen .svc article:nth-child(3),.seen .svc article:nth-child(3) img{transition-delay:.24s}
+.seen .svc article:nth-child(4),.seen .svc article:nth-child(4) img{transition-delay:.36s}
+.seen .svc article:nth-child(5),.seen .svc article:nth-child(5) img{transition-delay:.48s}
+.seen .svc article:nth-child(6),.seen .svc article:nth-child(6) img{transition-delay:.6s}
+.svc article:hover{box-shadow:0 22px 40px -22px rgba(0,0,0,.35);transform:translateY(-4px)}
+.svc article:hover .pic img{transform:scale(1.05)}
+/* gallery marquee */
+.gallery{padding:clamp(64px,8vw,100px) 0 clamp(50px,6vw,70px);background:#fff;overflow:hidden}
+.ghead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:34px}
+.ghead h2{color:var(--primary)}.ghead p{max-width:420px;margin:0;color:var(--mute)}
+.marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:18px;width:max-content;animation:mq 60s linear infinite}
+.track .dup{display:contents}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(calc(-50% - 9px))}}
+.track figure{margin:0;position:relative;width:340px;height:420px;border-radius:var(--r);overflow:hidden;flex:none}
+.track figure:nth-child(even){height:360px;margin-top:30px}
+.track img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.track figure:hover img{transform:scale(1.06)}
+.track figcaption{position:absolute;left:12px;bottom:12px;background:var(--accent);color:var(--on-accent);font:700 14px var(--fb);padding:6px 11px;border-radius:4px}
+.gallery .note{margin-top:18px}
+/* why me: photo + tiles */
+.wsplit{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(36px,5vw,80px);align-items:center}
+.wpic{position:relative}
+.wpic img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);box-shadow:18px 18px 0 var(--accent)}
+.wpic .badge{position:absolute;left:-14px;bottom:34px;background:var(--primary);color:#cfe0dd;padding:14px 18px;border-radius:var(--r);font-size:14px;line-height:1.2;box-shadow:0 14px 30px -12px rgba(0,0,0,.4)}
+.wpic .badge b{display:block;font:800 26px/1 var(--fd);color:var(--accent)}
+.why .wtx h2{text-align:left}
+.why .wtx .sub{text-align:left;margin:12px 0 30px}
+.why .wtx .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 26px;justify-content:start}
+.why .wtx .tiles li{width:auto;max-width:none;text-align:left;display:grid;grid-template-columns:72px 1fr;gap:0 16px;align-items:start}
+.why .wtx .tiles .ring{width:72px;height:72px;border-width:5px;margin:0;grid-row:span 2}
+.why .wtx .tiles .ring svg{width:32px;height:32px}
+.why .wtx .tiles h3{font-size:22px;margin-top:6px}
+.why .wtx .tiles p{margin:2px 0 0;font-size:15.5px}
+.tiles .ring{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal:not(.seen) .tiles .ring{transform:rotate(-140deg) scale(.7)}
+.tiles li:hover .ring{transform:rotate(25deg)}
+/* expect + other photos: slow zoom on hover */
+.expect .photo{overflow:hidden}.expect .photo img{transition:transform 1.2s}.expect:hover .photo img{transform:scale(1.04)}
+.srow .pic img,.steps4 img{transition:transform .8s,clip-path 1s cubic-bezier(.7,0,.2,1)}
+.srow.reveal:not(.seen) .pic img,.steps4 .reveal:not(.seen) img{clip-path:inset(0 0 100% 0)}
+.srow:hover .pic img{transform:scale(1.04)}
+@media (max-width:900px){.wsplit{grid-template-columns:1fr}.wpic img{aspect-ratio:16/11;box-shadow:10px 10px 0 var(--accent)}.wpic .badge{left:12px}.why .wtx .tiles{grid-template-columns:1fr}.ghead{display:block}.ghead p{margin-top:10px}.track figure{width:250px;height:310px}.track figure:nth-child(even){height:270px}}
+@media (prefers-reduced-motion:reduce){.hero>img,.pagehero>img,.tape,.track{animation:none}.card,.card h1 .w,.svc article{opacity:1!important;transform:none!important}.svc .pic img,.srow .pic img,.steps4 img{clip-path:none!important}.marquee{overflow-x:auto}}
+
 /* mobile call bar */
 .bar{display:none}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
@@ -432,8 +512,8 @@ footer .legal p{margin:0;max-width:760px}
 
 </main>
 
-<section class="callband" id="contact">
- <div class="wrap">
+<section class="callband photo-band" id="contact"><img class="bg" data-par src="../bench.jpg" alt="">
+ <div class="wrap reveal">
   <h2>Got a job that’s been bugging you?</h2>
   <div class="row"><a class="btn acc num" href="tel:0408647297">0408 647 297</a></div>
   <p class="sign">You’ll get me on the other end, not a call centre. Talk soon.</p>
@@ -451,7 +531,7 @@ footer .legal p{margin:0;max-width:760px}
   <div><h4>Suburbs</h4><ul><li>Carseldine</li><li>Aspley</li><li>Bridgeman Downs</li><li>Fitzgibbon</li><li>Bracken Ridge</li><li>Chermside</li><li><a href="../contact/index.html#area">More suburbs</a></li></ul></div>
   <div><h4>Pages</h4><ul><li><a href="../index.html">Home</a></li><li><a href="../services/index.html">Services</a></li><li><a href="../our-process/index.html">Our Process</a></li><li><a href="../about/index.html">About</a></li><li><a href="../contact/index.html">Contact</a></li></ul></div>
  </div>
- <div class="legal"><p>Photos: Greyson Joralemon, Sleepline, charlesdeluvio, Jacob Walsh, Sasun Bughdaryan, David Schultz, TROY ALLEN, Valentina Giarre and Bolt Belts on Unsplash. Stock photos for this demo, to be swapped for the business’s own photos.</p><p>Website by Kingdom Business Australia</p></div>
+ <div class="legal"><p>Photos: Greyson Joralemon, Sleepline, charlesdeluvio, Jacob Walsh, Sasun Bughdaryan, David Schultz, TROY ALLEN, Valentina Giarre, Bolt Belts, Craft Kitties, Matt Adams, Annie Spratt, Karl Solano, Jean-Luc Benazet, Callum Hill and HENG YIN on Unsplash. Stock photos for this demo, to be swapped for the business’s own photos.</p><p>Website by Kingdom Business Australia</p></div>
 </div></footer>
 <div class="bar"><a class="btn acc" href="tel:0408647297">Call 0408 647 297</a></div>
 <script>
@@ -579,6 +659,13 @@ if(ag){const map=ag.querySelector('.mapsvg'),L=ag.querySelector('.leaders'),rows
  const hi=i=>{[rows,dots,[...L.children]].forEach(a=>a.forEach(e=>e.classList.toggle('on',+e.dataset.i===i)))};
  rows.forEach(r=>{r.addEventListener('mouseenter',()=>hi(+r.dataset.i));r.addEventListener('mouseleave',()=>hi(-1))});
  const ro=new ResizeObserver(draw);ro.observe(ag);addEventListener('load',draw);draw();}
+/* effects: parallax photo bands, hero entrance */
+document.documentElement.classList.add('fx');
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!rm){const par=[...document.querySelectorAll('[data-par]')];let tk=0;
+ const run=()=>{tk=0;const vh=innerHeight;par.forEach(im=>{const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const k=(r.top+r.height/2-vh/2)/vh;im.style.transform=`translate3d(0,${(k*-60).toFixed(1)}px,0)`})};
+ addEventListener('scroll',()=>{if(!tk){tk=requestAnimationFrame(run)}},{passive:true});run();}
+requestAnimationFrame(()=>document.body.classList.add('loaded'));
 const mb=document.querySelector('.menu'),nv=document.getElementById('nav');if(mb)mb.onclick=()=>{const o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
 document.querySelectorAll('[data-ck]').forEach(box=>{
  const cs=[...box.querySelectorAll('input[type=checkbox]')],bar=box.querySelector('.prog i'),n=box.querySelector('.count'),m=box.querySelector('.msg');
