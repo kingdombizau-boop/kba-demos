@@ -21,7 +21,8 @@
 :root{--primary:#0c4f4c;--primary2:color-mix(in srgb,var(--primary) 72%,#000);--accent:#ffb627;--on-accent:#111418;--ink:#14201f;--mute:#56625f;--bg:#fff;--soft:#f3f5f2;--line:#dfe5e1;
  --fd:'Big Shoulders Display','Arial Narrow',sans-serif;--fb:Onest,system-ui,sans-serif;--r:6px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 var(--fb)}
 img{display:block;max-width:100%}
 a{color:inherit}
@@ -412,6 +413,40 @@ footer .legal p{margin:0;max-width:760px}
 @media (max-width:900px){.wsplit{grid-template-columns:1fr}.wpic img{aspect-ratio:16/11;box-shadow:10px 10px 0 var(--accent)}.wpic .badge{left:12px}.why .wtx .tiles{grid-template-columns:1fr}.ghead{display:block}.ghead p{margin-top:10px}.track figure{width:250px;height:310px}.track figure:nth-child(even){height:270px}}
 @media (prefers-reduced-motion:reduce){.hero>img,.pagehero>img,.tape,.track{animation:none}.card,.card h1 .w,.svc article{opacity:1!important;transform:none!important}.svc .pic img,.srow .pic img,.steps4 img{clip-path:none!important}.marquee{overflow-x:auto}}
 
+
+/* Ready for me: photo job cards with a tape-measure progress bar (T13's own, not PREP-07) */
+.prep{background:linear-gradient(180deg,var(--soft),#fff)}
+.phead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.phead h2{color:var(--primary)}.phead .lead{color:var(--mute);max-width:560px;margin:12px 0 0}
+.pcount{text-align:right;line-height:1;color:var(--primary)}
+.pcount b{display:block;font:900 clamp(54px,6vw,84px)/.9 var(--fd);white-space:nowrap}
+.pcount span{font:700 14px var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.tapebar{display:flex;align-items:center;margin:30px 0 26px}
+.tapebar .case{width:54px;height:54px;flex:none;border-radius:12px;background:var(--primary);color:var(--accent);display:grid;place-items:center;font:900 28px var(--fd);box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--accent) 60%,transparent);position:relative;z-index:1}
+.tapebar .blade{flex:1;height:26px;background:#e3e9e7;border-radius:0 4px 4px 0;overflow:hidden;margin-left:-4px}
+.tapebar .blade i{display:block;height:100%;width:0;background:var(--accent);transition:width .6s cubic-bezier(.3,1.4,.5,1);
+ background-image:repeating-linear-gradient(90deg,rgba(0,0,0,.6) 0 1.5px,transparent 1.5px 10px),repeating-linear-gradient(90deg,rgba(0,0,0,.75) 0 2px,transparent 2px 50px);background-size:100% 8px,100% 14px;background-repeat:no-repeat}
+.pcards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.pc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;width:100%;height:100%;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
+.pc:hover{transform:translateY(-4px);box-shadow:0 18px 30px -18px rgba(0,0,0,.35)}
+.pc:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.ph2{position:relative;aspect-ratio:4/3;overflow:hidden;display:block}
+.ph2 img{width:100%;height:100%;object-fit:cover;filter:grayscale(.85) brightness(.95);transition:filter .5s,transform .6s}
+.pc:hover .ph2 img{transform:scale(1.05)}
+.stamp{position:absolute;right:10px;top:10px;font:900 22px/1 var(--fd);letter-spacing:.08em;text-transform:uppercase;color:var(--on-accent);background:var(--accent);padding:6px 10px;border-radius:4px;transform:rotate(-8deg) scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.pc .tx{padding:14px 16px 18px;display:grid;gap:6px}
+.pc b{font-size:17px;line-height:1.25}
+.pc .num{display:block;font:900 26px/1 var(--fd);color:var(--accent);-webkit-text-stroke:1px var(--primary);margin-bottom:4px}
+.pc small{color:var(--mute);font-size:14.5px;line-height:1.4}
+.pc[aria-pressed=true]{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary)}
+.pc[aria-pressed=true] .ph2 img{filter:none}
+.pc[aria-pressed=true] .stamp{transform:rotate(-8deg) scale(1)}
+.pfoot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:26px}
+.pfoot .msg{margin:0;font-weight:600;color:var(--primary)}
+.ready .pfoot .btn{background:var(--accent);color:var(--on-accent);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 30%,transparent)}
+@media (max-width:1080px){.pcards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.phead{align-items:flex-start}.pcount b{font-size:40px}.pcards li:last-child{grid-column:span 2}.pcards li:last-child .ph2{aspect-ratio:16/7}.pcards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pc .tx{padding:10px 12px 14px}.pc b{font-size:15.5px}.pc small{display:none}.tapebar .case{width:44px;height:44px;font-size:22px}}
+
 /* mobile call bar */
 .bar{display:none}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
@@ -659,6 +694,10 @@ if(!rm){const par=[...document.querySelectorAll('[data-par]')];let tk=0;
  addEventListener('scroll',()=>{if(!tk){tk=requestAnimationFrame(run)}},{passive:true});run();}
 requestAnimationFrame(()=>document.body.classList.add('loaded'));
 const mb=document.querySelector('.menu'),nv=document.getElementById('nav');if(mb)mb.onclick=()=>{const o=nv.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
+document.querySelectorAll('[data-ready]').forEach(box=>{const bs=[...box.querySelectorAll('.pc')],bl=box.querySelector('.blade i'),n=box.querySelector('.count'),m=box.querySelector('.msg');
+ const up=()=>{const k=bs.filter(b=>b.getAttribute('aria-pressed')==='true').length;bl.style.width=(k/bs.length*100)+'%';n.textContent=`${k} of ${bs.length}`;box.classList.toggle('ready',k===bs.length);
+  m.textContent=k===bs.length?'Perfect, you’re all set. Give me a ring.':k?`${bs.length-k} to go. Nearly there.`:'Tap a card when it’s done.'};
+ bs.forEach(b=>b.addEventListener('click',()=>{b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));up()}));up();});
 document.querySelectorAll('[data-ck]').forEach(box=>{
  const cs=[...box.querySelectorAll('input[type=checkbox]')],bar=box.querySelector('.prog i'),n=box.querySelector('.count'),m=box.querySelector('.msg');
  const up=()=>{const k=cs.filter(c=>c.checked).length;bar.style.width=(k/cs.length*100)+'%';n.textContent=`${k} of ${cs.length} ready`;
