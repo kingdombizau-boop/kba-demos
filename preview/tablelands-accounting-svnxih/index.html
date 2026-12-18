@@ -511,6 +511,7 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.h-rise{opacity:1;transform:none}}
 .tolink{color:var(--navy,#092644);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;white-space:nowrap}.tolink:hover{color:#84913B}
+.readyhint{display:flex;gap:12px;align-items:flex-start;margin-top:18px;padding:14px 16px;border:1.5px dashed #84913B;border-radius:12px;background:rgba(132,145,59,.08);color:#2A3A1A;font-size:.95rem;line-height:1.5;max-height:200px;transition:opacity .4s,max-height .4s,margin .4s,padding .4s}.readyhint svg{width:22px;height:22px;flex:none;color:#84913B;margin-top:1px}.readyhint.off{opacity:0;max-height:0;margin-top:0;padding-top:0;padding-bottom:0;border-width:0;overflow:hidden}
 </style>
 </head>
 <body>
@@ -853,6 +854,7 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
         <p class="lede">Tick things off as you find them. Don't worry if you can't find everything, bring what you have and we'll work out the rest together.</p>
         <div class="progressline"><i id="pl"></i></div>
         <small id="pltext" style="color:var(--muted)">0 of 6 ready</small>
+        <div class="readyhint" id="rhint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v4M16 2v4M3 9h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg><span>Tick all 6 and you're ready to book. Your <b>Book an appointment</b> button will appear right here.</span></div>
         <div class="ready" id="ready"><a class="btn btn-olive" href="#/contact">You're all set. Book an appointment <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </div>
       <div class="checklist rv d1" id="checklist">
@@ -1169,7 +1171,7 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
   window.addEventListener('resize',function(){go(ri)});startAuto();
   // checklist
   var cbs=document.querySelectorAll('#checklist input');
-  cbs.forEach(function(c){c.addEventListener('change',function(){var n=[].filter.call(cbs,function(x){return x.checked}).length;document.getElementById('pl').style.width=(n/cbs.length*100)+'%';document.getElementById('pltext').textContent=n+' of '+cbs.length+' ready';document.getElementById('ready').classList.toggle('on',n===cbs.length)})});
+  cbs.forEach(function(c){c.addEventListener('change',function(){var n=[].filter.call(cbs,function(x){return x.checked}).length;document.getElementById('pl').style.width=(n/cbs.length*100)+'%';document.getElementById('pltext').textContent=n+' of '+cbs.length+' ready';document.getElementById('ready').classList.toggle('on',n===cbs.length);document.getElementById('rhint').classList.toggle('off',n===cbs.length)})});
   // booking preview
   function pick(id){var bs=document.querySelectorAll('#'+id+' button');bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.classList.remove('on')});b.classList.add('on');upd()})})}
   pick('types');pick('who2');
