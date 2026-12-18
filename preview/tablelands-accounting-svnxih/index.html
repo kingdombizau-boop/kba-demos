@@ -61,7 +61,7 @@ p{margin:0 0 1em}
 .hdr{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .35s, box-shadow .35s, padding .35s;padding:20px 0}
 .hdr .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:1320px}
 .hdr .logo img{height:54px;width:auto;transition:height .35s}
-.hdr nav{display:flex;align-items:center;gap:30px}
+.hdr nav{display:flex;align-items:center;gap:26px}
 .hdr nav a.nl{color:#fff;text-decoration:none;font-weight:500;font-size:.96rem;position:relative;padding:6px 0;opacity:.9}
 .hdr nav a.nl::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--olive);transition:right .3s}
 .hdr nav a.nl:hover::after,.hdr nav a.nl.on::after{right:0}
@@ -324,6 +324,7 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"";position:absolute;right:6px;top:50%;width:14px;height:14px;border-right:2px solid var(--olive);border-bottom:2px solid var(--olive);transform:translateY(-70%) rotate(45deg);transition:transform .3s}
 .faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq details p a{color:var(--forest);font-weight:600}
 .faq details p{color:var(--muted);padding-right:50px;margin-bottom:22px}
 
 /* about */
@@ -438,7 +439,8 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
 .calcteaser + .sec{padding-top:40px}
 .teaser{background:var(--char);color:#fff;border-radius:24px;padding:40px 44px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
 .teaser h3{font-size:1.8rem;margin-bottom:6px}.teaser p{margin:0;color:rgba(255,255,255,.75)}
-@media (max-width:1100px){.hdr nav{gap:22px}}
+@media (max-width:1240px){.hdr nav{gap:18px}.hdr nav a.nl{font-size:.92rem}.hdr .btn{padding:13px 20px}}
+@media (max-width:1060px){.hdr nav .nl,.hdr .dd{display:none}.burger{display:block}}
 /* mobile bar */
 .mbar{display:none}
 .mnav{position:fixed;inset:0;background:var(--char2);z-index:60;display:flex;flex-direction:column;justify-content:center;overflow-y:auto;padding:40px;gap:8px;transform:translateY(-100%);transition:transform .5s cubic-bezier(.65,0,.25,1)}
@@ -526,6 +528,7 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
       </div>
       <a class="nl" href="#/process" data-nav="process">Our process</a>
       <a class="nl" href="#/calculator" data-nav="calculator">Tax calculator</a>
+      <a class="nl" href="#/faqs" data-nav="faqs">FAQs</a>
       <a class="nl" href="#/about" data-nav="about">About</a>
       <a class="nl" href="#/contact" data-nav="contact">Contact</a>
       <a class="btn btn-olive" href="#/contact">Book an appointment</a>
@@ -535,7 +538,7 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
 </header>
 <div class="mnav" id="mnav">
   <button class="close" aria-label="Close menu" id="mclose">&times;</button>
-  <a href="#/">Home</a><a href="#/services">Services</a><div class="msub"><a href="#/services/individual">Individual tax returns</a><a href="#/services/business">Business and sole trader tax</a><a href="#/services/bas">Business activity statements</a><a href="#/services/advice">Tax planning and advice</a></div><a href="#/process">Our process</a><a href="#/calculator">Tax calculator</a><a href="#/about">About</a><a href="#/contact">Contact</a>
+  <a href="#/">Home</a><a href="#/services">Services</a><div class="msub"><a href="#/services/individual">Individual tax returns</a><a href="#/services/business">Business and sole trader tax</a><a href="#/services/bas">Business activity statements</a><a href="#/services/advice">Tax planning and advice</a></div><a href="#/process">Our process</a><a href="#/calculator">Tax calculator</a><a href="#/faqs">FAQs</a><a href="#/about">About</a><a href="#/contact">Contact</a>
   <a class="btn btn-olive" href="#/contact" style="font-family:var(--sans);font-size:1rem;margin-top:20px;align-self:flex-start">Book an appointment</a>
 </div>
 
@@ -876,19 +879,6 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
       </div>
     </div>
   </section>
-  <section class="sec topo" style="padding-top:40px">
-    <div class="wrap">
-      <div class="rv" style="text-align:center;margin-bottom:40px"><div class="eyebrow" style="justify-content:center">Questions</div><h2>Good to know.</h2></div>
-      <div class="faq rv d1">
-        <details open><summary>Do I need an appointment?</summary><p>Yes. We work by appointment only, so you get our full attention. Book online at a time that suits you.</p></details>
-        <details><summary>I've lost some of my receipts. Can you still help?</summary><p>Yes. Bring what you have and we'll talk through what can be done with it.</p></details>
-        <details><summary>I haven't lodged for a few years. Am I in trouble?</summary><p>The best thing you can do is get started. We'll work out which years are outstanding and help you catch up, one year at a time.</p></details>
-        <details><summary>Do I have to come into the office?</summary><p>You're very welcome at 1 Jack Street, Atherton. If you're further away, we can work with you online from anywhere in Australia.</p></details>
-        <details><summary>Is it safe to give you my tax file number?</summary><p>Yes. New clients fill in our secure online form after booking, and your details go straight into our secure client system. We'll never ask you to email your tax file number.</p></details>
-        <details><summary>Can you talk to the ATO for me?</summary><p>Yes. As a registered tax agent (26380428), we can deal with the ATO on your behalf.</p></details>
-      </div>
-    </div>
-  </section>
   <section class="band">
     <div class="bg" data-par></div>
     <div class="wrap rv"><h2>Ready when you are.</h2><p>Book a time that suits you, and bring whatever you've got.</p><div class="ctas"><a class="btn btn-olive" href="#/contact">Book an appointment</a><a class="btn btn-ghost" href="#/calculator">Try the tax calculator</a></div></div>
@@ -939,6 +929,40 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
   <section class="band">
     <div class="bg" data-par></div>
     <div class="wrap rv"><h2>Want the real number?</h2><p>Book a time and we'll work out your actual result, with every deduction you're entitled to checked properly.</p><div class="ctas"><a class="btn btn-olive" href="#/contact">Book an appointment</a></div></div>
+  </section>
+</main>
+
+<!-- ================= FAQS ================= -->
+<main class="page" id="p-faqs" data-page="faqs">
+  <section class="phero" style="min-height:58vh">
+    <div class="bg" style="background-image:url(img/hero.jpg);background-position:center 65%"></div>
+    <div class="wrap">
+      <div class="crumbs"><a href="#/">Home</a> / FAQs</div>
+      <div class="eyebrow">FAQs</div>
+      <h1>Good questions, <em>plain answers.</em></h1>
+      <p>Everything people usually ask before their first appointment.</p>
+    </div>
+  </section>
+  <section class="sec topo grain">
+    <div class="wrap">
+      <div class="rv" style="text-align:center;margin-bottom:40px"><div class="eyebrow" style="justify-content:center">Questions</div><h2>Common questions.</h2></div>
+      <div class="faq rv d1">
+        <details open><summary>Do I need an appointment?</summary><p>Yes. We work by appointment only, so you get our full attention. Book online at a time that suits you.</p></details>
+        <details><summary>I've lost some of my receipts. Can you still help?</summary><p>Yes. Bring what you have and we'll talk through what can be done with it.</p></details>
+        <details><summary>I haven't lodged for a few years. Am I in trouble?</summary><p>The best thing you can do is get started. We'll work out which years are outstanding and help you catch up, one year at a time.</p></details>
+        <details><summary>Do I have to come into the office?</summary><p>You're very welcome at 1 Jack Street, Atherton. If you're further away, we can work with you online from anywhere in Australia.</p></details>
+        <details><summary>Is it safe to give you my tax file number?</summary><p>Yes. New clients fill in our secure online form after booking, and your details go straight into our secure client system. We'll never ask you to email your tax file number.</p></details>
+        <details><summary>Can you talk to the ATO for me?</summary><p>Yes. As a registered tax agent (26380428), we can deal with the ATO on your behalf.</p></details>
+        <details><summary>How do I book an appointment?</summary><p>Choose a time on our <a href="#/contact">booking page</a>. Once you've booked, you'll get a confirmation and, if you're new to us, a link to our secure online client form.</p></details>
+        <details><summary>What should I bring to my appointment?</summary><p>Photo ID, your income details, receipts and any letters from the ATO. Our <a href="#/process">process page</a> has a handy checklist you can tick off.</p></details>
+        <details><summary>Do you only do individual tax returns?</summary><p>Individual tax returns are our focus, and we also look after business and sole trader tax, BAS, and tax planning and advice. See our <a href="#/services">services</a>.</p></details>
+        <details><summary>How accurate is the tax calculator?</summary><p>It's a rough guide only, using the ATO's published resident tax rates. It's worked out before we've looked at your situation, so your actual result may be different. Book an appointment for the real number.</p></details>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="bg" data-par></div>
+    <div class="wrap rv"><h2>Still wondering about something?</h2><p>Book a time and ask us in person. No question is too small.</p><div class="ctas"><a class="btn btn-olive" href="#/contact">Book an appointment</a><a class="btn btn-ghost" href="#/calculator">Try the tax calculator</a></div></div>
   </section>
 </main>
 
@@ -1078,7 +1102,7 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
         <p>Tax returns, business tax, BAS and advice for Atherton, the Tablelands and Australia-wide.</p>
         <div class="badges"><img class="ca" src="img/ca-badge.png" alt="Chartered Accountant"><img class="tpb" src="img/tpb-white.png" alt="Registered Tax Agent 26380428"></div>
       </div>
-      <div><h4>Pages</h4><ul><li><a href="#/">Home</a></li><li><a href="#/services">Services</a></li><li><a href="#/process">Our process</a></li><li><a href="#/calculator">Tax calculator</a></li><li><a href="#/about">About</a></li><li><a href="#/contact">Contact</a></li></ul></div>
+      <div><h4>Pages</h4><ul><li><a href="#/">Home</a></li><li><a href="#/services">Services</a></li><li><a href="#/process">Our process</a></li><li><a href="#/calculator">Tax calculator</a></li><li><a href="#/faqs">FAQs</a></li><li><a href="#/about">About</a></li><li><a href="#/contact">Contact</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="#/contact">Book an appointment</a></li><li><a href="mailto:admin@tablelandsaccounting.com.au">admin@tablelandsaccounting.com.au</a></li><li>1 Jack Street, Atherton QLD 4883</li><li>Mon to Fri, 9am to 5pm</li></ul></div>
       <div><h4>Follow</h4><ul><li><a href="https://www.facebook.com/profile.php?id=61593371110672" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=Tablelands+Accounting+Atherton" target="_blank" rel="noopener">Google</a></li></ul><h4 style="margin-top:26px">Registration</h4><ul><li>ABN 95 700 686 264</li><li>Tax Agent 26380428</li></ul></div>
     </div>
@@ -1093,7 +1117,7 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
 
 <script>
 (function(){
-  var pages=['home','services','process','calculator','about','contact'];
+  var pages=['home','services','process','calculator','faqs','about','contact'];
   var hdr=document.getElementById('hdr');
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
   function observe(root){root.querySelectorAll('.rv,.step,.vstep,.card').forEach(function(el){if(!el.classList.contains('vis'))io.observe(el)})}
