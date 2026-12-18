@@ -392,6 +392,35 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
 .areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .areas span{background:var(--sage);color:var(--forest);border-radius:999px;padding:6px 14px;font-size:.88rem;font-weight:500}
 
+.ready{max-height:0;overflow:hidden;opacity:0;transform:translateY(10px);transition:max-height .5s, opacity .5s, transform .5s}
+.ready.on{max-height:140px;opacity:1;transform:none;margin-top:10px;padding:12px 20px 30px 0}
+.ready .btn{box-shadow:0 12px 30px rgba(132,145,59,.35);animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.85)}to{transform:scale(1)}}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.calc>*{min-width:0}
+.warn{background:#fff7df;border:1px solid #e9d9a3;border-radius:14px;padding:18px 20px;font-size:.92rem;color:#4b4430;margin-top:10px}
+.warn b{display:block;margin-bottom:4px;color:#3b3422}
+.warn a{color:var(--forest);font-weight:600}
+.calcbox{background:#fff;border-radius:22px;padding:32px;box-shadow:0 30px 80px rgba(29,31,33,.10)}
+.fld{display:block;margin-bottom:18px}
+.fld span{display:block;font-weight:600;font-size:.95rem}
+.fld small{display:block;color:var(--muted);font-size:.82rem;margin-bottom:6px}
+.fld select,.money{width:100%;margin-top:6px;border:1.5px solid #d9d5c7;border-radius:12px;background:var(--paper);font:500 16px var(--sans);color:var(--ink)}
+.fld select{padding:13px 14px}
+.money{display:flex;align-items:center;padding:0 14px}
+.money i{font-style:normal;color:var(--muted);margin-right:6px}
+.money input{flex:1;min-width:0;border:0;background:none;font:500 16px var(--sans);padding:13px 0;color:var(--ink);outline:none}
+.fld select:focus,.money:focus-within{border-color:var(--olive);outline:2px solid rgba(132,145,59,.25)}
+.res{background:var(--char);color:#fff;border-radius:16px;padding:20px 22px;margin-top:8px}
+.rrow{display:flex;justify-content:space-between;padding:6px 0;font-size:.92rem;color:rgba(255,255,255,.78);font-variant-numeric:tabular-nums}
+.rrow b{font-weight:500;color:#fff}
+.rrow.tot{border-top:1px solid rgba(255,255,255,.15);margin-top:6px;padding-top:12px;font-size:1rem;color:#fff}
+.rrow.tot b{font-family:var(--serif);font-size:1.3rem}
+.out{margin-top:12px;background:rgba(255,255,255,.07);border-radius:10px;padding:12px 14px;font-size:.95rem}
+.out b{font-family:var(--serif);font-size:1.5rem;display:block;font-weight:500}
+.out.good b{color:#c3cc8a}.out.owe b{color:#f0c48a}
+.fine{font-size:.78rem;color:var(--muted);margin:14px 0 0}
+@media (max-width:900px){.calc{grid-template-columns:1fr;gap:30px}.calcbox{padding:24px 20px}}
 /* mobile bar */
 .mbar{display:none}
 .mnav{position:fixed;inset:0;background:var(--char2);z-index:60;display:flex;flex-direction:column;justify-content:center;padding:40px;gap:8px;transform:translateY(-100%);transition:transform .5s cubic-bezier(.65,0,.25,1)}
@@ -776,7 +805,7 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
     <div class="wrap">
       <div class="vsteps">
         <div class="vstep rv"><div class="dot">1</div><div><h3>Book your appointment</h3><p>Pick a time online that suits you. We work by appointment only, so when you're with us, you have our full attention.</p><span class="chip">Book online</span><span class="chip">Mon to Fri, 9 to 5</span></div></div>
-        <div class="vstep rv"><div class="dot">2</div><div><h3>Fill in our new client form</h3><p>If you're new to us, fill in our client information form before you come in, or bring it with you. It saves time on the day.</p><span class="chip">New clients</span></div></div>
+        <div class="vstep rv"><div class="dot">2</div><div><h3>Fill in our secure online form</h3><p>If you're new to us, we'll send you a link to our secure online new client form as soon as you book. It only takes a few minutes and saves time on the day.</p><span class="chip">New clients</span></div></div>
         <div class="vstep rv"><div class="dot">3</div><div><h3>Come in with your paperwork</h3><p>Bring whatever you've got, in whatever state it's in. We'll go through it with you and note anything else we need.</p><span class="chip">Jack Street, Atherton</span><span class="chip">Or online</span></div></div>
         <div class="vstep rv"><div class="dot">4</div><div><h3>We prepare and check your return</h3><p>We put everything together, check it carefully, and get in touch if something's missing or unclear.</p></div></div>
         <div class="vstep rv" style="padding-bottom:0"><div class="dot">5</div><div><h3>We explain it, you sign, we lodge</h3><p>We take you through your return in plain English before anything goes to the ATO. Once you're happy, we lodge it for you.</p><span class="chip">No surprises</span></div></div>
@@ -791,6 +820,7 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
         <p class="lede">Tick things off as you find them. Don't worry if you can't find everything, bring what you have and we'll work out the rest together.</p>
         <div class="progressline"><i id="pl"></i></div>
         <small id="pltext" style="color:var(--muted)">0 of 6 ready</small>
+        <div class="ready" id="ready"><a class="btn btn-olive" href="#/contact">You're all set. Book an appointment <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
       </div>
       <div class="checklist rv d1" id="checklist">
         <label><input type="checkbox"><span><b>Photo ID</b><small>Driver's licence or passport</small></span></label>
@@ -802,15 +832,45 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
       </div>
     </div>
   </section>
+  <section class="sec grain calc-sec" id="estimate">
+    <div class="wrap calc">
+      <div class="rv">
+        <div class="eyebrow">Tax estimate</div>
+        <h2>Ballpark your tax.</h2>
+        <p class="lede">A quick guide to what you might pay, or get back, using the ATO's published tax rates. Enter your yearly figures.</p>
+        <div class="warn"><b>Rough guide only.</b> This uses the ATO's published resident tax rates, the 2% Medicare levy and the low income tax offset. It is not advice and is worked out before Tablelands Accounting has looked at your situation or done any work for you. Your actual result may be quite different. You can also use the <a href="https://www.ato.gov.au/calculators-and-tools/simple-tax-calculator/" target="_blank" rel="noopener">ATO's own simple tax calculator</a>.</div>
+      </div>
+      <form class="calcbox rv d1" id="calc" novalidate>
+        <label class="fld"><span>Financial year</span>
+          <select id="c-yr"><option value="2526">2025–26 (the return you lodge now)</option><option value="2627">2026–27 (this year, to 30 June 2027)</option></select></label>
+        <label class="fld"><span>Income before tax</span><small>Wages, plus interest and other income</small>
+          <div class="money"><i>$</i><input id="c-inc" inputmode="decimal" placeholder="65,000" autocomplete="off"></div></label>
+        <label class="fld"><span>Work deductions</span><small>Optional. Your best guess</small>
+          <div class="money"><i>$</i><input id="c-ded" inputmode="decimal" placeholder="0" autocomplete="off"></div></label>
+        <label class="fld"><span>Tax already taken out</span><small>From your income statement or payslips</small>
+          <div class="money"><i>$</i><input id="c-wh" inputmode="decimal" placeholder="12,000" autocomplete="off"></div></label>
+        <div class="res" id="c-res" aria-live="polite">
+          <div class="rrow"><span>Taxable income</span><b id="r-ti">$0</b></div>
+          <div class="rrow"><span>Income tax</span><b id="r-tax">$0</b></div>
+          <div class="rrow"><span>Low income tax offset</span><b id="r-lito">$0</b></div>
+          <div class="rrow"><span>Medicare levy (2%)</span><b id="r-ml">$0</b></div>
+          <div class="rrow tot"><span>Estimated tax for the year</span><b id="r-tot">$0</b></div>
+          <div class="out" id="r-out">Enter your figures to see an estimate.</div>
+        </div>
+        <a class="btn btn-olive" href="#/contact" style="width:100%;justify-content:center;margin-top:16px">Get the real number. Book an appointment</a>
+        <p class="fine">Estimate based on ATO resident individual tax rates for the year chosen. Excludes the Medicare levy surcharge, HELP repayments, other offsets and non-resident rates. Not tax advice.</p>
+      </form>
+    </div>
+  </section>
   <section class="sec grain">
     <div class="wrap">
       <div class="formcard rv">
         <div class="doc" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <div>
-          <h3>New client? Start with our client information form.</h3>
-          <p>Fill it in on your computer or print it and write on it, then bring it to your appointment.</p>
-          <div class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Your tax file number is sensitive. Please don't email it to us. Bring the form in person, or we'll call you to take it over the phone.</span></div>
-          <a class="btn btn-olive" href="files/tablelands-accounting-client-information-form.docx" download>Download the form (Word)</a>
+          <h3>New client? Our secure online form comes to you.</h3>
+          <p>Once you book, we'll send you a link to our secure online new client form. Fill it in on your phone or computer before your appointment, so we're ready for you on the day.</p>
+          <div class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Your details go straight into our secure client system. We'll never ask you to email your tax file number.</span></div>
+          <a class="btn btn-olive" href="#/contact">Book an appointment</a>
         </div>
       </div>
     </div>
@@ -823,7 +883,7 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
         <details><summary>I've lost some of my receipts. Can you still help?</summary><p>Yes. Bring what you have and we'll talk through what can be done with it.</p></details>
         <details><summary>I haven't lodged for a few years. Am I in trouble?</summary><p>The best thing you can do is get started. We'll work out which years are outstanding and help you catch up, one year at a time.</p></details>
         <details><summary>Do I have to come into the office?</summary><p>You're very welcome at 1 Jack Street, Atherton. If you're further away, we can work with you online from anywhere in Australia.</p></details>
-        <details><summary>Is it safe to give you my tax file number?</summary><p>We treat your details with care. Please don't send your tax file number by email. Bring it in person, or we'll call you to take it over the phone.</p></details>
+        <details><summary>Is it safe to give you my tax file number?</summary><p>Yes. New clients fill in our secure online form after booking, and your details go straight into our secure client system. We'll never ask you to email your tax file number.</p></details>
         <details><summary>Can you talk to the ATO for me?</summary><p>Yes. As a registered tax agent (26380428), we can deal with the ATO on your behalf.</p></details>
       </div>
     </div>
@@ -943,10 +1003,10 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
       <div class="formcard rv">
         <div class="doc" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <div>
-          <h3>New client? Download our client information form.</h3>
-          <p>Fill it in before your appointment to save time on the day.</p>
-          <div class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Please don't email your tax file number. Bring the form in person, or we'll call you to take it over the phone.</span></div>
-          <a class="btn btn-olive" href="files/tablelands-accounting-client-information-form.docx" download>Download the form (Word)</a>
+          <h3>New client? Your secure online form arrives after you book.</h3>
+          <p>When your booking is confirmed, we'll send you a link to our secure online new client form. Fill it in before your appointment and we'll be ready to start.</p>
+          <div class="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Your details go straight into our secure client system. We'll never ask you to email your tax file number.</span></div>
+          <div class="pv" style="background:rgba(255,255,255,.06);color:rgba(255,255,255,.7);margin:0">Preview: at launch this automated form is sent by the CRM after each booking.</div>
         </div>
       </div>
     </div>
@@ -1031,7 +1091,7 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
   window.addEventListener('resize',function(){go(ri)});startAuto();
   // checklist
   var cbs=document.querySelectorAll('#checklist input');
-  cbs.forEach(function(c){c.addEventListener('change',function(){var n=[].filter.call(cbs,function(x){return x.checked}).length;document.getElementById('pl').style.width=(n/cbs.length*100)+'%';document.getElementById('pltext').textContent=n+' of '+cbs.length+' ready'+(n===cbs.length?'. You\'re all set!':'')})});
+  cbs.forEach(function(c){c.addEventListener('change',function(){var n=[].filter.call(cbs,function(x){return x.checked}).length;document.getElementById('pl').style.width=(n/cbs.length*100)+'%';document.getElementById('pltext').textContent=n+' of '+cbs.length+' ready';document.getElementById('ready').classList.toggle('on',n===cbs.length)})});
   // booking preview
   function pick(id){var bs=document.querySelectorAll('#'+id+' button');bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.classList.remove('on')});b.classList.add('on');upd()})})}
   pick('types');pick('who2');
@@ -1044,6 +1104,23 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
   cal.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){cal.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');sel=b;upd()})});
   function upd(){var g=document.getElementById('bookgo');if(!sel){g.textContent='Choose a time above';return}var dd=days[+sel.dataset.d];var ty=document.querySelector('#types .on').firstChild.textContent;g.textContent='Book '+ty.toLowerCase()+', '+dd.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'short'})+' at '+sel.dataset.t;}
   document.querySelectorAll('[data-type]').forEach(function(a){a.addEventListener('click',function(){var t=a.dataset.type;setTimeout(function(){document.querySelectorAll('#types button').forEach(function(b){b.classList.toggle('on',b.firstChild.textContent===t||(t==='Business or sole trader'&&b.firstChild.textContent==='Business or sole trader'))});upd()},50)})});
+  // tax estimate (ATO resident rates)
+  var R={'2526':[[18200,0],[45000,.16],[135000,.30],[190000,.37],[Infinity,.45]],'2627':[[18200,0],[45000,.15],[135000,.30],[190000,.37],[Infinity,.45]]};
+  function num(id){var v=(document.getElementById(id).value||'').replace(/[^0-9.]/g,'');return v?parseFloat(v):0}
+  function fm(n){return '$'+Math.round(n).toLocaleString('en-AU')}
+  function taxOn(ti,br){var t=0,lo=0;br.forEach(function(b){if(ti>lo){t+=(Math.min(ti,b[0])-lo)*b[1]}lo=b[0]});return t}
+  function lito(ti){if(ti<=37500)return 700;if(ti<=45000)return 700-(ti-37500)*.05;if(ti<=66667)return 325-(ti-45000)*.015;return 0}
+  function calc(){var inc=num('c-inc'),ded=num('c-ded'),wh=num('c-wh'),yr=document.getElementById('c-yr').value;
+    var ti=Math.max(0,inc-ded),tax=taxOn(ti,R[yr]),lo=Math.min(lito(ti),tax),ml=ti>0?ti*.02:0,tot=Math.max(0,tax-lo)+ml;
+    document.getElementById('r-ti').textContent=fm(ti);document.getElementById('r-tax').textContent=fm(tax);
+    document.getElementById('r-lito').textContent=lo?('−'+fm(lo)):'$0';document.getElementById('r-ml').textContent=fm(ml);document.getElementById('r-tot').textContent=fm(tot);
+    var o=document.getElementById('r-out');
+    if(!inc){o.className='out';o.textContent='Enter your figures to see an estimate.';return}
+    if(!wh){o.className='out';o.innerHTML='Add the tax already taken out to see if you might get money back.';return}
+    var d=wh-tot;o.className='out '+(d>=0?'good':'owe');
+    o.innerHTML=(d>=0?'Possible refund':'You might owe')+'<b>about '+fm(Math.abs(d))+'</b>';}
+  ['c-inc','c-ded','c-wh','c-yr'].forEach(function(id){document.getElementById(id).addEventListener('input',calc)});
+  document.getElementById('calc').addEventListener('submit',function(e){e.preventDefault()});
   document.getElementById('yr').textContent=new Date().getFullYear();
   route();
 })();
