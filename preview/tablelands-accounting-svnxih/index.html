@@ -571,7 +571,7 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
               <div><h4>What we'll do</h4><ul><li>Look at how your business is set up</li><li>Explain GST and BAS for your situation</li><li>Prepare your BAS and tax returns</li><li>Plan ahead for tax time</li></ul></div>
               <div><h4>Bring along</h4><ul><li>Your ABN (if you have one)</li><li>Invoices and expenses so far</li><li>Any questions, big or small</li></ul></div>
             </div>
-            <div class="go"><a class="btn btn-dark" href="#/services">See business services</a></div>
+            <div class="go"><a class="btn btn-dark" href="#/services/business">See business services</a></div>
           </div>
           <div class="ans">
             <h3>Done right, without the stress.</h3>
@@ -595,20 +595,20 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
         <p class="lede rv d1">Individual tax returns are our focus. When your situation grows, we're ready for that too.</p>
       </div>
       <div class="cards rv d2">
-        <a class="card feat" href="#/services">
+        <a class="card feat" href="#/services/individual">
           <div class="bars"><i></i><i></i><i></i></div>
           <span class="num">01 · Our focus</span>
           <h3>Individual tax returns</h3>
           <p>For wage earners, retirees and anyone with a bit extra going on. Shoeboxes, overdue years and ATO letters all welcome.</p>
           <span class="more">Find out more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="card" href="#/services">
+        <a class="card" href="#/services/business">
           <span class="num">02</span>
           <h3>Business, sole trader tax and BAS</h3>
           <p>Tax returns and business activity statements for sole traders and small businesses across the Tablelands.</p>
           <span class="more">Find out more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
-        <a class="card" href="#/services">
+        <a class="card" href="#/services/advice">
           <span class="num">03</span>
           <h3>Tax planning and business advice</h3>
           <p>Plan ahead rather than react at tax time, with practical advice and business planning that suits your goals.</p>
@@ -696,7 +696,7 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
   </section>
   <section class="sec grain" style="padding-top:40px">
     <div class="wrap">
-      <div class="svcrow featured rv">
+      <div class="svcrow featured rv" id="individual">
         <div>
           <span class="tagline">Our focus</span>
           <div class="idx">01</div>
@@ -710,7 +710,7 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
           <a class="btn btn-olive" href="#/contact" data-type="Individual tax return">Book a tax return appointment</a>
         </div>
       </div>
-      <div class="svcrow rv">
+      <div class="svcrow rv" id="business">
         <div>
           <div class="idx">02</div>
           <h2>Business and sole trader tax</h2>
@@ -723,7 +723,7 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
           <a class="btn btn-dark" href="#/contact" data-type="Business or sole trader">Book a business appointment</a>
         </div>
       </div>
-      <div class="svcrow rv">
+      <div class="svcrow rv" id="bas">
         <div>
           <div class="idx">03</div>
           <h2>Business activity statements (BAS)</h2>
@@ -736,7 +736,7 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
           <a class="btn btn-dark" href="#/contact" data-type="Business or sole trader">Talk to us about BAS</a>
         </div>
       </div>
-      <div class="svcrow rv">
+      <div class="svcrow rv" id="advice">
         <div>
           <div class="idx">04</div>
           <h2>Tax planning and business advice</h2>
@@ -991,7 +991,8 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
   function observe(root){root.querySelectorAll('.rv,.step,.vstep,.card').forEach(function(el){if(!el.classList.contains('vis'))io.observe(el)})}
   observe(document);
   function route(){
-    var h=(location.hash||'#/').replace(/^#\/?/,'').split('?')[0];
+    var seg=(location.hash||'#/').replace(/^#\/?/,'').split('?')[0].split('/');
+    var h=seg[0],anc=seg[1]||'';
     if(pages.indexOf(h)<0)h='home';
     document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('show',p.dataset.page===h)});
     document.querySelectorAll('[data-nav]').forEach(function(a){a.classList.toggle('on',a.dataset.nav===h)});
@@ -1001,6 +1002,8 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
     cur.querySelectorAll('.rv,.step,.vstep,.card').forEach(function(el){el.classList.remove('vis');io.observe(el)});
     document.title=(h==='home'?'Tablelands Accounting | Tax accountants in Atherton, Far North Queensland':(cur.querySelector('h1').textContent.replace(/\s+/g,' ').trim()+' | Tablelands Accounting'));
     if(h==='home')runBox();
+    var t=anc&&document.getElementById(anc);
+    if(t&&cur.contains(t)){t.classList.add('vis');setTimeout(function(){window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-90,behavior:'smooth'})},120)}
   }
   window.addEventListener('hashchange',route);
   function onScroll(){hdr.classList.toggle('solid',window.scrollY>40);
