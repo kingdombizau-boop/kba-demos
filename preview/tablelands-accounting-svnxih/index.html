@@ -434,7 +434,8 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
 .ddm small{color:var(--muted);font-size:.82rem}
 .msub{display:flex;flex-direction:column;padding:0 0 8px 18px;border-left:2px solid var(--olive);margin:0 0 8px}
 .mnav .msub a{font-family:var(--sans);font-size:1.05rem;padding:6px 0;color:rgba(255,255,255,.8)}
-.calcteaser{padding:0 0 100px;background:var(--paper)}
+.calcteaser{padding:70px 0 0;background:var(--paper)}
+.calcteaser + .sec{padding-top:40px}
 .teaser{background:var(--char);color:#fff;border-radius:24px;padding:40px 44px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
 .teaser h3{font-size:1.8rem;margin-bottom:6px}.teaser p{margin:0;color:rgba(255,255,255,.75)}
 @media (max-width:1100px){.hdr nav{gap:22px}}
@@ -890,7 +891,7 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
   </section>
   <section class="band">
     <div class="bg" data-par></div>
-    <div class="wrap rv"><h2>Ready when you are.</h2><p>Book a time that suits you, and bring whatever you've got.</p><div class="ctas"><a class="btn btn-olive" href="#/contact">Book an appointment</a><a class="btn btn-ghost" href="#/process">See how it works</a></div></div>
+    <div class="wrap rv"><h2>Ready when you are.</h2><p>Book a time that suits you, and bring whatever you've got.</p><div class="ctas"><a class="btn btn-olive" href="#/contact">Book an appointment</a><a class="btn btn-ghost" href="#/calculator">Try the tax calculator</a></div></div>
   </section>
 </main>
 
@@ -1114,6 +1115,7 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
     if(t&&cur.contains(t)){t.classList.add('vis');setTimeout(function(){window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-90,behavior:'smooth'})},120)}
   }
   window.addEventListener('hashchange',route);
+  document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#/"]');if(a&&a.getAttribute('href')===(location.hash||'#/')){e.preventDefault();route()}});
   function onScroll(){hdr.classList.toggle('solid',window.scrollY>40);
     document.querySelectorAll('.page.show [data-par]').forEach(function(b){var r=b.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){b.style.transform='translateY('+((r.top-innerHeight/2)*-0.08)+'px)'}})}
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
