@@ -421,11 +421,29 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
 .out.good b{color:#c3cc8a}.out.owe b{color:#f0c48a}
 .fine{font-size:.78rem;color:var(--muted);margin:14px 0 0}
 @media (max-width:900px){.calc{grid-template-columns:1fr;gap:30px}.calcbox{padding:24px 20px}}
+.dd{position:relative}
+.dd .car{width:14px;height:14px;vertical-align:-2px;transition:transform .3s}
+.dd:hover .car,.dd.open .car{transform:rotate(180deg)}
+.ddm{position:absolute;top:100%;left:-22px;margin-top:14px;width:320px;background:#fff;border-radius:16px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .25s,visibility .25s}
+.ddm::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
+.dd:hover .ddm,.dd:focus-within .ddm,.dd.open .ddm{opacity:1;visibility:visible;transform:none}
+.dd.shut .ddm{opacity:0!important;visibility:hidden!important}
+.ddm a{display:block;padding:12px 14px;border-radius:10px;text-decoration:none;color:var(--ink);transition:background .2s}
+.ddm a:hover{background:var(--sage)}
+.ddm b{display:block;font-weight:600;font-size:.95rem}
+.ddm small{color:var(--muted);font-size:.82rem}
+.msub{display:flex;flex-direction:column;padding:0 0 8px 18px;border-left:2px solid var(--olive);margin:0 0 8px}
+.mnav .msub a{font-family:var(--sans);font-size:1.05rem;padding:6px 0;color:rgba(255,255,255,.8)}
+.calcteaser{padding:0 0 100px;background:var(--paper)}
+.teaser{background:var(--char);color:#fff;border-radius:24px;padding:40px 44px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.teaser h3{font-size:1.8rem;margin-bottom:6px}.teaser p{margin:0;color:rgba(255,255,255,.75)}
+@media (max-width:1100px){.hdr nav{gap:22px}}
 /* mobile bar */
 .mbar{display:none}
-.mnav{position:fixed;inset:0;background:var(--char2);z-index:60;display:flex;flex-direction:column;justify-content:center;padding:40px;gap:8px;transform:translateY(-100%);transition:transform .5s cubic-bezier(.65,0,.25,1)}
+.mnav{position:fixed;inset:0;background:var(--char2);z-index:60;display:flex;flex-direction:column;justify-content:center;overflow-y:auto;padding:40px;gap:8px;transform:translateY(-100%);transition:transform .5s cubic-bezier(.65,0,.25,1)}
 .mnav.open{transform:none}
-.mnav a{color:#fff;text-decoration:none;font-family:var(--serif);font-size:2.2rem;padding:6px 0}
+.mnav a{color:#fff;text-decoration:none;font-family:var(--serif);font-size:1.9rem;padding:4px 0}
+.mnav a.btn{padding:15px 26px}
 .mnav .close{position:absolute;top:22px;right:22px;background:none;border:0;color:#fff;font-size:2rem;cursor:pointer}
 .credit{font-size:.75rem;color:rgba(255,255,255,.45)}
 
@@ -436,7 +454,7 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
 }
 @media (max-width:900px){
   body{font-size:16px}
-  .hdr nav .nl,.hdr .tel{display:none}
+  .hdr nav .nl,.hdr .tel,.hdr .dd{display:none}
   .hdr nav .btn{display:none}
   .burger{display:block}
   .hdr .logo img{height:42px}
@@ -496,8 +514,17 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
   <div class="wrap">
     <a class="logo" href="#/" aria-label="Tablelands Accounting home"><img src="img/logo-long-dark.png" alt="Tablelands Accounting" width="760" height="164"></a>
     <nav>
-      <a class="nl" href="#/services" data-nav="services">Services</a>
+      <div class="dd">
+        <a class="nl" href="#/services" data-nav="services" aria-haspopup="true">Services <svg class="car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></a>
+        <div class="ddm">
+          <a href="#/services/individual"><b>Individual tax returns</b><small>Our focus. Shoeboxes welcome</small></a>
+          <a href="#/services/business"><b>Business and sole trader tax</b><small>Tax returns for small business</small></a>
+          <a href="#/services/bas"><b>Business activity statements</b><small>BAS prepared and lodged</small></a>
+          <a href="#/services/advice"><b>Tax planning and advice</b><small>Plan ahead, in plain English</small></a>
+        </div>
+      </div>
       <a class="nl" href="#/process" data-nav="process">Our process</a>
+      <a class="nl" href="#/calculator" data-nav="calculator">Tax calculator</a>
       <a class="nl" href="#/about" data-nav="about">About</a>
       <a class="nl" href="#/contact" data-nav="contact">Contact</a>
       <a class="btn btn-olive" href="#/contact">Book an appointment</a>
@@ -507,7 +534,7 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
 </header>
 <div class="mnav" id="mnav">
   <button class="close" aria-label="Close menu" id="mclose">&times;</button>
-  <a href="#/">Home</a><a href="#/services">Services</a><a href="#/process">Our process</a><a href="#/about">About</a><a href="#/contact">Contact</a>
+  <a href="#/">Home</a><a href="#/services">Services</a><div class="msub"><a href="#/services/individual">Individual tax returns</a><a href="#/services/business">Business and sole trader tax</a><a href="#/services/bas">Business activity statements</a><a href="#/services/advice">Tax planning and advice</a></div><a href="#/process">Our process</a><a href="#/calculator">Tax calculator</a><a href="#/about">About</a><a href="#/contact">Contact</a>
   <a class="btn btn-olive" href="#/contact" style="font-family:var(--sans);font-size:1rem;margin-top:20px;align-self:flex-start">Book an appointment</a>
 </div>
 
@@ -672,7 +699,7 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
     <div class="wrap">
       <div class="sec-head">
         <div class="rv"><div class="eyebrow">How it works</div><h2>Four simple steps.</h2></div>
-        <a class="btn btn-line rv d1" href="#/process">See the full process</a>
+        <div class="rv d1" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-line" href="#/calculator">Tax calculator</a><a class="btn btn-line" href="#/process">See the full process</a></div>
       </div>
       <div class="trail">
         <svg class="path" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M30 12 C 160 30, 260 -6, 400 12 S 640 28, 760 8 S 900 4, 990 12"/></svg>
@@ -832,35 +859,8 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
       </div>
     </div>
   </section>
-  <section class="sec grain calc-sec" id="estimate">
-    <div class="wrap calc">
-      <div class="rv">
-        <div class="eyebrow">Tax estimate</div>
-        <h2>Ballpark your tax.</h2>
-        <p class="lede">A quick guide to what you might pay, or get back, using the ATO's published tax rates. Enter your yearly figures.</p>
-        <div class="warn"><b>Rough guide only.</b> This uses the ATO's published resident tax rates, the 2% Medicare levy and the low income tax offset. It is not advice and is worked out before Tablelands Accounting has looked at your situation or done any work for you. Your actual result may be quite different. You can also use the <a href="https://www.ato.gov.au/calculators-and-tools/simple-tax-calculator/" target="_blank" rel="noopener">ATO's own simple tax calculator</a>.</div>
-      </div>
-      <form class="calcbox rv d1" id="calc" novalidate>
-        <label class="fld"><span>Financial year</span>
-          <select id="c-yr"><option value="2526">2025–26 (the return you lodge now)</option><option value="2627">2026–27 (this year, to 30 June 2027)</option></select></label>
-        <label class="fld"><span>Income before tax</span><small>Wages, plus interest and other income</small>
-          <div class="money"><i>$</i><input id="c-inc" inputmode="decimal" placeholder="65,000" autocomplete="off"></div></label>
-        <label class="fld"><span>Work deductions</span><small>Optional. Your best guess</small>
-          <div class="money"><i>$</i><input id="c-ded" inputmode="decimal" placeholder="0" autocomplete="off"></div></label>
-        <label class="fld"><span>Tax already taken out</span><small>From your income statement or payslips</small>
-          <div class="money"><i>$</i><input id="c-wh" inputmode="decimal" placeholder="12,000" autocomplete="off"></div></label>
-        <div class="res" id="c-res" aria-live="polite">
-          <div class="rrow"><span>Taxable income</span><b id="r-ti">$0</b></div>
-          <div class="rrow"><span>Income tax</span><b id="r-tax">$0</b></div>
-          <div class="rrow"><span>Low income tax offset</span><b id="r-lito">$0</b></div>
-          <div class="rrow"><span>Medicare levy (2%)</span><b id="r-ml">$0</b></div>
-          <div class="rrow tot"><span>Estimated tax for the year</span><b id="r-tot">$0</b></div>
-          <div class="out" id="r-out">Enter your figures to see an estimate.</div>
-        </div>
-        <a class="btn btn-olive" href="#/contact" style="width:100%;justify-content:center;margin-top:16px">Get the real number. Book an appointment</a>
-        <p class="fine">Estimate based on ATO resident individual tax rates for the year chosen. Excludes the Medicare levy surcharge, HELP repayments, other offsets and non-resident rates. Not tax advice.</p>
-      </form>
-    </div>
+  <section class="sec calcteaser">
+    <div class="wrap"><div class="teaser rv"><div><div class="eyebrow" style="color:#c3cc8a">Tax calculator</div><h3>Curious what you might get back?</h3><p>Ballpark your tax in a minute with our calculator, based on the ATO's published rates.</p></div><a class="btn btn-olive" href="#/calculator">Try the tax calculator</a></div></div>
   </section>
   <section class="sec grain">
     <div class="wrap">
@@ -891,6 +891,53 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
   <section class="band">
     <div class="bg" data-par></div>
     <div class="wrap rv"><h2>Ready when you are.</h2><p>Book a time that suits you, and bring whatever you've got.</p><div class="ctas"><a class="btn btn-olive" href="#/contact">Book an appointment</a><a class="btn btn-ghost" href="#/process">See how it works</a></div></div>
+  </section>
+</main>
+
+<!-- ================= CALCULATOR ================= -->
+<main class="page" id="p-calculator" data-page="calculator">
+  <section class="phero" style="min-height:58vh">
+    <div class="bg" style="background-image:url(img/lake.jpg);background-position:center 60%"></div>
+    <div class="wrap">
+      <div class="crumbs"><a href="#/">Home</a> / Tax calculator</div>
+      <div class="eyebrow">Tax calculator</div>
+      <h1>Ballpark your tax <em>in a minute.</em></h1>
+      <p>A rough guide to what you might pay or get back, using the ATO's published tax rates.</p>
+    </div>
+  </section>
+  <section class="sec grain calc-sec" id="estimate">
+    <div class="wrap calc">
+      <div class="rv">
+        <div class="eyebrow">Tax estimate</div>
+        <h2>Your estimate.</h2>
+        <p class="lede">A quick guide to what you might pay, or get back, using the ATO's published tax rates. Enter your yearly figures.</p>
+        <div class="warn"><b>Rough guide only.</b> This uses the ATO's published resident tax rates, the 2% Medicare levy and the low income tax offset. It is not advice and is worked out before Tablelands Accounting has looked at your situation or done any work for you. Your actual result may be quite different. You can also use the <a href="https://www.ato.gov.au/calculators-and-tools/simple-tax-calculator/" target="_blank" rel="noopener">ATO's own simple tax calculator</a>.</div>
+      </div>
+      <form class="calcbox rv d1" id="calc" novalidate>
+        <label class="fld"><span>Financial year</span>
+          <select id="c-yr"><option value="2526">2025–26 (the return you lodge now)</option><option value="2627">2026–27 (this year, to 30 June 2027)</option></select></label>
+        <label class="fld"><span>Income before tax</span><small>Wages, plus interest and other income</small>
+          <div class="money"><i>$</i><input id="c-inc" inputmode="decimal" placeholder="65,000" autocomplete="off"></div></label>
+        <label class="fld"><span>Work deductions</span><small>Optional. Your best guess</small>
+          <div class="money"><i>$</i><input id="c-ded" inputmode="decimal" placeholder="0" autocomplete="off"></div></label>
+        <label class="fld"><span>Tax already taken out</span><small>From your income statement or payslips</small>
+          <div class="money"><i>$</i><input id="c-wh" inputmode="decimal" placeholder="12,000" autocomplete="off"></div></label>
+        <div class="res" id="c-res" aria-live="polite">
+          <div class="rrow"><span>Taxable income</span><b id="r-ti">$0</b></div>
+          <div class="rrow"><span>Income tax</span><b id="r-tax">$0</b></div>
+          <div class="rrow"><span>Low income tax offset</span><b id="r-lito">$0</b></div>
+          <div class="rrow"><span>Medicare levy (2%)</span><b id="r-ml">$0</b></div>
+          <div class="rrow tot"><span>Estimated tax for the year</span><b id="r-tot">$0</b></div>
+          <div class="out" id="r-out">Enter your figures to see an estimate.</div>
+        </div>
+        <a class="btn btn-olive" href="#/contact" style="width:100%;justify-content:center;margin-top:16px">Get the real number. Book an appointment</a>
+        <p class="fine">Estimate based on ATO resident individual tax rates for the year chosen. Excludes the Medicare levy surcharge, HELP repayments, other offsets and non-resident rates. Not tax advice.</p>
+      </form>
+    </div>
+  </section>
+  <section class="band">
+    <div class="bg" data-par></div>
+    <div class="wrap rv"><h2>Want the real number?</h2><p>Book a time and we'll work out your actual result, with every deduction you're entitled to checked properly.</p><div class="ctas"><a class="btn btn-olive" href="#/contact">Book an appointment</a></div></div>
   </section>
 </main>
 
@@ -1030,7 +1077,7 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
         <p>Tax returns, business tax, BAS and advice for Atherton, the Tablelands and Australia-wide.</p>
         <div class="badges"><img class="ca" src="img/ca-badge.png" alt="Chartered Accountant"><img class="tpb" src="img/tpb-white.png" alt="Registered Tax Agent 26380428"></div>
       </div>
-      <div><h4>Pages</h4><ul><li><a href="#/">Home</a></li><li><a href="#/services">Services</a></li><li><a href="#/process">Our process</a></li><li><a href="#/about">About</a></li><li><a href="#/contact">Contact</a></li></ul></div>
+      <div><h4>Pages</h4><ul><li><a href="#/">Home</a></li><li><a href="#/services">Services</a></li><li><a href="#/process">Our process</a></li><li><a href="#/calculator">Tax calculator</a></li><li><a href="#/about">About</a></li><li><a href="#/contact">Contact</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="#/contact">Book an appointment</a></li><li><a href="mailto:admin@tablelandsaccounting.com.au">admin@tablelandsaccounting.com.au</a></li><li>1 Jack Street, Atherton QLD 4883</li><li>Mon to Fri, 9am to 5pm</li></ul></div>
       <div><h4>Follow</h4><ul><li><a href="https://www.facebook.com/profile.php?id=61593371110672" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=Tablelands+Accounting+Atherton" target="_blank" rel="noopener">Google</a></li></ul><h4 style="margin-top:26px">Registration</h4><ul><li>ABN 95 700 686 264</li><li>Tax Agent 26380428</li></ul></div>
     </div>
@@ -1045,7 +1092,7 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
 
 <script>
 (function(){
-  var pages=['home','services','process','about','contact'];
+  var pages=['home','services','process','calculator','about','contact'];
   var hdr=document.getElementById('hdr');
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
   function observe(root){root.querySelectorAll('.rv,.step,.vstep,.card').forEach(function(el){if(!el.classList.contains('vis'))io.observe(el)})}
@@ -1058,6 +1105,7 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
     document.querySelectorAll('[data-nav]').forEach(function(a){a.classList.toggle('on',a.dataset.nav===h)});
     window.scrollTo(0,0);
     document.getElementById('mnav').classList.remove('open');
+    document.querySelectorAll('.dd').forEach(function(d){d.classList.remove('open');if(d.matches(':hover')){d.classList.add('shut');d.addEventListener('mouseleave',function(){d.classList.remove('shut')},{once:true})}});if(document.activeElement)document.activeElement.blur();
     var cur=document.getElementById('p-'+h);
     cur.querySelectorAll('.rv,.step,.vstep,.card').forEach(function(el){el.classList.remove('vis');io.observe(el)});
     document.title=(h==='home'?'Tablelands Accounting | Tax accountants in Atherton, Far North Queensland':(cur.querySelector('h1').textContent.replace(/\s+/g,' ').trim()+' | Tablelands Accounting'));
