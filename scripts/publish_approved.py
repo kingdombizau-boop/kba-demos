@@ -1,12 +1,22 @@
 #!/usr/bin/env python3
 """Publish approved demo previews to their live URL and update monday.com.
 
-Finds leads on the monday board whose "Muneera task" is "Approved" and whose
-Demo link points at a preview (/preview/<slug>-<code>/). For each one it:
-  1. copies preview/<slug>-<code>/ to <slug>/ (the live demo URL),
-  2. commits and pushes to gh-pages (GitHub Pages redeploys),
-  3. sets Demo link to the live URL, Stage to "Demo built" (moves the item to
-     the Demo built group) and Muneera task to "Website ready".
+Finds leads on the monday board whose "Muneera task" is "Approved".
+
+Rule (Rebecca, 18 Dec): a rebuild never overwrites the old Demo link, so the old
+and new sites can be compared. The newest build lives in "Updated demo link".
+
+For each approved lead:
+  * Rebuild (Updated demo link points at a preview /preview/<slug>-<code>/):
+      - if Demo link points at the live /<slug>/ folder, that old site is first
+        copied to preview/<slug>-v1-<code>/ and Demo link is pointed there,
+      - the new preview is copied to <slug>/ (the live demo URL),
+      - Updated demo link is set to the live URL. Demo link is not touched.
+  * First build (no Updated demo link, Demo link points at a preview):
+      - the preview is copied to <slug>/ and Demo link is set to the live URL.
+Then it commits and pushes to gh-pages (GitHub Pages redeploys), sets Stage to
+"Demo built" (moves the item to the Demo built group) and Muneera task to
+"Website ready".
 
 Needs the MONDAY_API_TOKEN environment variable. Stdlib only.
 """
@@ -21,11 +31,13 @@ import urllib.request
 BOARD_ID = 18443726451
 COL_TASK = "color_mm9y6x59"      # Muneera task
 COL_STAGE = "color_mm9ya2zg"     # Stage
-COL_DEMO = "link_mm9yz1mj"       # Demo link
+COL_DEMO = "link_mm9yz1mj"       # Demo link (first/old build, kept for comparing)
+COL_UPDATED = "link_mma514jg"    # Updated demo link (newest rebuild)
 GROUP_DEMO_BUILT = "group_mm9ywxtc"
 APPROVED_INDEX = 0               # "Approved" label index in Muneera task
 SITE = "https://demo.kingdombusinessaustralia.com"
 PREVIEW_RE = re.compile(r"/preview/([a-z0-9-]+?)-([a-z0-9]{4,8})/?$")
+LIVE_RE = re.compile(r"^/([a-z0-9-]+)/?$")
 
 TOKEN = os.environ.get("MONDAY_API_TOKEN", "").strip()
 
@@ -47,19 +59,25 @@ def monday(query, variables=None):
 def approved_items():
     q = """query($b:[ID!]){ boards(ids:$b){ items_page(limit:100, query_params:{
       rules:[{column_id:"%s", compare_value:[%d], operator:any_of}]}){
-      items{ id name group{id} column_values(ids:["%s"]){ id value text } } } } }""" % (
-        COL_TASK, APPROVED_INDEX, COL_DEMO)
+      items{ id name group{id} column_values(ids:["%s","%s"]){ id value text } } } } }""" % (
+        COL_TASK, APPROVED_INDEX, COL_DEMO, COL_UPDATED)
     return monday(q, {"b": [BOARD_ID]})["boards"][0]["items_page"]["items"]
 
 
-def demo_url(item):
-    cv = item["column_values"][0]
+def link_url(item, col):
+    cv = next((c for c in item["column_values"] if c["id"] == col), None)
+    if not cv:
+        return ""
     if cv.get("value"):
         try:
             return json.loads(cv["value"]).get("url") or ""
         except ValueError:
             pass
     return (cv.get("text") or "").split(" - ")[-1].strip()
+
+
+def path_of(url):
+    return url.split("kingdombusinessaustralia.com", 1)[-1] if url else ""
 
 
 def git(*args):
@@ -72,21 +90,41 @@ def main():
         return 0
     todo = []
     for item in approved_items():
-        url = demo_url(item)
-        path = url.split("kingdombusinessaustralia.com", 1)[-1]
-        m = PREVIEW_RE.search(path)
+        demo = link_url(item, COL_DEMO)
+        updated = link_url(item, COL_UPDATED)
+        upath = path_of(updated)
+        rebuild = bool(PREVIEW_RE.search(upath))
+        if updated and not rebuild:
+            # Already published, or not a hosted preview (e.g. an artifact
+            # link): never fall back to publishing the old Demo link.
+            print(f"skip {item['name']}: Updated demo link is not a preview ({updated!r})")
+            continue
+        url = updated if rebuild else demo
+        m = PREVIEW_RE.search(path_of(url))
         if not m:
-            print(f"skip {item['name']}: Demo link is not a preview ({url!r})")
+            print(f"skip {item['name']}: no preview link to publish ({demo!r} / {updated!r})")
             continue
         slug, code = m.group(1), m.group(2)
         src = os.path.join("preview", f"{slug}-{code}")
         if not os.path.isfile(os.path.join(src, "index.html")):
             print(f"skip {item['name']}: {src}/index.html not in repo")
             continue
+        values = {}
+        if rebuild:
+            lm = LIVE_RE.match(path_of(demo))
+            if lm and lm.group(1) == slug and os.path.isfile(os.path.join(slug, "index.html")):
+                arch = os.path.join("preview", f"{slug}-v1-{code}")
+                if not os.path.exists(arch):
+                    shutil.copytree(slug, arch)
+                old = f"{SITE}/{arch}/"
+                values[COL_DEMO] = {"url": old, "text": f"Old demo - {old}"}
+                print(f"archive {item['name']}: {slug}/ -> {arch}/")
         if os.path.exists(slug):
             shutil.rmtree(slug)
         shutil.copytree(src, slug)
-        todo.append((item, slug))
+        live = f"{SITE}/{slug}/"
+        values[COL_UPDATED if rebuild else COL_DEMO] = {"url": live, "text": f"Live demo - {live}"}
+        todo.append((item, slug, values))
         print(f"publish {item['name']}: {src}/ -> {slug}/")
 
     if not todo:
@@ -95,17 +133,14 @@ def main():
 
     git("add", "-A")
     if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode != 0:
-        names = ", ".join(i["name"] for i, _ in todo)
+        names = ", ".join(i["name"] for i, _, _ in todo)
         git("commit", "-q", "-m", f"Publish approved demo: {names}")
         git("push", "-q", "origin", "HEAD:gh-pages")
 
-    for item, slug in todo:
+    for item, slug, values in todo:
         live = f"{SITE}/{slug}/"
-        values = {
-            COL_DEMO: {"url": live, "text": f"Live demo - {live}"},
-            COL_STAGE: {"label": "Demo built"},
-            COL_TASK: {"label": "Website ready"},
-        }
+        values[COL_STAGE] = {"label": "Demo built"}
+        values[COL_TASK] = {"label": "Website ready"}
         monday("""mutation($b:ID!,$i:ID!,$v:JSON!){
           change_multiple_column_values(board_id:$b,item_id:$i,column_values:$v){id} }""",
                {"b": BOARD_ID, "i": item["id"], "v": json.dumps(values)})
