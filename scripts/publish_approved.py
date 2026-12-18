@@ -18,6 +18,12 @@ Then it commits and pushes to gh-pages (GitHub Pages redeploys), sets Stage to
 "Demo built" (moves the item to the Demo built group) and Muneera task to
 "Website ready".
 
+Two repos run this same script (Rebecca, 18 Dec):
+  * kba-demos      -> https://demo.kingdombusinessaustralia.com (non-tradie demos)
+  * adminute-demos -> https://demo.adminute.com.au (tradie demos)
+DEMO_SITE (env) sets this repo's site. An item is only handled by the repo whose
+site its link points at, so each demo is published in the repo that hosts it.
+
 Needs the MONDAY_API_TOKEN environment variable. Stdlib only.
 """
 import json
@@ -27,6 +33,7 @@ import shutil
 import subprocess
 import sys
 import urllib.request
+from urllib.parse import urlparse
 
 BOARD_ID = 18443726451
 COL_TASK = "color_mm9y6x59"      # Muneera task
@@ -35,7 +42,8 @@ COL_DEMO = "link_mm9yz1mj"       # Demo link (first/old build, kept for comparin
 COL_UPDATED = "link_mma514jg"    # Updated demo link (newest rebuild)
 GROUP_DEMO_BUILT = "group_mm9ywxtc"
 APPROVED_INDEX = 0               # "Approved" label index in Muneera task
-SITE = "https://demo.kingdombusinessaustralia.com"
+SITE = os.environ.get("DEMO_SITE", "https://demo.kingdombusinessaustralia.com").rstrip("/")
+HOST = urlparse(SITE).netloc
 PREVIEW_RE = re.compile(r"/preview/([a-z0-9-]+?)-([a-z0-9]{4,8})/?$")
 LIVE_RE = re.compile(r"^/([a-z0-9-]+)/?$")
 
@@ -77,7 +85,11 @@ def link_url(item, col):
 
 
 def path_of(url):
-    return url.split("kingdombusinessaustralia.com", 1)[-1] if url else ""
+    """Path of a link on THIS repo's site; "" for any other site (or an artifact link)."""
+    if not url:
+        return ""
+    u = urlparse(url.strip())
+    return u.path if u.netloc == HOST else ""
 
 
 def git(*args):
@@ -94,6 +106,8 @@ def main():
         updated = link_url(item, COL_UPDATED)
         upath = path_of(updated)
         rebuild = bool(PREVIEW_RE.search(upath))
+        if not (path_of(updated) or path_of(demo)):
+            continue  # hosted on the other demo site; that repo publishes it
         if updated and not rebuild:
             # Already published, or not a hosted preview (e.g. an artifact
             # link): never fall back to publishing the old Demo link.
