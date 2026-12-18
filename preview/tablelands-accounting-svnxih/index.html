@@ -79,7 +79,7 @@ p{margin:0 0 1em}
 
 /* hero */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;color:#fff;overflow:hidden;background:var(--char2)}
-.hero .bg{position:absolute;inset:0;background:url(img/hero.jpg) center 58%/cover no-repeat;transform:scale(1.08);animation:heroZoom 14s ease-out forwards}
+.hero .bg{position:absolute;inset:0;background:url(img/hero-v2.jpg) center 58%/cover no-repeat;transform:scale(1.08);animation:heroZoom 14s ease-out forwards}
 @keyframes heroZoom{to{transform:scale(1)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(95deg,rgba(29,31,33,.94) 0%,rgba(29,31,33,.82) 34%,rgba(29,31,33,.35) 64%,rgba(29,31,33,.12) 100%),linear-gradient(0deg,rgba(29,31,33,.75) 0%,rgba(29,31,33,0) 32%)}
 .hero .wrap{position:relative;z-index:2;width:100%;max-width:1320px;padding-top:110px;padding-bottom:110px}
@@ -510,6 +510,7 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
   .cal{gap:5px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.h-rise{opacity:1;transform:none}}
+.tolink{color:var(--navy,#092644);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;white-space:nowrap}.tolink:hover{color:#84913B}
 </style>
 </head>
 <body>
@@ -747,7 +748,7 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
 <!-- ================= SERVICES ================= -->
 <main class="page" id="p-services" data-page="services">
   <section class="phero">
-    <div class="bg" style="background-image:url(img/hero.jpg);background-position:center 70%"></div>
+    <div class="bg" style="background-image:url(img/hero-v2.jpg);background-position:center 70%"></div>
     <div class="wrap">
       <div class="crumbs"><a href="#/">Home</a> / Services</div>
       <div class="eyebrow">Services</div>
@@ -838,13 +839,13 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
       <div class="vsteps">
         <div class="vstep rv"><div class="dot">1</div><div><h3>Book your appointment</h3><p>Pick a time online that suits you. We work by appointment only, so when you're with us, you have our full attention.</p><span class="chip">Book online</span><span class="chip">Mon to Fri, 9 to 5</span></div></div>
         <div class="vstep rv"><div class="dot">2</div><div><h3>Fill in our secure online form</h3><p>If you're new to us, we'll send you a link to our secure online new client form as soon as you book. It only takes a few minutes and saves time on the day.</p><span class="chip">New clients</span></div></div>
-        <div class="vstep rv"><div class="dot">3</div><div><h3>Come in with your paperwork</h3><p>Bring whatever you've got, in whatever state it's in. We'll go through it with you and note anything else we need.</p><span class="chip">Jack Street, Atherton</span><span class="chip">Or online</span></div></div>
+        <div class="vstep rv"><div class="dot">3</div><div><h3>Come in with your paperwork</h3><p>Bring whatever you've got, in whatever state it's in. We'll go through it with you and note anything else we need. <a class="tolink" href="#/process/bring">See what to bring</a></p><span class="chip">Jack Street, Atherton</span><span class="chip">Or online</span></div></div>
         <div class="vstep rv"><div class="dot">4</div><div><h3>We prepare and check your return</h3><p>We put everything together, check it carefully, and get in touch if something's missing or unclear.</p></div></div>
         <div class="vstep rv" style="padding-bottom:0"><div class="dot">5</div><div><h3>We explain it, you sign, we lodge</h3><p>We take you through your return in plain English before anything goes to the ATO. Once you're happy, we lodge it for you.</p><span class="chip">No surprises</span></div></div>
       </div>
     </div>
   </section>
-  <section class="sec proc">
+  <section class="sec proc" id="bring">
     <div class="wrap bring">
       <div class="rv">
         <div class="eyebrow">Before you come in</div>
@@ -936,7 +937,7 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
 <!-- ================= FAQS ================= -->
 <main class="page" id="p-faqs" data-page="faqs">
   <section class="phero" style="min-height:58vh">
-    <div class="bg" style="background-image:url(img/hero.jpg);background-position:center 65%"></div>
+    <div class="bg" style="background-image:url(img/hero-v2.jpg);background-position:center 65%"></div>
     <div class="wrap">
       <div class="crumbs"><a href="#/">Home</a> / FAQs</div>
       <div class="eyebrow">FAQs</div>
@@ -1026,7 +1027,7 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
 <!-- ================= CONTACT ================= -->
 <main class="page" id="p-contact" data-page="contact">
   <section class="phero" style="min-height:62vh">
-    <div class="bg" style="background-image:url(img/hero.jpg);background-position:center 40%"></div>
+    <div class="bg" style="background-image:url(img/hero-v2.jpg);background-position:center 40%"></div>
     <div class="wrap">
       <div class="crumbs"><a href="#/">Home</a> / Contact</div>
       <div class="eyebrow">Contact</div>
@@ -1123,13 +1124,15 @@ footer .legal a{color:rgba(255,255,255,.6);text-decoration:underline}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
   function observe(root){root.querySelectorAll('.rv,.step,.vstep,.card').forEach(function(el){if(!el.classList.contains('vis'))io.observe(el)})}
   observe(document);
+  var lastPage='';
   function route(){
     var seg=(location.hash||'#/').replace(/^#\/?/,'').split('?')[0].split('/');
     var h=seg[0],anc=seg[1]||'';
     if(pages.indexOf(h)<0)h='home';
     document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('show',p.dataset.page===h)});
     document.querySelectorAll('[data-nav]').forEach(function(a){a.classList.toggle('on',a.dataset.nav===h)});
-    window.scrollTo(0,0);
+    if(!(anc&&h===lastPage))window.scrollTo(0,0);
+    lastPage=h;
     document.getElementById('mnav').classList.remove('open');
     document.querySelectorAll('.dd').forEach(function(d){d.classList.remove('open');if(d.matches(':hover')){d.classList.add('shut');d.addEventListener('mouseleave',function(){d.classList.remove('shut')},{once:true})}});if(document.activeElement)document.activeElement.blur();
     var cur=document.getElementById('p-'+h);
