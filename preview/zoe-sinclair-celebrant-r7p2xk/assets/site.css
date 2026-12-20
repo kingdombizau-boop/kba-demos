@@ -43,7 +43,7 @@ p{margin:0 0 1em}
 .hero h1 em{font-style:italic;color:#ffc4dc}
 .hero p.sub{font-size:19px;max-width:36ch;opacity:.95;margin-bottom:30px}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:14px}
-.hero .heart{position:absolute;right:5%;top:15%;width:min(260px,26vw);z-index:1;opacity:.95;transform:rotate(-6deg)}
+.hero .heart{position:absolute;right:4%;top:11%;width:min(420px,36vw);z-index:1;opacity:.95;transform:rotate(-6deg)}
 
 /* Sections */
 section{padding:110px 0}
@@ -198,7 +198,7 @@ form.sent .thanks{display:block}
   .hero .wrap{padding:30px 0 44px}
   .hero h1{font-size:clamp(38px,10.5vw,50px);margin:12px 0 14px}
   .hero p.sub{font-size:17px}
-  .hero .heart{display:none}
+  .hero .heart{right:5%;top:22px;width:40vw;max-width:220px}
   .hero .ctas .btn{flex:1 1 auto;justify-content:center}
   .intro,.form-wrap,.legalbits{grid-template-columns:1fr;gap:44px}
   .intro .arch{max-width:330px;margin-inline:auto;width:85%}
