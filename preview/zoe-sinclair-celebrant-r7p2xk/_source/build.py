@@ -16,7 +16,7 @@ def head(p, title, desc):
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#fbf4ee">
 {FONTS}
-<link rel="stylesheet" href="{p}assets/site.css">
+<link rel="stylesheet" href="{p}assets/site.css?v=7">
 </head>
 <body>
 <div class="demo-note">Private demo preview for Zoe Sinclair, prepared by Kingdom Business Australia.</div>
@@ -71,20 +71,20 @@ def band(p):
 
 PK = [
  ("Just the legals","$800","The legal bit, done properly.",
-  ["All your paperwork prepared and lodged with Queensland Births, Deaths and Marriages",
-   "You bring your two witnesses and I say the legal words",
+  ["All of your paperwork prepared and lodged with Queensland Births, Deaths and Marriages",
+   "You bring two witnesses and I say the legal words",
    "You sign, and you’re married"]),
  ("Sweet &amp; simple","$1,000","Short and sweet, and still all about you.",
-  ["All your paperwork prepared and lodged for you",
+  ["All of your paperwork prepared and lodged for you",
    "One meeting before your day",
    "A simple, sweet ceremony",
-   "Help with your vows"]),
+   "Help with your vows",
+   "Your ceremony designed with you and delivered by me"]),
  ("The full ceremony","$1,200","Your story, told your way.",
-  ["A no-obligation first chat to see if we click",
-   "All your paperwork prepared and lodged for you",
+  [   "All of your paperwork prepared and lodged for you",
    "At least two face-to-face meetings",
    "Help with your vows",
-   "Your ceremony written with you and delivered by me",
+   "Your ceremony designed with you and delivered by me",
    "Phone and email support whenever you need it"]),
 ]
 
@@ -99,7 +99,7 @@ teaser = "".join(f'''<div class="pk rv"><span class="dot"></span><h3>{n}</h3><di
 home = head(p, "Zoe Sinclair · Marriage Celebrant, Brisbane (private demo)", "Warm, joyful wedding ceremonies in Brisbane with marriage celebrant Zoe Sinclair. Three simple packages and an easy enquiry form.") + header(p, "home") + f'''
 <main>
 <section class="hero" style="padding:0">
-<img class="photo" src="assets/hero-v6.jpg" alt="A couple kissing under a floral arbour on a hilltop overlooking the valley" width="1836" height="1024" fetchpriority="high">
+<img class="photo" src="assets/hero-v7.jpg" alt="A couple kissing under a floral arbour on a hilltop overlooking the valley" width="1836" height="1024" fetchpriority="high">
 <img class="heart" src="assets/heart.png" alt="" aria-hidden="true">
 <div class="wrap">
 <span class="label">Brisbane marriage celebrant</span>
@@ -114,7 +114,7 @@ home = head(p, "Zoe Sinclair · Marriage Celebrant, Brisbane (private demo)", "W
 <div class="rv">
 <span class="label">Hello</span>
 <h2>Hi, I’m Zoe.</h2>
-<p>Getting married shouldn’t feel like a pile of paperwork and a hundred decisions. I keep it simple. I take care of the legal side, we have a proper chat about the two of you, and on the day I help you say “I do” in a way that feels warm, joyful and completely yours.</p>
+<p>Getting married shouldn’t feel like a pile of paperwork and a hundred decisions. I keep it simple. I take care of the legal side, we have a chat about your story and your wishes, and on the day I help you say “I do” in a way that feels warm, joyful and completely yours.</p>
 <p>Whether you want the full ceremony with everyone you love, or just the legal bit with your two witnesses, there’s a package for it.</p>
 <div class="sign"><span class="script">Zoe</span><img src="assets/heart.png" alt="" aria-hidden="true"></div>
 <div class="facts"><span><b>Brisbane based</b>, happy to travel</span><span>Find me at <b>The Mimish Collective</b>, Alderley</span></div>
@@ -128,12 +128,12 @@ home = head(p, "Zoe Sinclair · Marriage Celebrant, Brisbane (private demo)", "W
 </div></section>
 
 <section><div class="wrap">
-<div class="head rv"><span class="label">How it works</span><h2>From hello to “I do”</h2><p>Never planned a wedding before? Here’s how it goes with me.</p></div>
+<div class="head rv"><span class="label">How it works</span><h2>From hello to “I do”</h2><p>Never planned a wedding before? Here’s how I work.</p></div>
 <div class="steps">
 <div class="step rv"><div class="n">01</div><h3>Send me your date</h3><p>Fill in the enquiry form and I’ll let you know if I’m free.</p></div>
 <div class="step rv"><div class="n">02</div><h3>We have a chat</h3><p>Ask me anything and see if we click. No obligation.</p></div>
-<div class="step rv"><div class="n">03</div><h3>I sort the paperwork</h3><p>We lodge your notice at least one month before the day.</p></div>
-<div class="step rv"><div class="n">04</div><h3>You get married</h3><p>A relaxed, joyful ceremony, then I lodge it all for you.</p></div>
+<div class="step rv"><div class="n">03</div><h3>I sort the paperwork</h3><p>We lodge your paperwork at least one month before your wedding day.</p></div>
+<div class="step rv"><div class="n">04</div><h3>You get married</h3><p>A relaxed, joyful ceremony, then I lodge the paperwork for you.</p></div>
 </div>
 <div class="center"><a class="btn ghost" href="how-it-works/index.html">The full step-by-step</a></div>
 </div></section>
@@ -152,7 +152,7 @@ pk = head(p, "Packages · Zoe Sinclair, Marriage Celebrant (private demo)", "Thr
 <div class="big-arch rv">
 <div class="title"><span class="w">Ceremony</span><span class="s">packages</span></div>
 {items}
-<p class="travel"><b>Plus travel</b>, quoted when you send me your date and location.</p>
+<p class="travel"><b>Every package</b> starts with a no-obligation chat to see if we click. <b>Plus travel</b>, quoted when you send me your date and location.</p>
 </div>
 </div></section>
 <section><div class="wrap" style="text-align:center;max-width:640px">
@@ -166,12 +166,12 @@ write("packages/index.html", pk)
 
 # ---------- HOW IT WORKS ----------
 steps = [
- ("Send me your date","Fill in the enquiry form with your date, roughly where you’d like to get married and any questions. I’ll let you know if I’m free."),
+ ("Send me your date","Fill in the enquiry form with your date, where you’d like to get married and any questions. I’ll let you know if I’m free."),
  ("Let’s have a chat","We catch up in person or on a call. You can ask me anything, and we can see if we click. There’s no obligation."),
  ("Lock in your date","Once you’re happy, choose your package and we lock in your date."),
- ("The paperwork","We fill in your Notice of Intended Marriage together. It has to be with me at least one month before your wedding, so the sooner the better. I’ll tell you exactly which ID to bring."),
- ("Your ceremony","With the full ceremony, we talk about your story and I write your ceremony with you, so you’ll know exactly what’s coming. I can help with your vows in the Sweet &amp; simple and full ceremony packages."),
- ("The big day","I guide you through it, you say your vows, and you sign with your two witnesses. Then the fun part starts."),
+ ("The paperwork","Together we fill in your Notice of Intended Marriage paperwork. It has to be with me at least one month before your wedding, so the sooner the better. I’ll tell you exactly which ID to bring. This meeting is also when you pay the 20% deposit."),
+ ("Your ceremony","With the full ceremony package, we talk about your story, your style and what’s important to you both, so I can shape the words and flow of your day. I can help with your vows in both the Sweet &amp; simple and full ceremony packages."),
+ ("The big day","I guide you through the ceremony, you say your vows, and you sign with your two witnesses. Then the fun part starts."),
  ("After the wedding","I lodge your marriage with Queensland Births, Deaths and Marriages, so you don’t have to think about it."),
 ]
 tl = "".join(f'<div class="tl rv"><div class="n">{i+1:02d}</div><div><h2>{h}</h2><p>{t}</p></div></div>' for i,(h,t) in enumerate(steps))
@@ -180,11 +180,11 @@ how = head(p, "How it works · Zoe Sinclair, Marriage Celebrant (private demo)",
 <section class="phero retro-bg"><div class="wrap">
 <span class="label">How it works</span>
 <h1>From hello to <em>“I do”</em></h1>
-<p>Never planned a wedding before? Here’s exactly how it goes, step by step.</p>
+<p>Never planned a wedding before? Here’s exactly how I work, step by step.</p>
 </div></section>
 <section><div class="wrap timeline">{tl}</div></section>
 <section class="retro-bg"><div class="wrap legalbits">
-<div class="rv"><span class="label">The legal bits</span><h2>What the law asks for, in plain English</h2><p style="color:var(--brown-2);font-size:18px">You don’t need to know all of this. I’ll walk you through it when we meet, but it helps to know the basics early.</p></div>
+<div class="rv"><span class="label">The legal bits</span><h2>What the law asks for (in plain English)</h2><p style="color:var(--brown-2);font-size:18px">You don’t need to know all of this. I’ll walk you through all of it when we meet, but it helps to know the basics early.</p></div>
 <div class="docket rv">
 <div><span class="k">Notice</span><span>Your Notice of Intended Marriage must be with me at least one month, and no more than 18 months, before the wedding.</span></div>
 <div><span class="k">Witnesses</span><span>Two witnesses, both aged 18 or over.</span></div>
