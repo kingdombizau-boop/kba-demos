@@ -16,7 +16,7 @@ def head(p, title, desc):
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#fbf4ee">
 {FONTS}
-<link rel="stylesheet" href="{p}assets/site.css?v=7">
+<link rel="stylesheet" href="{p}assets/site.css?v=8">
 </head>
 <body>
 <div class="demo-note">Private demo preview for Zoe Sinclair, prepared by Kingdom Business Australia.</div>
@@ -183,7 +183,7 @@ how = head(p, "How it works · Zoe Sinclair, Marriage Celebrant (private demo)",
 <p>Never planned a wedding before? Here’s exactly how I work, step by step.</p>
 </div></section>
 <section><div class="wrap timeline">{tl}</div></section>
-<section class="retro-bg"><div class="wrap legalbits">
+<section class="retro-bg retro-soft"><div class="wrap legalbits">
 <div class="rv"><span class="label">The legal bits</span><h2>What the law asks for (in plain English)</h2><p style="color:var(--brown-2);font-size:18px">You don’t need to know all of this. I’ll walk you through all of it when we meet, but it helps to know the basics early.</p></div>
 <div class="docket rv">
 <div><span class="k">Notice</span><span>Your Notice of Intended Marriage must be with me at least one month, and no more than 18 months, before the wedding.</span></div>

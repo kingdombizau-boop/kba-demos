@@ -51,6 +51,7 @@ section{padding:110px 0}
 .retro-bg::before{content:"";position:absolute;inset:0;background:url(retro.svg) repeat;background-size:240px 320px;opacity:.16;pointer-events:none}
 .retro-bg>*{position:relative}
 .retro-strong::before{opacity:1}
+.retro-soft::before{opacity:.05}
 
 /* Intro / about */
 .intro{display:grid;grid-template-columns:5fr 6fr;gap:80px;align-items:center}
