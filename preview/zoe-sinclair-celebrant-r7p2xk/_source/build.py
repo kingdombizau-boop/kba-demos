@@ -33,7 +33,7 @@ def header(p, cur):
 {a("index.html","Home","home")}
 {a("packages/index.html","Packages","packages")}
 {a("how-it-works/index.html","How it works","how")}
-<a class="ig" href="https://www.instagram.com/zoemarrysyou_/" target="_blank" rel="noopener" aria-label="Instagram">{IG}</a>
+<a class="ig" href="https://www.instagram.com/zoemarriesyou_/" target="_blank" rel="noopener" aria-label="Instagram">{IG}</a>
 <a class="btn" href="{p}enquire/index.html">Check my date</a>
 </nav>
 </div></header>
@@ -46,7 +46,7 @@ def footer(p):
 <div><h4>Say hello</h4><ul>
 <li><a href="{p}enquire/index.html">Send an enquiry</a></li>
 <li><a href="tel:0408181528">0408 181 528</a></li>
-<li><a href="https://www.instagram.com/zoemarrysyou_/" target="_blank" rel="noopener">Instagram @zoemarrysyou_</a></li>
+<li><a href="https://www.instagram.com/zoemarriesyou_/" target="_blank" rel="noopener">Instagram @zoemarriesyou_</a></li>
 </ul></div>
 <div><h4>Find me</h4><div class="shop"><img src="{p}assets/mimish.jpg" alt="Drawing of The Mimish Collective shopfront with its pink door"><p style="margin:0">The Mimish Collective<br>2/36 Cole Street<br>Alderley QLD</p></div></div>
 </div>
@@ -73,7 +73,7 @@ PK = [
  ("Just the legals","$800","The legal bit, done properly.",
   ["All of your paperwork prepared and lodged with Queensland Births, Deaths and Marriages",
    "You bring two witnesses and I say the legal words",
-   "You sign, and you’re married"]),
+   "You sign, and you’re married!"]),
  ("Sweet &amp; simple","$1,000","Short and sweet, and still all about you.",
   ["All of your paperwork prepared and lodged for you",
    "One meeting before your day",
@@ -204,7 +204,7 @@ enq = head(p, "Enquire · Zoe Sinclair, Marriage Celebrant (private demo)", "Che
 <div class="arch"><img src="../assets/zoe.jpg" alt="Zoe Sinclair smiling" width="652" height="978"></div>
 <h2>Tell me about your day</h2>
 <p>Pop in your date and any questions. Every enquiry comes straight to me (or give me a call), and if I’m already booked I’ll let you know quickly.</p>
-<div class="contact"><a href="tel:0408181528">0408 181 528</a><a href="https://www.instagram.com/zoemarrysyou_/" target="_blank" rel="noopener">See my weddings on Instagram</a></div>
+<div class="contact"><a href="tel:0408181528">0408 181 528</a><a href="https://www.instagram.com/zoemarriesyou_/" target="_blank" rel="noopener">See my weddings on Instagram</a></div>
 </div>
 <form id="enq" class="rv" novalidate>
 <div class="fields">
