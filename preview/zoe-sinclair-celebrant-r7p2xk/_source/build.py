@@ -170,7 +170,7 @@ steps = [
  ("Let’s have a chat","We catch up in person or on a call. You can ask me anything, and we can see if we click. There’s no obligation."),
  ("Lock in your date","Once you’re happy, choose your package and we lock in your date."),
  ("The paperwork","Together we fill in your Notice of Intended Marriage paperwork. It has to be with me at least one month before your wedding, so the sooner the better. I’ll tell you exactly which ID to bring. This meeting is also when you pay the 20% deposit."),
- ("Your ceremony","With the full ceremony package, we talk about your story, your style and what’s important to you both, so I can shape the words and flow of your day. I can help with your vows in both the Sweet &amp; simple and full ceremony packages."),
+ ("Your ceremony","With the full ceremony package, we talk about your story, your style and what’s important to you both, so I can shape the words and flow of your day. I can give you feedback on your vows in both the Sweet &amp; simple and full ceremony packages."),
  ("The big day","I guide you through the ceremony, you say your vows, and you sign with your two witnesses. Then the fun part starts."),
  ("After the wedding","I lodge your marriage with Queensland Births, Deaths and Marriages, so you don’t have to think about it."),
 ]
