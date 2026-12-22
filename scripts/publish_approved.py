@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Publish approved demo previews to their live URL and update monday.com.
 
-Finds leads on the monday board whose "Muneera task" is "Approved".
+Finds leads on the monday board whose "Muneera task" is "Approved by Bec".
+Rebecca gives the final approval (22 Dec), so plain "Approved" is not enough.
 
 Rule (Rebecca, 18 Dec): a rebuild never overwrites the old Demo link, so the old
 and new sites can be compared. The newest build lives in "Updated demo link".
@@ -41,7 +42,7 @@ COL_STAGE = "color_mm9ya2zg"     # Stage
 COL_DEMO = "link_mm9yz1mj"       # Demo link (first/old build, kept for comparing)
 COL_UPDATED = "link_mma514jg"    # Updated demo link (newest rebuild)
 GROUP_DEMO_BUILT = "group_mm9ywxtc"
-APPROVED_INDEX = 0               # "Approved" label index in Muneera task
+APPROVED_INDEX = 8               # "Approved by Bec" label index in Muneera task
 SITE = os.environ.get("DEMO_SITE", "https://demo.kingdombusinessaustralia.com").rstrip("/")
 HOST = urlparse(SITE).netloc
 PREVIEW_RE = re.compile(r"/preview/([a-z0-9-]+?)-([a-z0-9]{4,8})/?$")
